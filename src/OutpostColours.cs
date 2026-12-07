@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using HarmonyLib;
 using UnityEngine;
 
@@ -25,6 +26,11 @@ namespace GuildyMcWarface
     //   - a standard re-resolves the pieces round it when it appears (Start), when it goes (OnDestroy), and when what it
     //     shows changes (it polls its own ZDO's DataRevision once a second, as ClothTint does).
     //   A piece that loads after its standard finds it in the registry; a standard that loads after its pieces repaints them.
+    //
+    // 0.2.0, the capture rule: with TerroritySmellatory 0.7.0 on the server, the SERVER authors a standard (a ZDO of its own,
+    // no builder, no health key) at an outpost and after every capture, and writes the Kit.OutpostKey family on it. Nothing
+    // here needs it to be built by a player: the registry counts a standard from its Awake, and what it shows is read from
+    // its ZDO. The family is read here (OutpostFacts), never written.
     public static class OutpostColours
     {
         private static readonly List<OutpostStandard> Standing = new List<OutpostStandard>();
@@ -90,6 +96,29 @@ namespace GuildyMcWarface
             return best;
         }
 
+        /// <summary>The standing standard whose look this piece wears: the piece itself when it is a standing standard, else the
+        /// nearest standing standard within the radius, which is the one <see cref="ClothTint.Resolve"/> follows. Null when
+        /// there is none (the rule is off, nothing stands near, or the piece is not tinted cloth or is a placement ghost).</summary>
+        public static OutpostStandard StandardOf(Component piece)
+        {
+            try
+            {
+                if (!Kit.IsAlive(piece)) return null;
+                OutpostStandard self = piece.GetComponent<OutpostStandard>();
+                if (self != null) return self.IsStanding ? self : null;
+                float radius = Radius;
+                if (radius <= 0f || Standing.Count == 0) return null;
+                ClothTint tint = piece.GetComponent<ClothTint>();
+                if (tint == null || tint.View == null) return null;
+                return Nearest(piece.transform.position, radius);
+            }
+            catch (Exception ex)
+            {
+                Warn(Kit.IsAlive(piece) ? piece.name : "a piece", ex);
+                return null;
+            }
+        }
+
         internal static void Add(OutpostStandard s)
         {
             if (!Standing.Contains(s)) Standing.Add(s);
@@ -119,14 +148,46 @@ namespace GuildyMcWarface
         }
     }
 
-    /// <summary>On every OP_Standard instance: puts it in <see cref="OutpostColours"/>' registry and tells the pieces round it when it appears, changes or goes.</summary>
+    /// <summary>What the capture rule's server wrote on a standard's ZDO (Kit.OutpostKey and the four after it). Read only. A standard
+    /// the capture rule knows nothing about reads as all zeroes, and <see cref="IsOutpost"/> is false: it then behaves as in 0.1.0.</summary>
+    public readonly struct OutpostFacts
+    {
+        public readonly int Outpost;            // OP_outpost
+        public readonly long HolderPlayer;      // OP_holderPlayer, 0 when a guild holds (or nobody)
+        public readonly string HolderName;      // OP_holderName
+        public readonly bool Shielded;          // OP_shield == 1
+        public readonly int ShieldWhy;          // OP_shieldWhy
+
+        public OutpostFacts(int outpost, long holderPlayer, string holderName, bool shielded, int shieldWhy)
+        {
+            Outpost = outpost; HolderPlayer = holderPlayer; HolderName = holderName ?? ""; Shielded = shielded; ShieldWhy = shieldWhy;
+        }
+
+        /// <summary>This standard is the capture point of an outpost the server manages. Everything else here means nothing without it.</summary>
+        public bool IsOutpost => Outpost != 0;
+
+        public static OutpostFacts Read(ZDO zdo)
+        {
+            if (zdo == null) return default(OutpostFacts);
+            return new OutpostFacts(zdo.GetInt(Kit.OutpostKey, 0), zdo.GetLong(Kit.HolderPlayerKey, 0L), zdo.GetString(Kit.HolderNameKey, ""),
+                zdo.GetInt(Kit.ShieldKey, 0) == 1, zdo.GetInt(Kit.ShieldWhyKey, 0));
+        }
+    }
+
+    /// <summary>On every OP_Standard instance: puts it in <see cref="OutpostColours"/>' registry and tells the pieces round it when it appears, changes or goes.
+    /// With the capture rule it also says whose the outpost is (hover) and puts its holder's own design up (AutoDesign).</summary>
     public class OutpostStandard : MonoBehaviour
     {
+        private const int AutoDesignTries = 3;
+        private const float AutoDesignEvery = 10f;
+
         private ZNetView _nview;
         private ClothTint _tint;
         private bool _seen;                         // counted as standing at least once (the placement ghost never is)
         private uint _revision = uint.MaxValue;
         private string _shown;
+        private int _autoTries;
+        private float _autoAt = -1000f;
 
         /// <summary>A real, placed standard with a live ZDO. False for the placement ghost, and from the moment its ZDO is reset.</summary>
         public bool IsStanding
@@ -139,6 +200,82 @@ namespace GuildyMcWarface
         }
 
         public ZDOID Id => IsStanding ? _nview.GetZDO().m_uid : default(ZDOID);
+
+        /// <summary>What the capture rule's server says about this standard right now; all zeroes when it says nothing.</summary>
+        public OutpostFacts Facts => IsStanding ? OutpostFacts.Read(_nview.GetZDO()) : default(OutpostFacts);
+
+        // ---- the hover lines (0.2.0) ----
+
+        /// <summary>The lines this standard adds under its name, each led by a line break: who holds the outpost, and, while OP_shield
+        /// is 1, why nothing can harm it. "" for a standard that is not an outpost's (hover exactly as in 0.1.0). <paramref name="say"/>
+        /// turns a token and an optional word into text: the game's Localize in play, the English table in the self-test.</summary>
+        public static string HoverLines(OutpostFacts facts, Func<string, string, string> say)
+        {
+            if (!facts.IsOutpost) return "";
+            var text = new StringBuilder();
+            string who = CleanName(facts.HolderName);
+            if (who.Length > 0) text.Append('\n').Append(say("$gmw_outpost_held", who));
+            if (facts.Shielded) text.Append('\n').Append(say(ShieldToken(facts.ShieldWhy), null));
+            return text.ToString();
+        }
+
+        /// <summary>OP_shieldWhy as a token: 1 = taken recently, 2 = its holders are away; anything else the server may add later says it generally.</summary>
+        public static string ShieldToken(int why) =>
+            why == 1 ? "$gmw_outpost_shield_taken" : why == 2 ? "$gmw_outpost_shield_away" : "$gmw_outpost_shield_generic";
+
+        /// <summary>A holder's name as shown: the hover is rich text, so a name carrying angle brackets must not open a tag (or blow the line up).</summary>
+        public static string CleanName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            var clean = new StringBuilder(name.Length);
+            foreach (char c in name)
+            {
+                if (c == '<' || c == '>' || char.IsControl(c)) continue;
+                clean.Append(c);
+                if (clean.Length >= 40) break;
+            }
+            return clean.ToString().Trim();
+        }
+
+        /// <summary>The hover lines for this standard in the player's language. The name is put in AFTER the words are translated
+        /// (Localize(token, word)), so a name that looks like a token is never read as one.</summary>
+        public string HoverLines()
+        {
+            Localization loc = Localization.instance;
+            if (loc == null || !IsStanding) return "";
+            return HoverLines(Facts, (token, word) => word == null ? loc.Localize(token) : loc.Localize(token, word));
+        }
+
+        // ---- a guildless holder's own design goes up by itself (0.2.0) ----
+
+        // The painter's own path, run for the local player when they are the holder of a standard that wears no design: a
+        // capture posts a fresh standard (the server's, no design), and the holder's own colours should fly from it without
+        // their having to open the painter. It asks as any painter does (ClothPainter.Request): written directly when this
+        // game owns the standard, else sent to its owner, which checks the holder rule again before writing. "Once": it stops
+        // the moment the design is stored; if the owner has not taken it (a lost RPC, the owner not yet answering) it tries up
+        // to AutoDesignTries times, AutoDesignEvery seconds apart, then leaves the standard alone for this load.
+        private void AutoDesign()
+        {
+            try
+            {
+                if (_autoTries >= AutoDesignTries || Time.unscaledTime - _autoAt < AutoDesignEvery) return;
+                Player me = Player.m_localPlayer;
+                if (me == null || !IsStanding) return;
+                ZDO zdo = _nview.GetZDO();
+                OutpostFacts facts = OutpostFacts.Read(zdo);
+                long mine = me.GetPlayerID();
+                if (!facts.IsOutpost || facts.HolderPlayer == 0L || facts.HolderPlayer != mine) return;      // the cheap exits first: every standard polls every second
+                string own = ClothPainter.OwnText();
+                if (!ClothPainter.WantsAutoDesign(facts, mine, zdo.GetString(Kit.DesignKey, ""), own, ClothPainter.Enabled, ClothPainter.LocalInGuild())) return;
+                if (_tint == null) _tint = GetComponent<ClothTint>();
+                if (_tint == null || _tint.View == null) return;
+                _autoTries++;
+                _autoAt = Time.unscaledTime;
+                Plugin.Log.LogInfo($"GuildyMcWarface: you hold the outpost this standard marks and it wears no design: putting your own design on it (try {_autoTries} of {AutoDesignTries}).");
+                ClothPainter.Request(_tint, own);
+            }
+            catch (Exception ex) { OutpostColours.Warn(name, ex); }
+        }
 
         /// <summary>What this standard shows, so what its outpost shows: its own stored design or colour, else the server's default.</summary>
         public ClothDesign Shows()
@@ -174,6 +311,7 @@ namespace GuildyMcWarface
             try
             {
                 if (!IsStanding) return;
+                AutoDesign();
                 uint revision = _nview.GetZDO().DataRevision;
                 if (revision == _revision) return;
                 _revision = revision;
@@ -198,8 +336,35 @@ namespace GuildyMcWarface
         }
     }
 
-    // Nothing to patch: the standard's own component and ClothTint's existing hooks carry the rule. Kept in the plugin's
-    // patch list so a later hook has its place.
+    // 0.2.0: an outpost's standard gives nothing back when it falls. The capture rule's server posts a standard for free after
+    // every capture, and vanilla drops a third of a piece's cost (at least one of each item, the trophy included) for a piece
+    // no player placed (Piece.DropResources: `if (!IsPlacedByPlayer()) dropCount = Max(1, dropCount / 3)`): two sides trading an
+    // outpost back and forth would print iron and trophies. A founder's own standard is spent the same way once the server
+    // has made it an outpost's (OP_outpost set): the founding cost is the price of the ground, not loot for whoever breaks it.
+    // A standard no capture rule manages (no OP_outpost, built by a player) drops exactly what it did in 0.1.0.
+    // A prefix's bool means "run the original": true for everything that is not such a standard.
     [HarmonyPatch]
-    public static class OutpostColoursPatches { }
+    public static class OutpostColoursPatches
+    {
+        [HarmonyPatch(typeof(Piece), nameof(Piece.DropResources))]
+        [HarmonyPrefix]
+        private static bool DropResourcesPrefix(Piece __instance)
+        {
+            try
+            {
+                if (__instance == null) return true;
+                OutpostStandard standard = __instance.GetComponent<OutpostStandard>();
+                if (standard == null) return true;
+                return !SpendsItsCost(standard.Facts, __instance.GetCreator());
+            }
+            catch (Exception ex)
+            {
+                OutpostColours.Warn("a standard's drop", ex);
+                return true;
+            }
+        }
+
+        /// <summary>A standard that drops nothing when it falls: an outpost's (the server manages it), or one no player built.</summary>
+        public static bool SpendsItsCost(OutpostFacts facts, long creator) => facts.IsOutpost || creator == 0L;
+    }
 }

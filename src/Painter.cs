@@ -11,11 +11,18 @@ namespace GuildyMcWarface
     //   - the standard, both tents and the pennant line answer nothing else, so they answer Use ("[E] Paint cloth");
     //   - the bedroll and the supply cache answer Use with vanilla's Bed and Container, untouched, so the painter is on
     //     Shift + Use there (the game's own alt-use, as a tame animal's rename): Bed and Container ignore alt-use.
-    // Who may paint: the piece's builder (Piece.GetCreator) or an admin, and only a player with no guild (with Guilds
-    // installed, a guild member's cloth takes the guild's colour). Checked twice, as Sailwright does: the painter does not
-    // open for others, and the ZDO's owner checks the requester again before writing (an RPC to the owner; ownership is
-    // never taken). Griefing protection, not anti-cheat: a modified client can write any ZDO it owns. The guild check runs
-    // on the requester's game only (whether Guilds answers for another player on a server is not verified, DESIGN A-7).
+    // Who may paint: the piece's builder (Piece.GetCreator), an admin, or (0.2.0, the capture rule) the HOLDER of the outpost the
+    // piece belongs to; and only a player with no guild (with Guilds installed, a guild member's cloth takes the guild's colour).
+    // The holder is the player whose id the capture rule's server wrote on the standard (Kit.HolderPlayerKey): the standard
+    // itself, and the cloth pieces that follow it (OutpostColours.StandardOf). Checked twice, as Sailwright does: the painter
+    // does not open for others, and the ZDO's owner checks the requester again before writing (an RPC to the owner; ownership
+    // is never taken), with the same rule. Griefing protection, not anti-cheat: a modified client can write any ZDO it owns. The
+    // guild check runs on the requester's game only (whether Guilds answers for another player on a server is not verified,
+    // DESIGN A-7).
+    //
+    // A standard the SERVER authored has no builder (Piece.GetCreator is 0, its ZDO has no creator key). Id 0 must therefore
+    // never count as anybody: MayPaint refuses it before it compares, so a requester whose id could not be worked out is not
+    // taken for the "builder" of such a piece, nor for the holder of an outpost nobody holds.
     //
     // The player's last applied design is their own, kept in the character (Player.m_customData, so it travels with them):
     // the next cloth piece they build is stamped with it (StampOnBuilt) and the placement ghost shows it (TryOwnDesign).
@@ -136,7 +143,25 @@ namespace GuildyMcWarface
         {
             if (piece == null) return false;
             if (admin) return true;
-            return playerId != 0L && Creator(piece) == playerId;
+            if (playerId == 0L) return false;                 // 0 is "nobody": a server-authored piece has creator 0, an unheld outpost has holder 0
+            // An outpost's own STANDARD is its holder's alone: a founder whose standard became an outpost's keeps no right to
+            // repaint it once the holder is somebody else (an admin's terr_holder changes the holder without replacing the
+            // standard). The cloth round it keeps the builder rule: those pieces are still the builder's own.
+            OutpostStandard self = piece.GetComponent<OutpostStandard>();
+            if (self != null && self.Facts.IsOutpost) return self.Facts.HolderPlayer == playerId;
+            return Creator(piece) == playerId || HoldsOutpostOf(piece, playerId);
+        }
+
+        /// <summary>The piece is part of an outpost the capture rule's server manages (it is that outpost's standard, or follows one),
+        /// and <paramref name="playerId"/> is that standard's holder as the SERVER wrote it. False everywhere the capture rule is
+        /// not in play: a standard with no outpost id behaves as it did in 0.1.0.</summary>
+        public static bool HoldsOutpostOf(Component piece, long playerId)
+        {
+            if (playerId == 0L) return false;
+            OutpostStandard standard = OutpostColours.StandardOf(piece);
+            if (standard == null) return false;
+            OutpostFacts facts = standard.Facts;
+            return facts.IsOutpost && facts.HolderPlayer == playerId;
         }
 
         /// <summary>Why the local player may not paint this piece (a message token), or null when they may.</summary>
@@ -146,9 +171,23 @@ namespace GuildyMcWarface
             if (p == null || ZNet.instance == null || piece == null) return "$gmw_paint_msg_not_allowed";
             if (!Enabled) return "$gmw_paint_msg_off";
             if (LocalInGuild()) return "$gmw_paint_msg_guild";
-            if (!MayPaint(piece, p.GetPlayerID(), ZNet.instance.LocalPlayerIsAdminOrHost())) return "$gmw_paint_msg_not_allowed";
+            if (!MayPaint(piece, p.GetPlayerID(), ZNet.instance.LocalPlayerIsAdminOrHost()))
+            {
+                // an outpost's piece names the holder too; every other piece says what it said in 0.1.0
+                OutpostStandard standard = OutpostColours.StandardOf(piece);
+                return standard != null && standard.Facts.IsOutpost ? "$gmw_paint_msg_not_holder" : "$gmw_paint_msg_not_allowed";
+            }
             return null;
         }
+
+        // ── a holder's own design goes up by itself (called by OutpostStandard) ──
+
+        /// <summary>Whether the local player's own design should be put on this standard now: they hold its outpost (the server's word),
+        /// it wears no design yet, they have an own design saved, they are not in a guild and the painter is on. Pure, so the
+        /// server's self-test can run it.</summary>
+        public static bool WantsAutoDesign(OutpostFacts facts, long localPlayerId, string storedDesign, string ownDesign, bool painterOn, bool inGuild) =>
+            painterOn && !inGuild && localPlayerId != 0L && facts.IsOutpost && facts.HolderPlayer == localPlayerId
+            && string.IsNullOrEmpty(storedDesign) && !string.IsNullOrEmpty(ownDesign);
 
         public static bool LocalMayPaint(Component piece) => LocalRefusal(piece) == null;
 
@@ -194,21 +233,30 @@ namespace GuildyMcWarface
                     Plugin.Log.LogInfo($"GuildyMcWarface: a paint request for {piece.name} from an unknown peer ({sender}) was ignored.");
                     return;
                 }
-                if (!MayPaint(piece, playerId, admin))
-                {
-                    Plugin.Log.LogInfo($"GuildyMcWarface: a paint request for {piece.name} from player {playerId} was refused: neither its builder nor an admin.");
-                    return;
-                }
-                string clean = ClothDesign.Normalise(design);
-                ZDO zdo = nview.GetZDO();
-                if (zdo.GetString(Kit.DesignKey, "") == clean) return;
-                zdo.Set(Kit.DesignKey, clean);
-                Plugin.Log.LogInfo($"GuildyMcWarface: {Utils.GetPrefabName(piece.gameObject)} painted by player {playerId}{(admin ? " (admin)" : "")}: {(clean.Length > 0 ? clean : "design taken off")}.");
+                WriteDesign(piece, nview, playerId, admin, design);
             }
             catch (Exception ex)
             {
                 Plugin.Log.LogWarning($"GuildyMcWarface: a paint request could not be handled (the piece keeps its cloth): {ex.Message}");
             }
+        }
+
+        /// <summary>The owner's half once the requester is known: the rule (builder, holder of the outpost, or admin), then the write.
+        /// Split from <see cref="OnRequest"/> so the server's self-test can drive it with a made-up requester. True when the
+        /// piece now carries the design asked for.</summary>
+        internal static bool WriteDesign(Component piece, ZNetView nview, long playerId, bool admin, string design)
+        {
+            if (!MayPaint(piece, playerId, admin))
+            {
+                Plugin.Log.LogInfo($"GuildyMcWarface: a paint request for {piece.name} from player {playerId} was refused: not its builder, not the holder of its outpost, not an admin.");
+                return false;
+            }
+            string clean = ClothDesign.Normalise(design);
+            ZDO zdo = nview.GetZDO();
+            if (zdo.GetString(Kit.DesignKey, "") == clean) return true;
+            zdo.Set(Kit.DesignKey, clean);
+            Plugin.Log.LogInfo($"GuildyMcWarface: {Utils.GetPrefabName(piece.gameObject)} painted by player {playerId}{(admin ? " (admin)" : "")}: {(clean.Length > 0 ? clean : "design taken off")}.");
+            return true;
         }
 
         /// <summary>Who sent a request: their character's player id, and whether the admin list holds them (Sailwright's SailNet.Identify).</summary>
@@ -274,9 +322,20 @@ namespace GuildyMcWarface
             {
                 Piece piece = GetComponent<Piece>();
                 string text = piece != null ? piece.m_name : "";
-                if (_nview != null && _nview.IsValid() && ClothPainter.LocalMayPaint(this))
-                    text += "\n[<color=yellow><b>$KEY_Use</b></color>] $gmw_paint_hover";
-                return Localization.instance != null ? Localization.instance.Localize(text) : text;
+                const string hint = "\n[<color=yellow><b>$KEY_Use</b></color>] $gmw_paint_hover";
+                bool mayPaint = _nview != null && _nview.IsValid() && ClothPainter.LocalMayPaint(this);
+                Localization loc = Localization.instance;
+
+                // The capture rule's standard says whose it is (0.2.0): lines under the name, before the key hint, localized on
+                // their own so a holder's name is never scanned for tokens. Every other piece, and a standard that is not an
+                // outpost's, takes the one-piece path below: the same text as in 0.1.0.
+                OutpostStandard standard = GetComponent<OutpostStandard>();
+                string lines = standard != null ? standard.HoverLines() : "";
+                if (lines.Length > 0 && loc != null)
+                    return loc.Localize(text) + lines + (mayPaint ? loc.Localize(hint) : "");
+
+                if (mayPaint) text += hint;
+                return loc != null ? loc.Localize(text) : text;
             }
             catch { return ""; }
         }

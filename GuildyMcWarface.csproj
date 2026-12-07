@@ -4,7 +4,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>GuildyMcWarface</AssemblyName>
     <Description>A war-camp build kit for guild wars: an outpost standard, palisade wall and gate, watch platform, tents, bedroll, supply cache and more.</Description>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <LangVersion>latest</LangVersion>
     <RootNamespace>GuildyMcWarface</RootNamespace>
     <NoWarn>CS8632;CS0618</NoWarn>

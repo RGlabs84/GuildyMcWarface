@@ -1,7 +1,10 @@
 # GuildyMcWarface and the outposts: design
 
-Written 2026-12-06. Status: **part A is spec only; part B is built as GuildyMcWarface 0.1.0, server-smoked and run in the
-real client by the autotest** (`STATUS.md`, `DESIGN-CHECK.tsv`). The folder was `Outposts` until the owner's "rename the
+Written 2026-12-06. Status (2026-12-07): **part A is BUILT as TerroritySmellatory 0.7.0 and part B's capture side as
+GuildyMcWarface 0.2.0, both local on branch `feature/capture-rule`, not published; no game client has run either yet.** What is
+tested and what is not is in each mod's `STATUS.md`. Part A as built follows A-10 (the owner's answers) and A-11 (what the lead
+decided while building), not the first draft in A-1 to A-9 where they differ. GuildyMcWarface 0.1.0 (part B without capture) is
+published, server-smoked and run in the real client by the autotest (`DESIGN-CHECK.tsv`, still 0.1.0's). The folder was `Outposts` until the owner's "rename the
 folder" (2026-12-06); it is `GuildyMcWarface` now.
 
 Capturable outposts for the Blood Fury PvP server. Two pieces of work that ship together:
@@ -53,6 +56,9 @@ Each numbered claim (A1, B1 …) is a promise the finished work can be checked a
 - "no one care about the icon license, lets get this finished" (2026-12-07, to the release gate's open steps. The icon
   model's licence is the owner's to accept, and is accepted. "Finished" is taken as: fold the release zip and run what is
   left of the gate. It is NOT taken as the word to upload.)
+- "push to 3, as wubarrk" (2026-12-07: the word to upload. Team Wubarrk on Thunderstore and Hexium, the GitHub release on
+  the studio's RGlabs84 account.) Then, asked which way to go because Thunderstore has Guilds only up to 1.1.13 and would
+  refuse a pin of 1.1.14: "Pin 1.1.13, push all 3". So the published manifest lists Smoothbrain-Guilds-1.1.13.
 - "dont forget readme v3.1" (2026-12-06; `README.src.md` and `readme_gen.py`, forged to `HexiumDist/README.md`)
 - "we never discussed how it gets captured..or anything else...ask as a series of questions" (2026-12-06). The sixteen
   answers are in "The owner's answers" below; where they differ from a claim written earlier, the answer wins.
@@ -254,7 +260,42 @@ stay put.
   take, defend nor block.
 - **A47.** *Lock* (answer 8). `CaptureLockMinutes` defaults to 45, not 60.
 - **Open, from the answers:** how the server keeps a client from damaging a standard whose holders are away (A42: the
-  blow lands on whichever game owns the standard); what a founded outpost's radius should default to.
+  blow lands on whichever game owns the standard); what a founded outpost's radius should default to. Both settled in A-11.
+
+### A-11. Built 2026-12-07, and what the lead decided while building (the owner was told each; none objected to yet)
+
+The owner, 2026-12-07: "i just notced in GuildyMcWarface, there is no mention of PVP or the takeover mechanic?", then
+"get it all done" and "use 4 subs of sonnet to build our and you review", then "go go go", then (asked whether the client
+autotests may run once the job gate is clear) "Yes, when clear".
+
+- **A48. A shielded standard that falls is put back** (settles the first open point). Each game refuses damage to a standard
+  whose `OP_shield` is 1 (both `WearNTear.RPC_Damage` and `ApplyDamage`); the SERVER is the authority: a standard that
+  disappears while the server's own shield was up is posted again, the holder keeps the outpost, the holders are told.
+- **A49. Founded outposts:** radius 30 m by default (`FoundedOutpostRadius`, the kit's own outpost radius); one founded
+  outpost per side (`MaxFoundedPerSide`); 150 m between capture points (`MinOutpostDistance`); a founded outpost starts
+  locked like a captured one, with build and access protection and a holders-only Sanctuary (regen x1.25, two settings).
+- **A50. A founded outpost left neutral expires** after `FoundedNeutralExpiryMinutes` (30; 0 keeps it). NOT in the owner's
+  answers: the lead's addition so abandoned founded outposts do not pile up. Admin-marked outposts never expire.
+- **A51. Sides are resolved by the server.** Guilds 1.1.14 reads its guild files on the server (decompile), so the server
+  asks Guilds for each connection's guild; a guildless player is a side alone. Nothing a client says about its guild is
+  believed. Read from the decompile, never run with Guilds loaded.
+- **A52. The grace after the last holder logs off applies only when NO holder is online.** As first written,
+  `MinDefendersOnline` above 1 would have done nothing.
+- **A53. The standard's ground.** A dedicated server knows only the world's original height, so the first player's game to
+  load a server-posted standard moves it onto the real ground (height only) and the server reuses that height.
+- **A54. A deleted guild's outposts go neutral, a renamed guild keeps them** (A12), but a guild counts as gone only after
+  two minutes missing with no failed lookup and a non-empty guild list.
+- **A55. Founding is judged by the server.** A standard already standing when the server starts is left alone (worlds
+  from the kit's 0.1.0 keep their standards); the builder must be within 100 m of a new one; a refused standard is removed
+  and its cost refunded once by the builder's own game on the server's notice.
+- **A56. An outpost's standard drops nothing when it falls and is its holder's alone to paint** (kit 0.2.0): vanilla's
+  one-third drop on a free server-posted standard would have printed iron and trophies.
+- **A57. The supply trickle** skips a cache that is open or has a player within 12 m, and writes nothing unless the item
+  counts before and after add up.
+- **A58. Standards brought up in the same release** (the owner's standing rule): TerroritySmellatory's panel is a
+  menus-v2 window, and every player-visible string of the mod is 9L (473 keys, English and nine machine translations).
+  The server's replies stay English on the wire and are worded by each reader's game.
+- Not built: capture hours; taxes; a respawn point granted by the mod. Not assessed: everything that needs a second player.
 
 ---
 

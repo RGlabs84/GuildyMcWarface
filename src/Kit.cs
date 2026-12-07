@@ -49,12 +49,22 @@ namespace GuildyMcWarface
 
         // Saved on a piece's ZDO. TerroritySmellatory (or anything else) may rewrite TintKey on the server; every client
         // repaints within a second (ClothTint). Written on a STANDARD it recolours the whole outpost: every cloth piece
-        // within OutpostRadius of it follows (OutpostColours, B16.1). That is the whole contract between the two mods,
-        // beside the prefab names.
+        // within OutpostRadius of it follows (OutpostColours, B16.1). Those keys, the five below them, and the prefab names
+        // are the whole contract between the two mods (no assembly reference either way).
         public const string TintKey = "OP_tint";              // string, RRGGBB
         public const string DesignKey = "OP_design";          // string, a painter's design (B19); wins over TintKey on the same piece
         public const string GuildIdKey = "OP_guild";          // int, Guilds' Guild.General.id of the builder's guild
         public const string GuildNameKey = "OP_guildName";    // string
+
+        // The capture rule's keys (TerroritySmellatory 0.7.0). Written ONLY by that mod's server, on the standard of an outpost
+        // it manages; the kit reads them and never writes one (the server's word: a client cannot make itself a holder). The
+        // ZDO keeps one table per type, so a writer must pass a value of the declared type: a long for the holder's id (an int
+        // constant would land in the int table and read here as absent).
+        public const string OutpostKey = "OP_outpost";            // int, the territory id this standard is the capture point of; 0 or absent = not an outpost's
+        public const string HolderPlayerKey = "OP_holderPlayer";  // long, the holding player's id when the holder is a guildless player; else 0
+        public const string HolderNameKey = "OP_holderName";      // string, the holder's name (a guild's, or the player's)
+        public const string ShieldKey = "OP_shield";              // int, 1 while the standard takes no damage
+        public const string ShieldWhyKey = "OP_shieldWhy";        // int, why: 1 = taken recently, 2 = its holders are away
 
         public static readonly PieceDef[] Defs =
         {

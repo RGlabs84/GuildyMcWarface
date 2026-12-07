@@ -6,8 +6,9 @@ using HarmonyLib;
 namespace GuildyMcWarface
 {
     // GuildyMcWarface: the war-camp kit of DESIGN.md part B (the folder was named Outposts until 2026-12-06). Pure BepInEx, no Jotunn.
-    // Twelve pieces whose prefab names start OP_; TerroritySmellatory finds the standard by that name and nothing else
-    // links the two mods (B4).
+    // Twelve pieces whose prefab names start OP_; TerroritySmellatory finds the standard by that name and the two mods share
+    // nothing else but the keys written on the standard's ZDO (Kit.TintKey and the capture rule's family, see Kit.cs): no
+    // assembly reference either way (B4). The capture rule is TerroritySmellatory 0.7.0's and optional.
     //
     // Guilds (Smoothbrain) gives the cloth its colour. It is a dependency of the PACKAGE (the owner, 2026-12-06), and a
     // soft one here: it is reached by reflection, and without it every cloth is the server's default colour.
@@ -17,7 +18,7 @@ namespace GuildyMcWarface
     {
         public const string PluginGUID = "wubarrk.guildymcwarface";
         public const string PluginName = "GuildyMcWarface";
-        public const string PluginVersion = "0.1.0";
+        public const string PluginVersion = "0.2.0";
 
         private readonly Harmony _harmony = new Harmony(PluginGUID);
 

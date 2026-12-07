@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.2.0
+
+Support for the capture rule of TerroritySmellatory 0.7.0. Built against Valheim 1.0.32 (network version 42). Install on the
+server and every player, as before. TerroritySmellatory is a separate, optional mod: the two share only the keys written on the
+standard, with no reference to each other. In a world without it, a standard behaves exactly as in 0.1.0.
+
+### Added
+- **A standard the server planted works like one you built.** The capture rule's server authors the standard itself, at an
+  outpost and after every capture, with no builder and no health saved on it. It wakes with the `Health` setting, shows the
+  colour written on it, recolours the cloth round it, and never fails for want of a builder.
+- **The standard says whose it is.** With the capture rule, its hover text gains the name of the holder and, while it cannot be
+  harmed, why: it was taken recently, or its holders are away.
+- **The holder may paint.** The player the server names as an outpost's holder can open the cloth painter on its standard and on
+  the cloth pieces that follow it. An outpost's own standard is its holder's alone to paint (and an admin's): whoever built it
+  first keeps no right once somebody else holds the outpost. The cloth round it stays its builder's too. The owner of the piece
+  checks again before it writes, with the same rule. The painter is still for players without a guild, and
+  `5 - Painter / Enabled` still shuts it.
+- **An outpost's standard gives nothing back when it falls.** The capture rule's server plants a standard for free after every
+  capture, and the game drops a third of a piece's cost for a piece no player placed: two sides trading an outpost would have
+  printed iron and trophies. A founder's own standard is spent the same way once it has founded an outpost. A standard in a
+  world without the capture rule drops what it did in 0.1.0.
+- **A holder's own design goes up by itself.** When the local player holds an outpost whose standard wears no design, and has a
+  design of their own saved from the painter, it is put on the standard once, through the painter's own checked path (up to
+  three tries if the owner does not answer).
+- **Five new lines of text in ten languages** (the hover lines and a message for a player who may not paint an outpost's piece).
+  The nine translations are machine translations until native speakers correct them.
+- **Server self-test**: a standard authored the way the capture rule's server authors it is woken and checked for its health, its
+  colour, who may paint it, its hover lines and the holder's design (13 checks, run by `tools/server-smoke.ps1`).
+
+### Notes
+- No new setting: the 32 settings of 0.1.0 are the same, and every one is still the server's.
+- The holder is the server's word. This mod reads it from the standard and never writes it.
+
 ## 0.1.0
 
 The first version. Built against Valheim 1.0.32 (network version 42). Install on the server and every player.

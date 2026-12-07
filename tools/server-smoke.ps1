@@ -7,7 +7,8 @@
 # Boots a private copy of the dedicated server (%USERPROFILE%\valheim-testbed\autotest-guildymcwarface\server-game) with
 # BepInEx 5.4.2360 + GuildyMcWarface (bin/ and the bundle from HexiumDist/plugins), a fresh world and GMW_SELFTEST=1, waits
 # for the world, then for the plugin's self-test to finish (every prefab resolves; a live instance of every piece wakes;
-# the outpost colour of B16.1 as the server resolves it: near, far, nearest, recoloured, removed), and stops it (a hidden Windows server cannot be sent Ctrl+C: it is killed; the shutdown save is not checked).
+# the outpost colour of B16.1 as the server resolves it: near, far, nearest, recoloured, removed; then the capture rule's side of a
+# standard the SERVER authored: it wakes with the configured health and shows OP_tint, who may paint it, its hover lines), and stops it (a hidden Windows server cannot be sent Ctrl+C: it is killed; the shutdown save is not checked).
 # 9L: a Swedish translation override (one real key, one unknown) and a broken French file: the override must load, the
 # broken file only warn. The registry (HKCU\Software\IronGate) is exported before and put back after.
 # Exit 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2/3 could not run.
@@ -26,9 +27,10 @@ $Version = (Select-String "$Mod\src\Plugin.cs" -Pattern 'PluginVersion = "([^"]+
 # only the English dictionary's own lines ({ "gmw_key", "text" }, one per line)
 $Tokens = ([regex]::Matches((Get-Content "$Mod\src\GmwLocalization.cs" -Raw -Encoding utf8), '(?m)^\s*\{\s*"gmw_\w+",\s*"')).Count
 $Pieces = ([regex]::Matches((Get-Content "$Mod\src\Kit.cs" -Raw -Encoding utf8), 'new PieceDef \{ Prefab = "')).Count
-# the patch classes the plugin applies (Plugin.PatchTypes), and the outpost-colour checks the self-test runs (SelfTest.OutpostChecks)
+# the patch classes the plugin applies (Plugin.PatchTypes), and the outpost-colour and capture-rule checks the self-test runs (SelfTest.OutpostChecks, SelfTest.CaptureChecks)
 $PatchClasses = ([regex]::Matches([regex]::Match((Get-Content "$Mod\src\Plugin.cs" -Raw -Encoding utf8), '(?s)PatchTypes\s*=\s*\{(.*?)\};').Groups[1].Value, 'typeof\(')).Count
 $OutpostChecks = @([regex]::Matches([regex]::Match((Get-Content "$Mod\src\SelfTest.cs" -Raw -Encoding utf8), '(?s)OutpostChecks\s*=\s*\{(.*?)\};').Groups[1].Value, '"([\w-]+)"') | ForEach-Object { $_.Groups[1].Value })
+$CaptureChecks = @([regex]::Matches([regex]::Match((Get-Content "$Mod\src\SelfTest.cs" -Raw -Encoding utf8), '(?s)CaptureChecks\s*=\s*\{(.*?)\};').Groups[1].Value, '"([\w-]+)"') | ForEach-Object { $_.Groups[1].Value })
 
 foreach ($f in @($Dll, $Bundle, "$LT\denikson-BepInExPack_Valheim-5.4.2360.zip", "$Steam\valheim_server.exe")) { if (-not (Test-Path $f)) { Write-Output "smoke: missing $f"; exit 2 } }
 $newer = @(Get-ChildItem "$Mod\src", "$Mod\Translations" -Include *.cs, *.json -Recurse -File | Where-Object { $_.LastWriteTime -gt (Get-Item $Dll).LastWriteTime })
@@ -77,8 +79,8 @@ while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt $Wait) {
   if (-not $ready -and (Test-Path "$Out\console.log") -and (Select-String -Path "$Out\console.log" -Pattern 'Game server connected|Done generating locations|Opened Steam server' -Quiet)) {
     $ready = $true; Write-Output "smoke: server up after ~$([int]((Get-Date) - $t0).TotalSeconds) s; waiting for the self-test"
   }
-  # the outpost checks run last, in the same frame as the spawn checks' end line
-  if ($ready -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'selftest outpost (end|NOT ASSESSED)' -Quiet)) { $tested = $true; Start-Sleep -Seconds 5; break }
+  # the capture-rule checks run last, in the same frame as the outpost checks' end line
+  if ($ready -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'selftest capture (end|NOT ASSESSED)' -Quiet)) { $tested = $true; Start-Sleep -Seconds 5; break }
 }
 $exitedEarly = $p.HasExited
 if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 3 }
@@ -126,6 +128,16 @@ $oBegin = -1; $oEnd = -1
 for ($i = 0; $i -lt $L.Count; $i++) { if ($L[$i] -match 'selftest outpost begin') { $oBegin = $i }; if ($L[$i] -match 'selftest outpost end') { $oEnd = $i } }
 $outErrs = if ($oBegin -ge 0 -and $oEnd -gt $oBegin) { @($L[$oBegin..$oEnd] | Where-Object { $_ -match '\[(Error|Fatal)|Exception|NullReference' -and $_ -notmatch 'selftest outpost [\w-]+ FAIL' }) } else { @() }
 if ($outErrs.Count) { Write-Output '==== error lines while the outpost colour was checked'; $outErrs | Select-Object -First 20 }
+# 0.2.0, the capture rule's side of the standard: a standard the server AUTHORED (no builder, no health key, the OP_outpost keys on it)
+# woken the way the game wakes one; one 'selftest capture <check> OK|FAIL' line per check, then the end line
+$capOk = @($L | Where-Object { $_ -match 'selftest capture [\w-]+ OK' } | ForEach-Object { [regex]::Match($_, 'selftest capture ([\w-]+) OK').Groups[1].Value } | Sort-Object -Unique)
+$capFail = @($L | Where-Object { $_ -match 'selftest capture ([\w-]+ )?FAIL' }).Count
+$capMissing = @($CaptureChecks | Where-Object { $capOk -notcontains $_ })
+$capEnd = @($L | ForEach-Object { [regex]::Match($_, 'selftest capture (end: .*|NOT ASSESSED.*)$') } | Where-Object { $_.Success } | ForEach-Object { $_.Groups[1].Value.Trim() }) | Select-Object -First 1
+$cBegin = -1; $cEnd = -1
+for ($i = 0; $i -lt $L.Count; $i++) { if ($L[$i] -match 'selftest capture begin') { $cBegin = $i }; if ($L[$i] -match 'selftest capture end') { $cEnd = $i } }
+$capErrs = if ($cBegin -ge 0 -and $cEnd -gt $cBegin) { @($L[$cBegin..$cEnd] | Where-Object { $_ -match '\[(Error|Fatal)|Exception|NullReference' -and $_ -notmatch 'selftest capture [\w-]+ FAIL' }) } else { @() }
+if ($capErrs.Count) { Write-Output '==== error lines while the capture-rule standard was checked'; $capErrs | Select-Object -First 20 }
 $numbers = @($L | Where-Object { $_ -match 'GuildyMcWarface: OP_\w+: health [\d.]+ \(vanilla \w+ [\d.]+\), cost ' } | ForEach-Object { [regex]::Match($_, ': (OP_\w+): health').Groups[1].Value } | Sort-Object -Unique).Count
 $bundleLine = @($L | Where-Object { $_ -match 'GuildyMcWarface: art bundle opened in \d+ ms' }) | Select-Object -First 1
 $locLine = @($L | Where-Object { $_ -match 'GuildyMcWarface: Localization: ' }) | Select-Object -First 1
@@ -155,6 +167,8 @@ $checks = @(
   @("0 error / exception lines while the kit pieces were spawned ($($spawnErrs.Count))", ($spawnErrs.Count -eq 0 -and $iEnd -gt $iBegin)),
   @("B16.1 outpost colour on the server: $($outOk.Count) OK of $($OutpostChecks.Count) checks, $outFail failed$(if ($outMissing.Count) { "; not OK: $($outMissing -join ', ')" }) ($outEnd)", ($OutpostChecks.Count -gt 0 -and $outMissing.Count -eq 0 -and $outFail -eq 0 -and $outEnd -match "^end: $($OutpostChecks.Count) of $($OutpostChecks.Count) checks OK")),
   @("0 error / exception lines while the outpost colour was checked, beside its own FAIL lines ($($outErrs.Count))", ($outErrs.Count -eq 0 -and $oEnd -gt $oBegin)),
+  @("0.2.0 capture rule, a server-authored standard: $($capOk.Count) OK of $($CaptureChecks.Count) checks, $capFail failed$(if ($capMissing.Count) { "; not OK: $($capMissing -join ', ')" }) ($capEnd)", ($CaptureChecks.Count -gt 0 -and $capMissing.Count -eq 0 -and $capFail -eq 0 -and $capEnd -match "^end: $($CaptureChecks.Count) of $($CaptureChecks.Count) checks OK")),
+  @("0 error / exception lines while the capture-rule standard was checked, beside its own FAIL lines ($($capErrs.Count))", ($capErrs.Count -eq 0 -and $cEnd -gt $cBegin)),
   @("health and cost of every piece read from its vanilla donor and logged ($numbers of $Pieces)", ($numbers -eq $Pieces)),
   @("the config file was written with a Cost for every piece ($cfgCosts of $Pieces)", ($cfgCosts -eq $Pieces)),
   @("9L: 11 languages (10 built in + the Swedish override) of $Tokens tokens: $locLine", [bool]$locOk),

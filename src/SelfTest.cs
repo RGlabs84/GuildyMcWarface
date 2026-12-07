@@ -127,6 +127,7 @@ namespace GuildyMcWarface
             {
                 Plugin.Log.LogInfo("GuildyMcWarface: selftest spawn NOT ASSESSED: no world came up within 120 s");
                 Plugin.Log.LogInfo("GuildyMcWarface: selftest outpost NOT ASSESSED: no world came up within 120 s");
+                Plugin.Log.LogInfo("GuildyMcWarface: selftest capture NOT ASSESSED: no world came up within 120 s");
                 yield break;
             }
             Plugin.Log.LogInfo("GuildyMcWarface: selftest spawn begin");
@@ -199,6 +200,7 @@ namespace GuildyMcWarface
             }
             Plugin.Log.LogInfo($"GuildyMcWarface: selftest spawn end: {ok} of {Kit.Defs.Length} pieces spawned and woke");
             Outpost();
+            Capture();      // last: tools\server-smoke.ps1 stops the server once this group's end line is in the log
         }
 
         // B16.1, the outpost colour, as the server works it out (ClothTint.Resolve; nothing is drawn here). Every check runs
@@ -303,6 +305,241 @@ namespace GuildyMcWarface
                 }
                 if (end != null) Plugin.Log.LogInfo(end);
                 else Plugin.Log.LogInfo($"GuildyMcWarface: selftest outpost end: {ok} of {n} checks OK (radius {OutpostColours.Radius:0.#} m, {OutpostChecks.Length} expected)");
+            }
+        }
+
+        // 0.2.0, the capture rule's side of the standard. TerroritySmellatory's server authors an OP_Standard ZDO itself (the way its
+        // Guards.Author does: ZDOMan.CreateNewZDO, prefab hash, position, rotation, persistent, then the keys; no builder, no health
+        // key, no client ever "placed" it) and the game wakes an object on it when a player's area reaches it. This does the same,
+        // and wakes it the way ZNetScene.CreateObjects does (ZNetScene.CreateObject), then asks what the kit makes of it. The
+        // peer-to-peer parts (the RPC, who the requester is) need a second game and are not assessed here: the owner's half is
+        // driven directly with a made-up requester (ClothPainter.WriteDesign). Same-frame, for the reason above Spawn.
+        // One line per check, "selftest capture <check> OK|FAIL: ...", then "selftest capture end: N of M checks OK".
+        public static readonly string[] CaptureChecks =
+            { "authored", "creator-zero", "health", "tint", "registry", "follow", "facts", "no-outpost", "hover", "holder-paints", "owner-checks", "builder-rule", "auto-design" };
+
+        private static void Capture()
+        {
+            Plugin.Log.LogInfo("GuildyMcWarface: selftest capture begin");
+            var spawned = new List<GameObject>();
+            var authored = new List<ZDO>();
+            int ok = 0, n = 0;
+            string end = null;
+            void Report(string check, bool pass, string detail)
+            {
+                n++;
+                if (pass) ok++;
+                string line = $"GuildyMcWarface: selftest capture {check} {(pass ? "OK" : "FAIL")}: {detail}";
+                if (pass) Plugin.Log.LogInfo(line); else Plugin.Log.LogError(line);
+            }
+            try
+            {
+                PieceDef standardDef = Kit.Defs.FirstOrDefault(d => d.IsStandard), tentDef = Kit.Defs.FirstOrDefault(d => d.Prefab == "OP_WarTent");
+                float r = OutpostColours.Radius;
+                if (standardDef == null || !Kit.IsAlive(standardDef.Clone) || tentDef == null || !Kit.IsAlive(tentDef.Clone))
+                { end = "GuildyMcWarface: selftest capture NOT ASSESSED: the standard or the war tent was never built"; return; }
+                if (r <= 0f) { end = "GuildyMcWarface: selftest capture NOT ASSESSED: OutpostRadius is 0 on this server (the rule is off)"; return; }
+
+                Vector3 c = new Vector3(-800f, 500f, 800f);          // away from the spawn row (z 0) and the outpost group (-400, 400)
+                const string A = "2060C0", B = "30A050";
+                const long Holder = 7001L, Stranger = 7002L, Builder = 555L;
+                const string HolderName = "Bjorn <b>the</b> Holder";
+                float inside = r * 0.4f;
+
+                // The server's way of making one (TerroritySmellatory Guards.Author), then the game's way of waking it.
+                GameObject Author(Vector3 at, Action<ZDO> keys)
+                {
+                    ZDO z = ZDOMan.instance.CreateNewZDO(at, standardDef.Hash);
+                    authored.Add(z);
+                    z.SetPrefab(standardDef.Hash);                   // CreateNewZDO does not store it
+                    z.SetPosition(at);
+                    z.SetRotation(Quaternion.Euler(0f, 90f, 0f));
+                    z.Persistent = true;
+                    z.Distant = false;
+                    z.Type = ZDO.ObjectType.Default;
+                    keys(z);
+                    ZDOMan.instance.SetDirtySector(z);
+                    GameObject go = ZNetScene.instance.CreateObject(z);
+                    if (go != null) spawned.Add(go);
+                    return go;
+                }
+                GameObject MakeTent(Vector3 at)
+                {
+                    GameObject go = UnityEngine.Object.Instantiate(tentDef.Clone, at, Quaternion.identity);
+                    spawned.Add(go);
+                    return go;
+                }
+                ZDO Zdo(GameObject go) => go.GetComponent<ZNetView>().GetZDO();
+                string Shows(GameObject go) => go.GetComponent<ClothTint>().Resolve().CacheKey;
+                bool May(GameObject go, long id, bool admin) => ClothPainter.MayPaint(go.GetComponent<ClothPaintMark>(), id, admin);
+                Func<string, string, string> say = (token, word) => GmwText.English[token.Substring(1)].Replace("$1", word ?? "");
+                string dflt = ClothDesign.Default().CacheKey;
+                string design = new ClothDesign { Pattern = "quartered", Main = new Color32(0xC0, 0x40, 0x20, 255) }.Seal().Text;
+
+                // keys as the server writes them: the holder's id is a LONG (a different table from an int)
+                GameObject s = Author(c, z =>
+                {
+                    z.Set(Kit.TintKey, A);
+                    z.Set(Kit.GuildIdKey, 12);
+                    z.Set(Kit.GuildNameKey, "Ravens");
+                    z.Set(Kit.OutpostKey, 7);
+                    z.Set(Kit.HolderPlayerKey, Holder);
+                    z.Set(Kit.HolderNameKey, HolderName);
+                    z.Set(Kit.ShieldKey, 1);
+                    z.Set(Kit.ShieldWhyKey, 1);
+                });
+                // a standard that carries the holder keys but is not an outpost's (no OP_outpost): 0.1.0's, whatever else is on it
+                GameObject plain = Author(c + new Vector3(0f, 0f, r * 5f), z =>
+                {
+                    z.Set(Kit.TintKey, B);
+                    z.Set(Kit.HolderPlayerKey, Holder);
+                    z.Set(Kit.HolderNameKey, "Nobody Special");
+                    z.Set(Kit.ShieldKey, 1);
+                    z.Set(Kit.ShieldWhyKey, 2);
+                });
+                GameObject near = MakeTent(c + new Vector3(inside, 0f, 0f));
+                GameObject far = MakeTent(c + new Vector3(r + 8f, 0f, 0f));
+
+                if (s == null || plain == null)
+                {
+                    Report("authored", false, $"ZNetScene.CreateObject returned no object for the server-authored standard (outpost one {s != null}, plain one {plain != null}): the prefab hash does not lead to a prefab");
+                    return;
+                }
+                ZNetView view = s.GetComponent<ZNetView>();
+                Piece piece = s.GetComponent<Piece>();
+                WearNTear wear = s.GetComponent<WearNTear>();
+                OutpostStandard reg = s.GetComponent<OutpostStandard>();
+                bool sameZdo = view != null && view.IsValid() && ReferenceEquals(view.GetZDO(), authored[0]);
+                bool woke = piece != null && wear != null && wear.m_nview != null && Piece.s_allPieces.Contains(piece)
+                            && s.GetComponent<ClothTint>() != null && s.GetComponent<ClothPaintable>() != null && reg != null;
+                Report("authored", sameZdo && woke && s.name.StartsWith(standardDef.Prefab, StringComparison.Ordinal) && view.IsOwner(),
+                    $"made as the server makes one (no builder, no health key) and woken by ZNetScene.CreateObject: it lives on the ZDO the server authored {sameZdo}, Piece, WearNTear, ClothTint, OutpostStandard and the painter's mark all woke {woke}, this game owns it {view != null && view.IsOwner()}");
+
+                // Creator 0: Piece.Awake read no s_creator, so GetCreator() is 0 and IsPlacedByPlayer() is false.
+                ClothPaintMark mark = s.GetComponent<ClothPaintMark>();
+                bool zeroCreator = piece.GetCreator() == 0L && !piece.IsPlacedByPlayer() && ClothPainter.Creator(mark) == 0L;
+                bool none = !ClothPainter.MayPaint(mark, 0L, false), stranger = !ClothPainter.MayPaint(mark, Stranger, false), admin = ClothPainter.MayPaint(mark, 0L, true);
+                Report("creator-zero", zeroCreator && none && stranger && admin,
+                    $"creator {piece.GetCreator()} (want 0), placed by a player {piece.IsPlacedByPlayer()} (want False); player id 0 may paint it {!none} (want False), a stranger {!stranger} (want False), an admin {admin} (want True); nothing threw");
+
+                // Health: WearNTear.Awake took m_health from the prefab (the server's Health setting) and, with no s_health on the ZDO, reads it as full.
+                float want = Mathf.Max(1f, Configuration.standardHealth != null ? Configuration.standardHealth.Value : Configuration.DefaultStandardHealth);
+                if (Game.m_worldLevel > 0 && Game.instance != null) want += Game.m_worldLevel * Game.instance.m_worldLevelPieceHPMultiplier * want;      // WearNTear.Awake's own scaling
+                bool noHealthKey = Zdo(s).GetFloat(ZDOVars.s_health, -1f) == -1f;
+                Report("health", Mathf.Abs(wear.m_health - want) < 0.5f && wear.GetHealthPercentage() >= 0.999f && noHealthKey,
+                    $"it wakes with {wear.m_health:0.#} health (the Health setting, world level {Game.m_worldLevel}: want {want:0.#}), {wear.GetHealthPercentage() * 100f:0}% of it, and the server's ZDO still carries no health key {noHealthKey} (want True)");
+
+                Report("tint", Shows(s) == A && s.GetComponent<ClothTint>().Own() != null,
+                    $"the ZDO's OP_tint {A} is what it shows: {Shows(s)} (its own colour stored: {s.GetComponent<ClothTint>().Own() != null})");
+
+                bool counted = OutpostColours.Standards.Contains(reg) && reg.IsStanding;
+                bool followsItself = OutpostColours.TryFor(s.GetComponent<ClothTint>(), out _);
+                Report("registry", counted && !followsItself,
+                    $"counted by the outpost colours the moment CreateObject returns, before Start: in the registry {OutpostColours.Standards.Contains(reg)}, standing {reg.IsStanding}; follows another standard itself {followsItself} (want False)");
+
+                bool nearA = Shows(near) == A, farD = Shows(far) == dflt;
+                Zdo(s).Set(Kit.TintKey, B);                      // what the capture rule does on a capture: rewrites the colour on the server
+                bool nearB = Shows(near) == B && Shows(s) == B;
+                Zdo(s).Set(Kit.TintKey, A);
+                Report("follow", nearA && farD && nearB,
+                    $"a tent {inside:0.#} m from it shows {A}: {nearA}; a tent {r + 8f:0.#} m away shows the default {dflt}: {farD}; after the server rewrites OP_tint to {B} the tent and the standard show it: {nearB}");
+
+                OutpostFacts f = reg.Facts;
+                OutpostFacts fPlain = plain.GetComponent<OutpostStandard>().Facts;
+                Report("facts", f.IsOutpost && f.Outpost == 7 && f.HolderPlayer == Holder && f.HolderName == HolderName && f.Shielded && f.ShieldWhy == 1 && !fPlain.IsOutpost && fPlain.HolderPlayer == Holder,
+                    $"read back from the ZDO: outpost {f.Outpost} (want 7), holder {f.HolderPlayer} (want {Holder}), name '{f.HolderName}', shielded {f.Shielded} why {f.ShieldWhy} (want True, 1); the standard with no OP_outpost reads as no outpost: {!fPlain.IsOutpost}");
+
+                // A standard with no OP_outpost is 0.1.0's, whatever the holder keys on it say: no hover lines, nobody a holder, no design put up.
+                string plainHover = OutpostStandard.HoverLines(fPlain, say);
+                bool plainMay = ClothPainter.MayPaint(plain.GetComponent<ClothPaintMark>(), Holder, false);
+                bool plainAuto = ClothPainter.WantsAutoDesign(fPlain, Holder, "", design, true, false);
+                Report("no-outpost", plainHover.Length == 0 && !plainMay && !plainAuto,
+                    $"holder keys but no OP_outpost: hover lines '{plainHover}' (want none), its listed holder may paint {plainMay} (want False), its design goes up by itself {plainAuto} (want False)");
+
+                // The hover lines: the holder under the name; why it is shielded only while OP_shield is 1; nothing for a non-outpost.
+                string held = "\n" + say("$gmw_outpost_held", "Bjorn bthe/b Holder");
+                string cases = "";
+                bool hoverOk = true;
+                void Hover(string label, OutpostFacts facts, string wantText)
+                {
+                    string got = OutpostStandard.HoverLines(facts, say);
+                    bool pass = got == wantText;
+                    hoverOk &= pass;
+                    if (!pass) cases += $" [{label}: got '{got.Replace("\n", "|")}' want '{wantText.Replace("\n", "|")}']";
+                }
+                Hover("taken", f, held + "\n" + say("$gmw_outpost_shield_taken", null));
+                Hover("away", new OutpostFacts(7, Holder, "Mira", true, 2), "\n" + say("$gmw_outpost_held", "Mira") + "\n" + say("$gmw_outpost_shield_away", null));
+                Hover("generic0", new OutpostFacts(7, 0L, "Ravens", true, 0), "\n" + say("$gmw_outpost_held", "Ravens") + "\n" + say("$gmw_outpost_shield_generic", null));
+                Hover("generic9", new OutpostFacts(7, 0L, "Ravens", true, 9), "\n" + say("$gmw_outpost_held", "Ravens") + "\n" + say("$gmw_outpost_shield_generic", null));
+                Hover("open", new OutpostFacts(7, Holder, "Mira", false, 2), "\n" + say("$gmw_outpost_held", "Mira"));
+                Hover("nameless", new OutpostFacts(7, 0L, "", true, 1), "\n" + say("$gmw_outpost_shield_taken", null));
+                Hover("not-outpost", new OutpostFacts(0, Holder, "Mira", true, 1), "");
+                Hover("long-name", new OutpostFacts(7, 0L, new string('x', 100), false, 0), "\n" + say("$gmw_outpost_held", new string('x', 40)));
+                bool tokens = new[] { "gmw_outpost_held", "gmw_outpost_shield_taken", "gmw_outpost_shield_away", "gmw_outpost_shield_generic", "gmw_paint_msg_not_holder" }.All(GmwText.English.ContainsKey);
+                Report("hover", hoverOk && tokens && !OutpostStandard.CleanName(HolderName).Contains("<"),
+                    $"8 situations of the lines under the standard's name{(hoverOk ? " all as wanted" : cases)}; the name's angle brackets are cut ('{OutpostStandard.CleanName(HolderName)}'); every token has English: {tokens}");
+
+                // The holder may paint the standard and the cloth that follows it, no one else, and only the server's word counts.
+                bool a1 = May(s, Holder, false), a2 = !May(s, Stranger, false), a3 = May(near, Holder, false), a4 = !May(near, Stranger, false), a5 = !May(far, Holder, false), a6 = !May(s, 0L, false);
+                Zdo(s).Set(Kit.HolderPlayerKey, 0L);             // the outpost went to a guild, or to nobody
+                bool a7 = !May(s, Holder, false) && !May(near, Holder, false);
+                Zdo(s).Set(Kit.HolderPlayerKey, Holder);
+                Zdo(s).Set(Kit.OutpostKey, 0);                   // no longer an outpost's standard: back to 0.1.0's rule
+                bool a8 = !May(s, Holder, false) && !May(near, Holder, false);
+                Zdo(s).Set(Kit.OutpostKey, 7);
+                Report("holder-paints", a1 && a2 && a3 && a4 && a5 && a6 && a7 && a8,
+                    $"holder paints the standard {a1}, a stranger not {a2}; holder paints the tent {inside:0.#} m away {a3}, a stranger not {a4}; holder not the tent {r + 8f:0.#} m away {a5}; id 0 not {a6}; holder id cleared: neither {a7}; OP_outpost cleared: neither {a8} (all want True)");
+
+                // The owner's half (what OnRequest does once it knows the requester), driven with made-up requesters.
+                uint rev = Zdo(far).DataRevision;
+                bool o1 = !ClothPainter.WriteDesign(mark, view, Stranger, false, design) && Zdo(s).GetString(Kit.DesignKey, "") == "";
+                bool o2 = ClothPainter.WriteDesign(mark, view, Holder, false, design) && Zdo(s).GetString(Kit.DesignKey, "") == design;
+                ZNetView nearView = near.GetComponent<ZNetView>();
+                bool o3 = ClothPainter.WriteDesign(near.GetComponent<ClothPaintMark>(), nearView, Holder, false, design) && Zdo(near).GetString(Kit.DesignKey, "") == design;
+                bool o4 = !ClothPainter.WriteDesign(far.GetComponent<ClothPaintMark>(), far.GetComponent<ZNetView>(), Holder, false, design) && Zdo(far).DataRevision == rev;
+                bool o5 = ClothPainter.WriteDesign(far.GetComponent<ClothPaintMark>(), far.GetComponent<ZNetView>(), 0L, true, design) && Zdo(far).GetString(Kit.DesignKey, "") == design;
+                bool o6 = ClothPainter.WriteDesign(mark, view, Holder, false, "") && Zdo(s).GetString(Kit.DesignKey, "") == "";      // Reset
+                Report("owner-checks", view.IsOwner() && o1 && o2 && o3 && o4 && o5 && o6,
+                    $"this game owns it {view.IsOwner()}; a stranger's request refused {o1}; the holder's written on the standard {o2} and on the near tent {o3}; the holder's on the far tent refused {o4}; an admin's written {o5}; the holder's reset taken off {o6} (all want True)");
+
+                // 0.1.0's own rule is untouched: a builder paints what they built. (The creator is set on the live component only; nothing is saved.)
+                Piece plainPiece = plain.GetComponent<Piece>();
+                plainPiece.m_creator = Builder;
+                ClothPaintMark plainMark = plain.GetComponent<ClothPaintMark>();
+                bool b1 = ClothPainter.MayPaint(plainMark, Builder, false), b2 = !ClothPainter.MayPaint(plainMark, Stranger, false), b3 = ClothPainter.MayPaint(plainMark, Stranger, true);
+                plainPiece.m_creator = 0L;
+                Report("builder-rule", b1 && b2 && b3, $"a builder paints their own standard {b1}, a stranger not {b2}, an admin does {b3} (all want True)");
+
+                // A holder's own design goes up by itself: every condition is needed, none alone is enough.
+                bool w0 = ClothPainter.WantsAutoDesign(f, Holder, "", design, true, false);
+                bool wRest = !ClothPainter.WantsAutoDesign(f, Stranger, "", design, true, false)           // somebody else's game
+                             && !ClothPainter.WantsAutoDesign(f, Holder, design, design, true, false)      // it already wears a design
+                             && !ClothPainter.WantsAutoDesign(f, Holder, "", "", true, false)              // no design of their own saved
+                             && !ClothPainter.WantsAutoDesign(f, Holder, "", design, false, false)         // the painter is switched off
+                             && !ClothPainter.WantsAutoDesign(f, Holder, "", design, true, true)           // a guild member's cloth takes the guild's colour
+                             && !ClothPainter.WantsAutoDesign(new OutpostFacts(0, Holder, "x", false, 0), Holder, "", design, true, false)     // not an outpost's
+                             && !ClothPainter.WantsAutoDesign(new OutpostFacts(7, 0L, "Ravens", false, 0), 0L, "", design, true, false);       // a guild holds it, and this game has no player
+                Report("auto-design", w0 && wRest, $"put up when the local player holds it, it wears none, they have their own, no guild, painter on: {w0} (want True); each missing condition on its own stops it: {wRest} (want True)");
+            }
+            catch (Exception ex)
+            {
+                n++;
+                Plugin.Log.LogError($"GuildyMcWarface: selftest capture FAIL: threw {ex}");
+            }
+            finally
+            {
+                foreach (GameObject go in spawned)
+                {
+                    try { if (Kit.IsAlive(go)) ZNetScene.instance.Destroy(go); }
+                    catch (Exception ex) { Plugin.Log.LogError($"GuildyMcWarface: selftest capture: removing {go.name} threw {ex.Message}"); }
+                }
+                foreach (ZDO z in authored)       // one that never woke: nothing may stay in the test world
+                {
+                    try { if (ZDOMan.instance.GetZDO(z.m_uid) != null) ZDOMan.instance.DestroyZDO(z); }
+                    catch (Exception ex) { Plugin.Log.LogError($"GuildyMcWarface: selftest capture: removing an authored ZDO threw {ex.Message}"); }
+                }
+                if (end != null) Plugin.Log.LogInfo(end);
+                else Plugin.Log.LogInfo($"GuildyMcWarface: selftest capture end: {ok} of {n} checks OK ({CaptureChecks.Length} expected)");
             }
         }
     }

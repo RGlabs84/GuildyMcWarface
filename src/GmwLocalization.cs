@@ -81,6 +81,13 @@ namespace GuildyMcWarface
             { "gmw_paint_reset_tip", "Take the design off this piece: it goes back to its own colour or the default. The pieces you build next take the default again." },
             { "gmw_paint_cancel", "Cancel" },
             { "gmw_paint_cancel_tip", "Close without painting. The piece goes back to what everyone sees. Esc does the same." },
+            { "gmw_paint_msg_not_holder", "Only the builder of this piece, the holder of this outpost, or an admin may paint it." },
+
+            // an outpost's standard, with the capture rule on the server (src/OutpostColours.cs: the hover lines under its name)
+            { "gmw_outpost_held", "Held by $1" },
+            { "gmw_outpost_shield_taken", "Shielded: taken recently" },
+            { "gmw_outpost_shield_away", "Shielded: its holders are away" },
+            { "gmw_outpost_shield_generic", "Shielded: it cannot be harmed now" },
 
             // patterns (ClothPatterns.Ids: "gmw_pattern_" + id)
             { "gmw_pattern_solid", "Solid" },

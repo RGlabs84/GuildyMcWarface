@@ -21,6 +21,7 @@ RUNE_SEALS = {
     "ᛇ": "the twelve pieces",
     "ᚹ": "your guild's colour",
     "ᛊ": "the outpost standard",
+    "ᚦ": "capturable outposts",
     "ᚲ": "the cloth painter",
     "ᛉ": "the server's authority",
     "ᛃ": "the ledger of numbers",
@@ -47,7 +48,7 @@ ITEM_NAMES = {
 }
 # what each piece DOES, in the page's words (the code decides this in Kit.cs's Wire methods; change both together)
 PIECE_DOES = {
-    "OP_Standard": "🚩 marks an outpost: cloth within its radius flies its colour",
+    "OP_Standard": "🚩 marks an outpost: cloth within its radius flies its colour; with the capture rule it says who holds it",
     "OP_PalisadeWall": "🪵 a 2 m wall of tarred logs; snaps like a stake wall",
     "OP_PalisadeGate": "🚪 a double gate, as wide as two walls; opens like a door",
     "OP_WatchPlatform": "🗼 a lookout 4 m up; run at the ladder and it lifts you onto the deck",

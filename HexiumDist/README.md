@@ -3,7 +3,7 @@
 # ⚔️ GuildyMcWarface
 
 ![ᛏ GUILDYMCWARFACE · A WAR CAMP IN YOUR COLOURS](https://img.shields.io/badge/GUILDYMCWARFACE-A_WAR_CAMP_IN_YOUR_COLOURS-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTEgNUw1IDFMOSA1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
-![VERSION · 0.1.0](https://img.shields.io/badge/VERSION-0.1.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.2.0](https://img.shields.io/badge/VERSION-0.2.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · REQUIRED ON BOTH](https://img.shields.io/badge/CLIENT_%2B_SERVER-REQUIRED_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🏕️ **12 pieces** | 🚩 **Your colours** | 🎨 **A painter** | 🔒 **Locked** |
@@ -20,18 +20,18 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 ---
 
-![ᛞ NEW IN 0.1.0 · THE CAMP GOES UP](https://img.shields.io/badge/NEW_IN_0.1.0-THE_CAMP_GOES_UP-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.2.0 · A STANDARD WORTH TAKING](https://img.shields.io/badge/NEW_IN_0.2.0-A_STANDARD_WORTH_TAKING-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**The first version: the whole kit.**
+**The standard learns to change hands.**
 
 | You get | |
 |---|---|
-| 🏕️ **Twelve war-camp pieces** | built at a workbench from vanilla materials, under **War Camp** in the hammer |
-| 🚩 **Guild colours** | cloth in the colour of its builder's guild, and of the standard it stands under |
-| 🎨 **The cloth painter** | no guild? Paint your own pattern, colours and emblem |
-| 🌐 **Ten languages** | English, and nine machine translations you can correct yourself |
+| 🚩 **A standard the server can plant** | with TerroritySmellatory's capture rule, the standard it posts has the same health, colours and painter as one you built |
+| 🏷️ **It says whose it is** | look at it: who holds the outpost, and while nothing can harm it, why |
+| 🎨 **The holder may repaint** | the holder paints the standard and the cloth round it; a holder with no guild and a design saved has it put up on a standard they have just taken |
+| 🌐 **Ten languages** | five new lines, in English and nine machine translations you can correct yourself |
 
-🔹 Every setting is the server's: health, costs, the outpost's radius, the painter's switch.
+🔹 The capture rule is a second, optional mod. Without it nothing changes: every standard works as it did.
 
 ---
 
@@ -43,6 +43,7 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 | 🛡️ | you want **guild colours** | they come from the **Guilds** mod, which installs with this one. A builder with no guild gets the server's default colour, oxblood. |
 | 🔨 | you look for the pieces | take out the hammer near a **workbench** and pick **War Camp** in the Categories list. |
 | 🏆 | you want to plant a **standard** | it is a mid-game piece: it costs iron and a Draugr elite trophy. |
+| 🏴 | you want outposts that can be **captured** | install **TerroritySmellatory** 0.7.0 on the server as well. It is a separate, optional mod and this one does not need it. |
 | 🗼 | you build a **watch platform** | stand it on level ground. The ladder lifts you from its foot; on a slope it can fall short. |
 | 🎏 | you hang a **pennant line** | it needs something to hang from, like any banner: string it between two walls or posts. |
 
@@ -54,7 +55,7 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 | Piece | What it is | Built from |
 |---|---|---|
-| **Outpost Standard** | 🚩 marks an outpost: cloth within its radius flies its colour | 20 core wood, 10 iron, 10 leather scraps, 1 Draugr elite trophy |
+| **Outpost Standard** | 🚩 marks an outpost: cloth within its radius flies its colour; with the capture rule it says who holds it | 20 core wood, 10 iron, 10 leather scraps, 1 Draugr elite trophy |
 | **Palisade Wall** | 🪵 a 2 m wall of tarred logs; snaps like a stake wall | 6 wood, 2 core wood, 1 leather scraps |
 | **Palisade Gate** | 🚪 a double gate, as wide as two walls; opens like a door | 16 wood, 6 core wood, 8 iron nails, 2 leather scraps |
 | **Watch Platform** | 🗼 a lookout 4 m up; run at the ladder and it lifts you onto the deck | 12 wood, 8 core wood, 4 leather scraps, 2 resin |
@@ -118,7 +119,38 @@ The standard can be broken, and it is built to take a long beating. The server c
 
 ---
 
-![ᚲ IV · THE CLOTH PAINTER](https://img.shields.io/badge/IV-THE_CLOTH_PAINTER-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNOCAyTDMgN0w4IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
+![ᚦ IV · CAPTURABLE OUTPOSTS](https://img.shields.io/badge/IV-CAPTURABLE_OUTPOSTS-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgNEw4IDdMMyAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+**Break the standard, then hold the ground.**
+
+The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a second mod you can leave out. With it on the server, a standard is an outpost's capture point; this mod is what the standard looks like and what its holder can do. Without it, every standard works as in the chapter above.
+
+| With TerroritySmellatory 0.7.0 on the server | |
+|---|---|
+| 🪓 **a held outpost's standard is broken** | the outpost is nobody's, and whoever holds the ground long enough takes it |
+| 🚩 **the taker's standard goes up** | planted by the server, with the health you set and in the taker's colours: their guild's, or the design a guildless taker has saved. The cloth round it follows within a second |
+| 🏷️ **you look at a standard** | under its name: who holds the outpost, and while nothing can harm it, why: it was taken recently, or its holders are away |
+| 🎨 **you hold the outpost** | you may paint its standard and the cloth round it. With no guild and a design of your own saved, the standard you have just taken wears it by itself |
+| ⚙️ **you tune the rule** | how long a capture takes, when the standard is shielded and the rest are that mod's settings, on its page. The standard's health is still `Health` here |
+
+<details>
+<summary>📖 <b>Read the saga</b> — who counts as the holder, and what stays as it was</summary>
+
+**The server's word is the only word.** Who holds an outpost is written on the standard by the capture rule's server. This mod reads it and never writes it, so no player can make themselves the holder.
+
+**A guild holds as a guild.** The server writes the guild's colour on the standard, when the guild has one, and the cloth follows it. The painter is for players without a guild, so a guild's members do not open it, holders or not.
+
+**An outpost's standard gives nothing back when it falls.** The capture rule plants one for free after every capture, so breaking it pays out nothing, and a founder's standard is spent the same way once it has founded an outpost. An outpost's own standard is also its holder's alone to paint: whoever built it first keeps no right once somebody else holds the ground.
+
+**A standard that is no outpost's is as it was.** One that the capture rule does not manage, or a world without the rule: its builder or an admin paints it, and its hover has no line about a holder.
+
+**The painter's switch still shuts it all.** `Enabled` in the painter's section stops the holder's painting and the design that goes up by itself too.
+
+</details>
+
+---
+
+![ᚲ V · THE CLOTH PAINTER](https://img.shields.io/badge/V-THE_CLOTH_PAINTER-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNOCAyTDMgN0w4IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
 
 **No guild? Then your colours are your own.**
 
@@ -133,7 +165,7 @@ The standard can be broken, and it is built to take a long beating. The server c
 <details>
 <summary>📖 <b>Read the saga</b> — who may paint, and what shows where</summary>
 
-**The painter is for players without a guild.** A guild's cloth is the guild's colour, so a guild member is refused. You paint what you built; a server admin can paint anything.
+**The painter is for players without a guild.** A guild's cloth is the guild's colour, so a guild member is refused. You paint what you built, or the outpost you hold when the capture rule is on; a server admin can paint anything.
 
 **Ten patterns, six emblems or none.** The raven that comes on the banner, a wolf, a serpent, a sunwheel, a valknut and a hammer, in any colour and three sizes. Sixteen swatches, or type a colour as hex.
 
@@ -145,7 +177,7 @@ The standard can be broken, and it is built to take a long beating. The server c
 
 ---
 
-![ᛉ V · THE SERVER IS LAW](https://img.shields.io/badge/V-THE_SERVER_IS_LAW-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+![ᛉ VI · THE SERVER IS LAW](https://img.shields.io/badge/VI-THE_SERVER_IS_LAW-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
 
 **The server sets the rules. This mod has no setting of your own.**
 
@@ -195,7 +227,7 @@ Walk or run straight at the foot of the ladder, at the back of the tower. It lif
 <details>
 <summary>🛠️ <b>Paint a banner</b></summary>
 
-Leave your guild, or play without one. Build an outpost standard, look at it and press **Use**. Pick a pattern, a main and a second colour, an emblem and its colour, then **Apply**. The next tent you build takes your main colour by itself.
+Leave your guild, or play without one. Build an outpost standard, look at it and press **Use**. Pick a pattern, a main and a second colour, an emblem and its colour, then **Apply**. The next tent you build takes your main colour by itself. Hold an outpost under TerroritySmellatory's capture rule? Its standard is yours to paint the same way.
 
 </details>
 
@@ -241,6 +273,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | Mod | How they get on |
 |---|---|
 | 🛡️ **Guilds** (Smoothbrain) | gives the cloth its colour. Listed as a dependency; the mod still loads without it, and then every cloth is the default colour |
+| 🏴 **TerroritySmellatory** (0.7.0 or later) | optional. Its capture rule plants the standard and decides who holds it; this mod shows it and lets the holder paint. Neither mod needs the other, and they share nothing but what is written on the standard |
 | **Mods that change the hammer menu** | the kit adds one entry to the Categories list. If that list is not the game's own, the pieces still appear under their usual entries |
 | **Mods that act on doors, beds, chests and fires** | the gate, bedroll, supply cache and brazier are those vanilla things, so such mods see them |
 | **Configuration Manager** | settings show there; all are locked for anyone who is not an admin |
@@ -262,7 +295,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | 2 - Outpost Standard | `PlayersMayBuildIt` | on | If true, the standard is in the hammer and a player can found an outpost by building it. If false, only the server posts standards. |
 | 2 - Outpost Standard | `Health` | 20000 | The standard's health. The default, 20000, is about 7 minutes for one attacker with an iron sword or mace: 55 damage a swing and double on the third of a combo (read from the game's data), taken as about 50 damage a second kept up over time. Not yet timed in the game. |
 | 2 - Outpost Standard | `OutpostRadius` | 30 | A tent, bedroll, supply cache or pennant line standing within this many metres of a standing Outpost Standard (measured flat, height ignored) shows the standard's colour instead of its own, and follows it when the standard is recoloured or replaced (an outpost changing hands). The nearest standard wins; a standard always shows its own colour. Nothing is saved on the pieces: once the standard is gone each shows its own colour again. 0 turns this off. |
-| 5 - Painter | `Enabled` | on | If true, a builder with no guild (or an admin) can paint the cloth of a standard, tent, bedroll, supply cache or pennant line: Use on the standard, tents and pennants, Shift + Use on the bedroll and supply cache. The design is saved on the piece and remembered as the player's own for the next cloth piece they build. If false, nobody can open the painter or apply a design, and new pieces are not stamped; designs already painted stay as they are. |
+| 5 - Painter | `Enabled` | on | If true, a builder with no guild (or an admin) can paint the cloth of a standard, tent, bedroll, supply cache or pennant line: Use on the standard, tents and pennants, Shift + Use on the bedroll and supply cache. With the capture rule of TerroritySmellatory on the server, the guildless holder of an outpost can paint its standard and the cloth that follows it too, and their own saved design goes up on a standard they have just taken. The design is saved on the piece and remembered as the player's own for the next cloth piece they build. If false, nobody can open the painter or apply a design, and new pieces are not stamped; designs already painted stay as they are. |
 | 2 - Outpost Standard | `Cost` | see chapter III | What the standard costs to build, as ItemPrefab:amount pairs separated by commas (at most 4). |
 | 3 - *each of the other 11 pieces* | `HealthMultiplier` | see the Ledger | The piece's health as a multiple of the vanilla piece it is measured against (0.1 to 50). |
 | 3 - *each of the other 11 pieces* | `Cost` | see chapter I | What it costs to build, as ItemPrefab:amount pairs (at most 4). A value with nothing usable in it falls back to the default, never to a free piece. |
@@ -290,6 +323,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | ![ᛇ Eihwaz](https://img.shields.io/badge/-EIHWAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTUgMUw4IDRNNSAxM0wyIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the yew, endurance | the twelve pieces |
 | ![ᚹ Wunjo](https://img.shields.io/badge/-WUNJO-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RkOTY3OSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | joy, fellowship | your guild's colour |
 | ![ᛊ Sowilo](https://img.shields.io/badge/-SOWILO-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNyAxTDIgNkw4IDhMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the sun, victory | the outpost standard |
+| ![ᚦ Thurisaz](https://img.shields.io/badge/-THURISAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgNEw4IDdMMyAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | Thor's thorn, thunder | capturable outposts |
 | ![ᚲ Kenaz](https://img.shields.io/badge/-KENAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNOCAyTDMgN0w4IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the torch, light in the dark | the cloth painter |
 | ![ᛉ Algiz](https://img.shields.io/badge/-ALGIZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the elk, protection | the server's authority |
 | ![ᛃ Jera](https://img.shields.io/badge/-JERA-3d3d3d?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNCAyTDEgNUw0IDhNNiA2TDkgOUw2IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDk0OTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the harvest, the year's reckoning | the ledger of numbers |
