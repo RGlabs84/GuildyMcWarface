@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>GuildyMcWarface</AssemblyName>
+    <Description>A war-camp build kit for guild wars: an outpost standard, palisade wall and gate, watch platform, tents, bedroll, supply cache and more.</Description>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>GuildyMcWarface</RootNamespace>
+    <NoWarn>CS8632;CS0618</NoWarn>
+
+    <!-- The folder also holds the Unity project, the art and the tools: only src\ is the plugin. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+
+    <!-- Studio rule (owner, 2026-11-20): the package ships the PDB that matches the DLL, with no home-folder path in either. -->
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PathMap>$(MSBuildProjectDirectory)=GuildyMcWarface</PathMap>
+    <PathMap>$(PathMap),$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../libs-Tools'))=libs-Tools</PathMap>
+    <PathMap Condition="'$(NuGetPackageRoot)' != ''">$(PathMap),$(NuGetPackageRoot)=nuget</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <!-- The stable's shared ServerSync source (the same file AwayFromHome carries a copy of). -->
+    <Compile Include="..\libs-Tools\ServerSync.cs" Link="src\ServerSync.cs" />
+    <!-- The stable's gilt window frame for the cloth painter (B19), linked as Sailwright and AwayFromHome do: never copied. -->
+    <Compile Include="..\libs-Tools\SharedUI\GiltFrameTheme.cs" Link="src\SharedUI\GiltFrameTheme.cs" />
+    <!-- 9L: Translations/<Language>/guildymcwarface.json, embedded; English is the source (GmwText.English must say the same). -->
+    <EmbeddedResource Include="Translations\**\guildymcwarface.json" LogicalName="GuildyMcWarface.Translations.$([System.String]::Copy('%(RecursiveDir)').Replace('\','').Replace('/','')).json" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="assembly_valheim"><HintPath>..\libs-Tools\assembly_valheim.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_guiutils"><HintPath>..\libs-Tools\assembly_guiutils.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>..\libs-Tools\assembly_utils.dll</HintPath><Private>false</Private></Reference>
+    <!-- Splatform: the painter's owner-side check reads a requester's platform id for the admin list (as Sailwright's SailNet). -->
+    <Reference Include="Splatform"><HintPath>..\libs-Tools\Splatform.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>..\libs-Tools\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>..\libs-Tools\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>..\libs-Tools\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>..\libs-Tools\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>..\libs-Tools\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>..\libs-Tools\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>..\libs-Tools\UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>..\libs-Tools\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>..\libs-Tools\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>..\libs-Tools\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>..\libs-Tools\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>..\libs-Tools\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>..\libs-Tools\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- The package folder: the DLL, its PDB and (copied by tools\unity-build.ps1) the bundle file beside them. -->
+  <!-- -p:SkipDist=true leaves HexiumDist alone (a build in a side folder while another session is building too). -->
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(SkipDist)' != 'true'">
+    <MakeDir Directories="$(ProjectDir)HexiumDist\plugins" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ProjectDir)HexiumDist\plugins" />
+  </Target>
+
+</Project>

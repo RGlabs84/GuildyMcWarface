@@ -1,0 +1,39 @@
+# Game and framework assemblies are referenced from libs-Tools, never copied here.
+bin/
+obj/
+bin-*/
+obj-*/
+HexiumDist/plugins/
+HexiumDist/icon-candidates/
+*.zip
+*.zip.tmp
+_trial/
+
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+__pycache__/
+
+# local working notes and test records, not for the public repository
+STATUS.md
+DESIGN-CHECK.tsv
+evidence/
+tools/probe/gmw-probe.txt
+
+# the art's binaries (models, textures, previews) and everything Unity generates stay local;
+# the built bundle ships in the release zip
+art/export/
+art/textures/
+art/preview/
+Unity/Library/
+Unity/Logs/
+Unity/Temp/
+Unity/UserSettings/
+Unity/AssetBundles/
+Unity/Reports/
+Unity/Assets/Outposts/
+Unity/Assets/Generated/
+Unity/Assets/*.meta
