@@ -2,7 +2,7 @@
 # -Join is for run-join.ps1 only: the client joins that rig's dedicated server instead of hosting its own world (phase N).
 #
 # GuildyMcWarface's unattended in-game test on WINDOWS. Copied from AwayFromHome's tools/afh-autotest/run-autotest.ps1 (2026-12-06).
-# The real Valheim client, WINDOWED 1280 x 720 (animation events must fire: a culled, graphics-less client may not run them), single-player world,
+# The real Valheim client, WINDOWED 1920 x 1080 (Autotester Standard v2.2, 2026-12-08; it was 1280 x 720 to 0.2.0) (animation events must fire: a culled, graphics-less client may not run them), single-player world,
 # BepInEx 5.4.2360 + GuildyMcWarface (pure BepInEx, with its art bundle beside the DLL) + the GMWAutoTest driver. No Guilds, no Jotunn in this run.
 #
 # IT IS ONE HEAVY JOB (a game client): one at a time on this machine, and only with the owner's go.
@@ -14,7 +14,10 @@
 #   - checked independently: every file under AppData\LocalLow\IronGate and Steam's userdata\*\892970 is hashed before and after.
 #
 # Exit: 0 PASS, 1 FAIL, 2 setup error (nothing run), 3 not safe to start, 4 NOT ASSESSED (did not finish, or checks skipped).
-param([string]$Only = "", [int]$Timeout = 1800, [string]$Zip = "", [switch]$Keep, [switch]$Dry, [string]$Join = "", [string]$Password = "", [string]$Expect = "")
+# -Staged (0.3.0, Order of Ops v1 step 8): test the DLL the chain staged in HexiumDist\plugins, the one that ships, not bin\Release's
+param([string]$Only = "", [int]$Timeout = 1800, [string]$Zip = "", [switch]$Keep, [switch]$Dry, [string]$Join = "", [string]$Password = "", [string]$Expect = "", [switch]$Staged)
+. "$PSScriptRoot\..\stop-game.ps1"      # Stop-RigGame: never return while a game this rig started is alive
+$leftRig = -1
 $ErrorActionPreference = "Stop"
 
 $Here = $PSScriptRoot
@@ -26,6 +29,7 @@ $Base = "$env:USERPROFILE\valheim-testbed\autotest-guildymcwarface"
 $ClientGame = "$Base\client-game"
 $Pack = "$Base\pack"
 $ModDll = "$Mod\bin\Release\net48\GuildyMcWarface.dll"
+if ($Staged) { $ModDll = "$Mod\HexiumDist\plugins\GuildyMcWarface.dll" }
 $Bundle = "$Mod\HexiumDist\plugins\guildymcwarface_kit"      # the art, a file beside the DLL (tools\unity-build.ps1 puts it there)
 
 
@@ -117,7 +121,7 @@ try {
         switch ($k.Trim()) { 'radius' { $env:GMW_EXPECT_RADIUS = $v } 'standard' { $env:GMW_EXPECT_STANDARD_HEALTH = $v } 'wall' { $env:GMW_EXPECT_WALL_MULTIPLIER = $v } }
     }
     $cliArgs = @("--doorstop-enabled", "true", "--doorstop-target-assembly", "`"$ClientGame\BepInEx\core\BepInEx.Preloader.dll`"",
-        "-screen-fullscreen", "0", "-screen-width", "1280", "-screen-height", "720", "-logFile", "`"$Run\Player.log`"")
+        "-screen-fullscreen", "0", "-screen-width", "1920", "-screen-height", "1080", "-logFile", "`"$Run\Player.log`"")
     if ($Join) { $cliArgs += @("-password", $Password) }      # FejdStartup reads it and answers the server's password prompt with it
     $client = Start-Process "$ClientGame\valheim.exe" -ArgumentList $cliArgs -WorkingDirectory $ClientGame -PassThru
     Log "started the client (pid $($client.Id)); waiting for $Run\done.txt (up to $($Timeout + 180) s)"
@@ -138,7 +142,7 @@ try {
 }
 finally {
     $ErrorActionPreference = "Continue"
-    if ($client -and -not $client.HasExited) { $client.Kill() }
+    $leftRig = Stop-RigGame $client $ClientGame      # the client, then anything else from this rig's client folder (60 s each)
     foreach ($v in "SteamAppId", "GMW_AUTOTEST_OUT", "GMW_AUTOTEST_TIMEOUT", "GMW_EXPECT_VERSION", "GMW_AUTOTEST_ONLY", "GMW_AUTOTEST_SAVEDIR", "GMW_AUTOTEST_TRANSLATIONS", "GMW_AUTOTEST_JOIN", "GMW_EXPECT_RADIUS", "GMW_EXPECT_STANDARD_HEALTH", "GMW_EXPECT_WALL_MULTIPLIER") { Remove-Item "Env:\$v" -ErrorAction SilentlyContinue }
     Copy-Item "$ClientGame\BepInEx\LogOutput.log" "$Run\LogOutput.log" -ErrorAction SilentlyContinue
     if ($hadReg) {
@@ -160,7 +164,8 @@ finally {
     $realAfter = Hash-Real
     $realAfter | Set-Content "$Run\real-data-after.txt"
     $diff = @(Compare-Object $realBefore $realAfter | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" })
-    Check "R90-real-data" "the real game data ($($realBefore.Count) file(s) under AppData\LocalLow\IronGate and Steam Cloud's 892970) is byte-identical before and after" ($diff.Count -eq 0) ("SAFETY VIOLATION: " + (($diff | Select-Object -First 5) -join " | "))
+    Check "R91-no-game-left" "no Valheim process from this rig's client folder is left running when the run ends ($leftRig left)" ($leftRig -eq 0) "$leftRig still running after the waits"
+Check "R90-real-data" "the real game data ($($realBefore.Count) file(s) under AppData\LocalLow\IronGate and Steam Cloud's 892970) is byte-identical before and after" ($diff.Count -eq 0) ("SAFETY VIOLATION: " + (($diff | Select-Object -First 5) -join " | "))
 }
 
 # ---- report ---------------------------------------------------------------------------------------------------------------------------------------
@@ -172,6 +177,15 @@ $rows += @(Get-Content $Results -Encoding utf8)
 $p = @($rows | Where-Object { $_ -match "^PASS`t" }).Count
 $f = @($rows | Where-Object { $_ -match "^FAIL`t" }).Count
 $s = @($rows | Where-Object { $_ -match "^SKIP`t" -and $_ -notmatch "not selected" }).Count
+# Every phase of the driver's own table must have written at least one result line (PASS, FAIL, SKIP or INFO): a phase that wrote
+# nothing is a FAIL, by name (ALICE's lesson, 2026-12-13). The table is the driver's "phase table" line, never a list kept here.
+$tableRow = @($rows | Where-Object { $_ -match "^INFO`ttable`tphase table`t" }) | Select-Object -First 1
+$tableIds = if ($tableRow) { ($tableRow -split "`t")[3].Trim() -split '\s+' } else { @() }
+$perPhase = foreach ($id in $tableIds) { [pscustomobject]@{ id = $id; lines = @($rows | Where-Object { ($_ -split "`t")[1] -eq $id }).Count } }
+$silent = @($perPhase | Where-Object { $_.lines -eq 0 } | ForEach-Object { $_.id })
+$phaseLine = "phases: " + (($perPhase | ForEach-Object { "$($_.id) $($_.lines)" }) -join ", ")
+if (-not $tableRow) { $f++; $rows += "FAIL`ttable`tthe driver printed its phase table`tno phase table line in results.tsv: which phases should have run is unknown" }
+foreach ($id in $silent) { $f++; $rows += "FAIL`t$id`tphase $id wrote a result line`tphase $id of the driver's table wrote nothing: it did not run, and nothing said so" }
 $why = ""
 if (-not $finished) { $why = "no done.txt: the run never finished" }
 elseif ((Get-Content "$Run\done.txt" -Raw) -match "overall timeout|safety refusal") { $why = (Get-Content "$Run\done.txt" -Raw).Trim() }
@@ -182,6 +196,8 @@ Write-Output "==== results ($Run\results.txt)"
 if (Test-Path "$Run\results.txt") { Get-Content "$Run\results.txt" -Encoding utf8 }
 Get-Content $Results -Encoding utf8 | ForEach-Object { $_ -replace "`t", "  " }
 Write-Output ""
+Write-Output "==== $phaseLine (result lines per phase of the drivers table)"
+$silent | ForEach-Object { Write-Output "FAIL  phase $_ of the drivers table wrote no result line" }
 Write-Output "==== $($errs.Count) error line(s) in LogOutput.log"
 $errs | Select-Object -First 30
 $verdict = if ($f -gt 0) { "FAIL" } elseif ($why) { "NOT ASSESSED" } else { "PASS" }
@@ -190,5 +206,6 @@ Write-Output "==== VERDICT: $verdict  ($p pass, $f fail, $s skipped of $($p + $f
 if ($why) { Write-Output "     not assessed because: $why" }
 Write-Output "all output: $Run"
 Set-Content "$Base\last-run.txt" $Run -Encoding ascii
+Add-Content "$Run\results.txt" $phaseLine -Encoding utf8
 Add-Content "$Run\results.txt" "VERDICT: $verdict" -Encoding utf8
 exit $(if ($f -gt 0) { 1 } elseif ($why) { 4 } else { 0 })

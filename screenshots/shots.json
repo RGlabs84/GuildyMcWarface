@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "repo": "https://github.com/RGlabs84/GuildyMcWarface",
+  "tag": "v{version}",
+  "plan": {
+    "new_in": [
+      {
+        "id": "weapon-rack",
+        "claim": "A weapon rack that stores",
+        "visible": true
+      },
+      {
+        "id": "camp-spit",
+        "claim": "A camp spit",
+        "visible": true
+      },
+      {
+        "id": "server-decides",
+        "claim": "The server decides",
+        "visible": false,
+        "why": "checks made on the server; nothing on the screen changes"
+      },
+      {
+        "id": "languages",
+        "claim": "Ten languages",
+        "visible": false,
+        "why": "translated lines in the game's own text; no new window or look"
+      }
+    ],
+    "windows": [
+      {
+        "id": "cloth-painter",
+        "claim": "opens the painter"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "file": "screenshots/01-war-camp.jpg",
+      "sha256": "f914f454f31157c518669718603b6db49bbdee4676ee510b9b24cfe1e410b332",
+      "kind": "hero",
+      "covers": "hero",
+      "shows": "a filled weapon rack on cleared dirt between the supply cache and a war tent, in daylight",
+      "claim": "Raise a camp that says whose it is",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    },
+    {
+      "file": "screenshots/02-weapon-rack-full.jpg",
+      "sha256": "8e7a223869f8db0de0da26c8e01a420d5c0bdb45155870f8b842fe05724aff16",
+      "kind": "new-in",
+      "covers": "weapon-rack",
+      "shows": "a full weapon rack: swords, axe and mace hung from the top rail, spears, atgeir and bow standing, a shield at each end",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    },
+    {
+      "file": "screenshots/03-camp-spit.jpg",
+      "sha256": "e7103c3a13f086704877ac56f3b374eaa47e28b979e1777245ddf0358e2fee85",
+      "kind": "new-in",
+      "covers": "camp-spit",
+      "shows": "the camp spit inside the command tent, raw meat over its own small low fire, no smoke",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    },
+    {
+      "file": "screenshots/04-rack-part-filled.jpg",
+      "sha256": "613fdf2566e647b8692f5e4ab11c6d2aea012b0aec7ab8d423a244bf399a21dc",
+      "kind": "feature",
+      "covers": "rack-part-filled",
+      "shows": "a weapon rack holding an iron sword and a bronze axe from its top rail and a round wooden shield at one end",
+      "claim": "The weapon rack hangs what you give it",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    },
+    {
+      "file": "screenshots/05-rack-at-night.jpg",
+      "sha256": "2ed27eb6bbc7f85eb1b6310a2e2b1dd1d624c6530cec753341579a0a4415927d",
+      "kind": "feature",
+      "covers": "rack-at-night",
+      "shows": "the full weapon rack at night, lit by the game's own standing torch beside it",
+      "claim": "Shields hang face out at the ends",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    },
+    {
+      "file": "screenshots/06-spit-war-tent.jpg",
+      "sha256": "c6eedf37a5712c7381154a12c7f9344964b46c1a0ebee872d48cfc8adc5b48e6",
+      "kind": "feature",
+      "covers": "spit-war-tent",
+      "shows": "the camp spit inside the war tent, a low flame under the meat and no smoke under the roof",
+      "claim": "Either has room for a camp spit as well",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    },
+    {
+      "file": "screenshots/07-cloth-painter.png",
+      "sha256": "a7e484cd2b57ca0d5e470060aedbb0326c89f0ff3dde51482232a1b1ba8e59cd",
+      "kind": "window",
+      "covers": "cloth-painter",
+      "shows": "the cloth painter window opened on an outpost standard: patterns, two colours, an emblem and its size, Apply, Reset and Cancel",
+      "mod_version": "0.3.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/gmw-autotest/run-autotest.ps1",
+      "dll_sha256": "ca14698460a8b04a6ed3facfbe0833bf9c4e39348eb155e8a43ba9d9ac453c25",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+    }
+  ]
+}

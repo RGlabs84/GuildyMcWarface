@@ -18,7 +18,7 @@ RUNE_SEALS = {
     "ᛏ": "the name: Tyr's rune, for a war between guilds",
     "ᛞ": "what is new",
     "ᚾ": "what you need to know first",
-    "ᛇ": "the twelve pieces",
+    "ᛇ": "the thirteen pieces",
     "ᚹ": "your guild's colour",
     "ᛊ": "the outpost standard",
     "ᚦ": "capturable outposts",
@@ -36,15 +36,17 @@ RUNE_SEALS = {
 DONOR_HEALTH = {
     "stake_wall": 1000, "wood_gate": 400, "wood_floor": 400, "wood_roof": 400, "bed": 100,
     "piece_chest": 1000, "sign_notext": 100, "piece_brazierfloor01": 100, "piece_banner01": 50,
+    "ArmorStand": 600, "piece_cookingstation": 20,     # 0.3.0: tools/probe/gmw-probe.txt (2026-12-13)
 }
 DONOR_NAMES = {
     "stake_wall": "stake wall", "wood_gate": "wood gate", "wood_floor": "wood floor", "wood_roof": "thatch roof",
     "bed": "bed", "piece_chest": "reinforced chest", "sign_notext": "sign", "piece_brazierfloor01": "standing brazier",
-    "piece_banner01": "banner",
+    "piece_banner01": "banner", "ArmorStand": "armour stand", "piece_cookingstation": "cooking station",
 }
 ITEM_NAMES = {
     "Wood": "wood", "RoundLog": "core wood", "DeerHide": "deer hide", "LeatherScraps": "leather scraps", "Resin": "resin",
     "IronNails": "iron nails", "Iron": "iron", "TrophyDraugrElite": "Draugr elite trophy",
+    "Stone": "stone",
 }
 # what each piece DOES, in the page's words (the code decides this in Kit.cs's Wire methods; change both together)
 PIECE_DOES = {
@@ -57,9 +59,10 @@ PIECE_DOES = {
     "OP_CommandTent": "🏕️ the leader's pavilion, with a map table",
     "OP_Bedroll": "🛏️ a bed for one",
     "OP_SupplyCache": "📦 a chest, 6 x 4 slots",
-    "OP_WeaponRack": "🛡️ for show",
+    "OP_WeaponRack": "🛡️ holds weapons and shields; take them down again with Use",
     "OP_SignalBrazier": "🔥 a fire in an iron basket; burns coal",
     "OP_PennantLine": "🎏 seven pennants on a rope; hang it between two things",
+    "OP_CampSpit": "🍖 cooks on its own wood, no fire under it: works inside a tent",
 }
 
 
@@ -75,7 +78,7 @@ def _name(table, key, what):
 
 
 def _defs():
-    """The twelve pieces from Kit.Defs: prefab, display name, donor, health multiplier, default cost, is the standard."""
+    """The thirteen pieces from Kit.Defs (twelve to 0.2.0, then the camp spit in 0.3.0): prefab, display name, donor, health multiplier, default cost, is the standard."""
     src = _read("Kit.cs")
     default = re.search(r"public float HealthMultiplier = ([\d.]+)f;", src)
     block = re.search(r"public static readonly PieceDef\[\] Defs =\s*\{(.*?)\n        \};", src, re.S)
@@ -91,8 +94,8 @@ def _defs():
         mult = re.search(r"HealthMultiplier = ([\d.]+)f", body)
         out.append(dict(prefab=field("Prefab"), name=field("DisplayName"), donor=field("Donor"), cost=field("DefaultCost"),
                         mult=float(mult.group(1) if mult else default.group(1)), standard="IsStandard = true" in body))
-    if len(out) != 12:
-        raise SystemExit(f"readme_gen: read {len(out)} pieces from Kit.cs, expected 12")
+    if len(out) != 13:
+        raise SystemExit(f"readme_gen: read {len(out)} pieces from Kit.cs, expected 13")
     return out
 
 
@@ -171,6 +174,8 @@ def _literal(text, consts):
         return consts[text]
     if re.fullmatch(r"[\d.]+f", text):
         return text[:-1]
+    if re.fullmatch(r"\d+", text):                   # an int setting (0.3.0's camp spit: MaxWood 10, SecondsPerWood 2000)
+        return text
     raise SystemExit(f"readme_gen: do not know how to show the default {text!r}")
 
 

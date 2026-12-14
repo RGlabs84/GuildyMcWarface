@@ -4,7 +4,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>GuildyMcWarface</AssemblyName>
     <Description>A war-camp build kit for guild wars: an outpost standard, palisade wall and gate, watch platform, tents, bedroll, supply cache and more.</Description>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <LangVersion>latest</LangVersion>
     <RootNamespace>GuildyMcWarface</RootNamespace>
     <NoWarn>CS8632;CS0618</NoWarn>
@@ -43,6 +43,7 @@
     <Reference Include="UnityEngine"><HintPath>..\libs-Tools\UnityEngine.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>..\libs-Tools\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.PhysicsModule"><HintPath>..\libs-Tools\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>..\libs-Tools\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.AnimationModule"><HintPath>..\libs-Tools\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.AssetBundleModule"><HintPath>..\libs-Tools\UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>..\libs-Tools\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>

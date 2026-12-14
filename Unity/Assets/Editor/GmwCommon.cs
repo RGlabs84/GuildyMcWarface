@@ -28,7 +28,7 @@ namespace Gmw
             ("OP_PalisadeGate", 4.03f, 1.07f, 3.67f, 3244), ("OP_WatchPlatform", 2.15f, 2.90f, 5.02f, 4636),
             ("OP_SpikeBarricade", 2.00f, 1.55f, 1.44f, 1156), ("OP_WarTent", 4.55f, 5.29f, 3.43f, 4324),
             ("OP_CommandTent", 6.45f, 5.31f, 4.71f, 6690), ("OP_Bedroll", 1.01f, 2.20f, 0.29f, 1022),
-            ("OP_SupplyCache", 1.96f, 1.44f, 1.37f, 2482), ("OP_WeaponRack", 1.97f, 1.03f, 2.06f, 1098),
+            ("OP_SupplyCache", 1.96f, 1.44f, 1.37f, 2482), ("OP_WeaponRack", 2.15f, 1.18f, 1.69f, 2238),     // 0.3.0: ASSET-010 v2 (art/PICKS.md), art/export-030/export.json
             ("OP_SignalBrazier", 0.84f, 0.85f, 2.84f, 1544), ("OP_PennantLine", 4.01f, 0.27f, 0.85f, 650),
         };
 
@@ -39,6 +39,9 @@ namespace Gmw
             ("OP_Canvas", "op_canvas", 0.5f, true), ("OP_Hide", "op_hide", 1f, false), ("OP_Rope", "op_rope", 1f, false),
             ("OP_Iron", "op_iron", 1f, false), ("OP_Bone", "op_bone", 1f, false),
             ("OP_ClothTint", "op_clothtint", 1f, true), ("OP_Banner", "op_banner", 1f, true),
+            // 0.3.0: the weapon rack's own, battle-worn (final look B, "grimed and stained", picked 2026-12-13; art/blender/op_rack_textures.py)
+            ("OP_RackTimber", "op_racktimber", 1f, false), ("OP_RackEnd", "op_rackend", 1f, false),
+            ("OP_RackRope", "op_rackrope", 1f, false), ("OP_RackIron", "op_rackiron", 1f, false),
         };
 
         public static readonly Color Oxblood = new Color32(0x6E, 0x1F, 0x1C, 0xFF);

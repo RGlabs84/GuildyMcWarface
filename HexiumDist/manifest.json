@@ -1,8 +1,8 @@
 {
     "name": "GuildyMcWarface",
-    "version_number": "0.2.0",
+    "version_number": "0.3.0",
     "website_url": "https://ravenirongames.com/",
-    "description": "Raise a war camp in your guild's colours: 12 new build pieces, from palisade and gate to tents you can sleep in, around an outpost standard that recolours the camp. No guild? Paint your own banner. Ten languages. Server install required.",
+    "description": "Raise a war camp in your guild's colours: 13 new build pieces, from palisade and gate to tents you can sleep in, a rack that holds your weapons and a spit that cooks indoors. No guild? Paint your own banner. Server install required.",
     "dependencies": [
         "denikson-BepInExPack_Valheim-5.4.2360",
         "Smoothbrain-Guilds-1.1.13"

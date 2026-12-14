@@ -53,7 +53,7 @@ namespace Gmw
                         if (t != null) { texOk++; rep.Line($"  {Path.GetFileName(path)} {t.width}x{t.height} {t.format} sRGB={ti.sRGBTexture} type={ti.textureType}"); }
                     }
                 }
-                rep.Check(texOk == 27, $"27 textures imported ({texOk} of 27)");
+                rep.Check(texOk == Kit.Mats.Length * 3, $"{Kit.Mats.Length * 3} textures imported ({texOk} of {Kit.Mats.Length * 3}: three per material, the kit's nine and the rack's four)");
 
                 // ---- models ----
                 var tiles = new List<Texture2D>();

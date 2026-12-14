@@ -7,12 +7,16 @@
 # Boots a private copy of the dedicated server (%USERPROFILE%\valheim-testbed\autotest-guildymcwarface\server-game) with
 # BepInEx 5.4.2360 + GuildyMcWarface (bin/ and the bundle from HexiumDist/plugins), a fresh world and GMW_SELFTEST=1, waits
 # for the world, then for the plugin's self-test to finish (every prefab resolves; a live instance of every piece wakes;
-# the outpost colour of B16.1 as the server resolves it: near, far, nearest, recoloured, removed; then the capture rule's side of a
+# the weapon rack's server half (0.3.0: put, take, reach, kind, wards); the outpost colour of B16.1 as the server resolves it: near, far, nearest, recoloured, removed; then the capture rule's side of a
 # standard the SERVER authored: it wakes with the configured health and shows OP_tint, who may paint it, its hover lines), and stops it (a hidden Windows server cannot be sent Ctrl+C: it is killed; the shutdown save is not checked).
 # 9L: a Swedish translation override (one real key, one unknown) and a broken French file: the override must load, the
 # broken file only warn. The registry (HKCU\Software\IronGate) is exported before and put back after.
 # Exit 0 PASS, 1 FAIL, 4 NOT ASSESSED, 2/3 could not run.
-param([int]$Wait = 300)
+# 0.3.0: -Dll tests another copy of the DLL (the chain's staged one, HexiumDist\plugins); -Also installs other mods beside it for a
+# joint run (a package .zip, its plugins\*.dll taken, or a .dll), each read only. With -Also, one more check: the weapon rack found
+# TerroritySmellatory's territory rule in the running server (the binding; what the rule then decides is NOT ASSESSED here).
+param([int]$Wait = 300, [string]$Dll = '', [string[]]$Also = @())
+. "$PSScriptRoot\stop-game.ps1"      # Stop-RigGame: never return while a game this rig started is alive
 $ErrorActionPreference = 'Stop'
 $Mod = (Resolve-Path "$PSScriptRoot\..").Path
 $LT = (Resolve-Path "$Mod\..\libs-Tools").Path
@@ -20,7 +24,8 @@ $Steam = 'C:\Program Files (x86)\Steam\steamapps\common\Valheim dedicated server
 $Base = "$env:USERPROFILE\valheim-testbed\autotest-guildymcwarface"
 $Game = "$Base\server-game"
 $Pack = "$Base\pack\BepInExPack_Valheim"
-$Dll = "$Mod\bin\Release\net48\GuildyMcWarface.dll"
+if (-not $Dll) { $Dll = "$Mod\bin\Release\net48\GuildyMcWarface.dll" }
+$Pdb = [IO.Path]::ChangeExtension($Dll, ".pdb")
 $Bundle = "$Mod\HexiumDist\plugins\guildymcwarface_kit"
 $Out = "$Base\server-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
 $Version = (Select-String "$Mod\src\Plugin.cs" -Pattern 'PluginVersion = "([^"]+)"').Matches[0].Groups[1].Value
@@ -31,11 +36,13 @@ $Pieces = ([regex]::Matches((Get-Content "$Mod\src\Kit.cs" -Raw -Encoding utf8),
 $PatchClasses = ([regex]::Matches([regex]::Match((Get-Content "$Mod\src\Plugin.cs" -Raw -Encoding utf8), '(?s)PatchTypes\s*=\s*\{(.*?)\};').Groups[1].Value, 'typeof\(')).Count
 $OutpostChecks = @([regex]::Matches([regex]::Match((Get-Content "$Mod\src\SelfTest.cs" -Raw -Encoding utf8), '(?s)OutpostChecks\s*=\s*\{(.*?)\};').Groups[1].Value, '"([\w-]+)"') | ForEach-Object { $_.Groups[1].Value })
 $CaptureChecks = @([regex]::Matches([regex]::Match((Get-Content "$Mod\src\SelfTest.cs" -Raw -Encoding utf8), '(?s)CaptureChecks\s*=\s*\{(.*?)\};').Groups[1].Value, '"([\w-]+)"') | ForEach-Object { $_.Groups[1].Value })
+$RackChecks = @([regex]::Matches([regex]::Match((Get-Content "$Mod\src\SelfTest.cs" -Raw -Encoding utf8), '(?s)RackChecks\s*=\s*\{(.*?)\};').Groups[1].Value, '"([\w-]+)"') | ForEach-Object { $_.Groups[1].Value })
 
 foreach ($f in @($Dll, $Bundle, "$LT\denikson-BepInExPack_Valheim-5.4.2360.zip", "$Steam\valheim_server.exe")) { if (-not (Test-Path $f)) { Write-Output "smoke: missing $f"; exit 2 } }
 $newer = @(Get-ChildItem "$Mod\src", "$Mod\Translations" -Include *.cs, *.json -Recurse -File | Where-Object { $_.LastWriteTime -gt (Get-Item $Dll).LastWriteTime })
 if ($newer.Count) { Write-Output "smoke: $($newer[0].Name) is newer than the DLL - rebuild first"; exit 2 }
-$newerArt = @(Get-ChildItem "$Mod\Unity\Assets\Editor\*.cs", "$Mod\art\export\*.fbx", "$Mod\art\textures\op_*.png" -File | Where-Object { $_.LastWriteTime -gt (Get-Item $Bundle).LastWriteTime })
+# GmwFit.cs is the fit TEST (it reads the tents, it puts nothing in the bundle): changing it does not make the bundle stale
+$newerArt = @(Get-ChildItem "$Mod\Unity\Assets\Editor\*.cs", "$Mod\art\export\*.fbx", "$Mod\art\textures\op_*.png" -File | Where-Object { $_.Name -ne 'GmwFit.cs' -and $_.LastWriteTime -gt (Get-Item $Bundle).LastWriteTime })
 if ($newerArt.Count) { Write-Output "smoke: $($newerArt[0].Name) is newer than the bundle - run tools\unity-build.ps1 first"; exit 2 }
 if (@(Get-Process valheim_server -ErrorAction SilentlyContinue).Count -gt 0) { Write-Output 'smoke: a valheim_server is already running: not starting'; exit 3 }
 
@@ -52,7 +59,19 @@ foreach ($d in 'BepInEx\plugins\Wubarrk-GuildyMcWarface', 'BepInEx\patchers', 'B
 New-Item -ItemType Directory -Force "$tr\Swedish", "$tr\French" | Out-Null
 Copy-Item "$Pack\BepInEx\core" "$Prof\BepInEx\" -Recurse
 Copy-Item "$Pack\BepInEx\config\BepInEx.cfg" "$Prof\BepInEx\config\"
-Copy-Item $Dll, "$Mod\bin\Release\net48\GuildyMcWarface.pdb", $Bundle $plug
+Copy-Item $Dll, $Pdb, $Bundle $plug
+Write-Output "smoke: GuildyMcWarface DLL sha256 $((Get-FileHash $Dll).Hash.ToLower()) ($Dll)"
+$jointNames = @()
+foreach ($a in $Also) {
+  $jd = "$Prof\BepInEx\plugins\Joint"; New-Item -ItemType Directory -Force $jd | Out-Null
+  if ($a -like '*.zip') {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::OpenRead($a)
+    foreach ($e in $z.Entries | Where-Object { $_.FullName -like 'plugins/*.dll' }) { [IO.Compression.ZipFileExtensions]::ExtractToFile($e, (Join-Path $jd $e.Name), $true); $jointNames += $e.Name }
+    $z.Dispose()
+  } else { Copy-Item $a $jd; $jointNames += (Split-Path $a -Leaf) }
+}
+if ($jointNames.Count) { Write-Output "smoke: joint run with $($jointNames -join ', ')" }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText("$tr\Swedish\test.json", "{ `"gmw_wall_name`": `"Palissadvägg`", `"gmw_not_a_key`": `"x`" }`n", $utf8)
 [IO.File]::WriteAllText("$tr\French\broken.json", "{ `"gmw_wall_name`": `"oops", $utf8)
@@ -73,6 +92,8 @@ $p = Start-Process -FilePath "$Game\valheim_server.exe" -WorkingDirectory $Game 
   '-public', '0', '-savedir', "`"$Out\saves`"", '-logFile', "`"$Out\console.log`"")
 Write-Output "smoke: server pid $($p.Id), port $Port, waiting up to ${Wait}s"
 $ready = $false; $tested = $false; $t0 = Get-Date
+$leftRig = -1
+try {
 while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt $Wait) {
   Start-Sleep -Seconds 5
   # Test-Path first: with ErrorActionPreference Stop, Select-String on a file that is not there yet ends the script
@@ -83,7 +104,8 @@ while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt $Wait) {
   if ($ready -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'selftest capture (end|NOT ASSESSED)' -Quiet)) { $tested = $true; Start-Sleep -Seconds 5; break }
 }
 $exitedEarly = $p.HasExited
-if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 3 }
+}
+finally { $leftRig = Stop-RigGame $p $Game }      # waits for the exit, then for anything else from $Game (60 s each)
 Remove-Item Env:\SteamAppId -ErrorAction SilentlyContinue
 Remove-Item Env:\GMW_SELFTEST -ErrorAction SilentlyContinue
 cmd /c "reg export `"$RegKey`" `"$Out\registry-after.reg`" /y >nul 2>&1"
@@ -138,6 +160,15 @@ $cBegin = -1; $cEnd = -1
 for ($i = 0; $i -lt $L.Count; $i++) { if ($L[$i] -match 'selftest capture begin') { $cBegin = $i }; if ($L[$i] -match 'selftest capture end') { $cEnd = $i } }
 $capErrs = if ($cBegin -ge 0 -and $cEnd -gt $cBegin) { @($L[$cBegin..$cEnd] | Where-Object { $_ -match '\[(Error|Fatal)|Exception|NullReference' -and $_ -notmatch 'selftest capture [\w-]+ FAIL' }) } else { @() }
 if ($capErrs.Count) { Write-Output '==== error lines while the capture-rule standard was checked'; $capErrs | Select-Object -First 20 }
+# 0.3.0, the weapon rack's server half: RackServer.Put / Take on a rack ZDO the server authors, asked by made-up players
+$rackOk = @($L | Where-Object { $_ -match 'selftest rack [\w-]+ OK' } | ForEach-Object { [regex]::Match($_, 'selftest rack ([\w-]+) OK').Groups[1].Value } | Sort-Object -Unique)
+$rackFail = @($L | Where-Object { $_ -match 'selftest rack ([\w-]+ )?FAIL' }).Count
+$rackMissing = @($RackChecks | Where-Object { $rackOk -notcontains $_ })
+$rackEnd = @($L | ForEach-Object { [regex]::Match($_, 'selftest rack (end: .*|NOT ASSESSED.*)$') } | Where-Object { $_.Success } | ForEach-Object { $_.Groups[1].Value.Trim() }) | Select-Object -First 1
+$rBegin = -1; $rEnd = -1
+for ($i = 0; $i -lt $L.Count; $i++) { if ($L[$i] -match 'selftest rack begin') { $rBegin = $i }; if ($L[$i] -match 'selftest rack end') { $rEnd = $i } }
+$rackErrs = if ($rBegin -ge 0 -and $rEnd -gt $rBegin) { @($L[$rBegin..$rEnd] | Where-Object { $_ -match '\[(Error|Fatal)|Exception|NullReference' -and $_ -notmatch 'selftest rack [\w-]+ FAIL' }) } else { @() }
+if ($rackErrs.Count) { Write-Output '==== error lines while the weapon rack was checked'; $rackErrs | Select-Object -First 20 }
 $numbers = @($L | Where-Object { $_ -match 'GuildyMcWarface: OP_\w+: health [\d.]+ \(vanilla \w+ [\d.]+\), cost ' } | ForEach-Object { [regex]::Match($_, ': (OP_\w+): health').Groups[1].Value } | Sort-Object -Unique).Count
 $bundleLine = @($L | Where-Object { $_ -match 'GuildyMcWarface: art bundle opened in \d+ ms' }) | Select-Object -First 1
 $locLine = @($L | Where-Object { $_ -match 'GuildyMcWarface: Localization: ' }) | Select-Object -First 1
@@ -165,6 +196,8 @@ $checks = @(
   @("a live instance of every piece woke with a valid ZDO ($spawnOk OK of $Pieces, $spawnFail failed)", ($spawnOk -eq $Pieces -and $spawnFail -eq 0)),
   @("the gate's leaves swing when the vanilla Door's state is set", ($gateSwung -eq 1)),
   @("0 error / exception lines while the kit pieces were spawned ($($spawnErrs.Count))", ($spawnErrs.Count -eq 0 -and $iEnd -gt $iBegin)),
+  @("0.3.0 weapon rack, the server deciding a put and a take: $($rackOk.Count) OK of $($RackChecks.Count) checks, $rackFail failed$(if ($rackMissing.Count) { "; not OK: $($rackMissing -join ', ')" }) ($rackEnd)", ($RackChecks.Count -gt 0 -and $rackMissing.Count -eq 0 -and $rackFail -eq 0 -and $rackEnd -match "^end: $($RackChecks.Count) of $($RackChecks.Count) checks OK")),
+  @("0 error / exception lines while the weapon rack was checked, beside its own FAIL lines ($($rackErrs.Count))", ($rackErrs.Count -eq 0 -and $rEnd -gt $rBegin)),
   @("B16.1 outpost colour on the server: $($outOk.Count) OK of $($OutpostChecks.Count) checks, $outFail failed$(if ($outMissing.Count) { "; not OK: $($outMissing -join ', ')" }) ($outEnd)", ($OutpostChecks.Count -gt 0 -and $outMissing.Count -eq 0 -and $outFail -eq 0 -and $outEnd -match "^end: $($OutpostChecks.Count) of $($OutpostChecks.Count) checks OK")),
   @("0 error / exception lines while the outpost colour was checked, beside its own FAIL lines ($($outErrs.Count))", ($outErrs.Count -eq 0 -and $oEnd -gt $oBegin)),
   @("0.2.0 capture rule, a server-authored standard: $($capOk.Count) OK of $($CaptureChecks.Count) checks, $capFail failed$(if ($capMissing.Count) { "; not OK: $($capMissing -join ', ')" }) ($capEnd)", ($CaptureChecks.Count -gt 0 -and $capMissing.Count -eq 0 -and $capFail -eq 0 -and $capEnd -match "^end: $($CaptureChecks.Count) of $($CaptureChecks.Count) checks OK")),
@@ -177,9 +210,12 @@ $checks = @(
   @('9L: broken French file skipped with a warning', $brokenWarn),
   @('9L: TEMPLATE-English.json written beside the overrides', $tmpl),
   @("0 error / exception lines naming GuildyMcWarface ($($errs.Count); $($allErrs.Count - $errs.Count) other)", ($errs.Count -eq 0)),
+  $(if ($jointNames.Count) { ,@("joint: the weapon rack found TerroritySmellatory's territory rule in this server ($($jointNames -join ', '))", (@($L | Where-Object { $_ -match "weapon racks also follow TerroritySmellatory's territories" }).Count -ge 1)) } else { $null }),
+  @("no Valheim process from this rig's own game folder is left running when the run ends ($leftRig left)", ($leftRig -eq 0)),
   @("registry $RegKey exactly as before ($(if ($regKeys.Count) { "the run wrote $($regKeys -join ', '); put back" } else { 'untouched' }))", $regRestored),
   @("registry: no player setting written ($(if ($regForeign.Count) { $regForeign -join ', ' } else { 'only Unity session bookkeeping' }))", ($regForeign.Count -eq 0))
 )
+$checks = @($checks | Where-Object { $_ -ne $null })
 $nf = 0
 foreach ($c in $checks) { if (-not $c[1]) { $nf++ }; Write-Output ("{0}  {1}" -f $(if ($c[1]) { 'PASS' } else { 'FAIL' }), $c[0]) }
 $v = if ($nf -gt 0) { 'FAIL' } elseif ($why) { 'NOT ASSESSED' } else { 'PASS' }      # FAIL > NOT ASSESSED > PASS

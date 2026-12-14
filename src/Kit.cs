@@ -17,6 +17,9 @@ namespace GuildyMcWarface
         public float HealthMultiplier = 1.25f;   // default: health = the donor's health x this (B12). Every default is the first build's x 1.25 (the owner, 2026-12-06)
         public string DefaultCost;
         public bool IsStandard, Tinted, Roof, KeepComfort;
+        // 0.3.0: the donor's own look, children and colliders are kept and no bundle art is hung under it (the camp spit).
+        // Everything else (name, cost, health, workbench, hammer tab, server settings) is the kit's, as for any piece.
+        public bool KeepVanillaLook;
         public Piece.PieceCategory FallbackCategory = Piece.PieceCategory.Misc;
         public Piece.UsageTagFlags Usage = Piece.UsageTagFlags.Misc;
         public string[] KeepChildren = new string[0];
@@ -96,13 +99,19 @@ namespace GuildyMcWarface
                 DefaultCost = "Wood:12,RoundLog:4,IronNails:8,DeerHide:2", Usage = Piece.UsageTagFlags.Furniture | Piece.UsageTagFlags.Storage,
                 FallbackCategory = Piece.PieceCategory.Furniture, Wire = WireCache },
             new PieceDef { Prefab = "OP_WeaponRack", Key = "rack", DisplayName = "Weapon Rack", Donor = "sign_notext", HealthMultiplier = 2.5f,
-                DefaultCost = "Wood:8,RoundLog:2,LeatherScraps:2,IronNails:4", Usage = Piece.UsageTagFlags.Decor, FallbackCategory = Piece.PieceCategory.Furniture,
-                Place = p => p.m_noInWater = true },
+                DefaultCost = "Wood:8,RoundLog:2,LeatherScraps:2,IronNails:4", Usage = Piece.UsageTagFlags.Decor | Piece.UsageTagFlags.Storage, FallbackCategory = Piece.PieceCategory.Furniture,
+                Wire = WireRack, Place = p => p.m_noInWater = true },
             new PieceDef { Prefab = "OP_SignalBrazier", Key = "brazier", DisplayName = "Signal Brazier", Donor = "piece_brazierfloor01", HealthMultiplier = 2.5f, KeepComfort = true,
                 DefaultCost = "RoundLog:3,IronNails:10,Resin:4,Wood:2", Usage = Piece.UsageTagFlags.Lighting, FallbackCategory = Piece.PieceCategory.Furniture,
                 KeepChildren = new[] { "_enabled", "_enabled_high", "_enabled_low", "PlayerBase" }, Wire = WireBrazier },
             new PieceDef { Prefab = "OP_PennantLine", Key = "pennants", DisplayName = "Pennant Line", Donor = "piece_banner01", Tinted = true,
                 DefaultCost = "LeatherScraps:4,Resin:1", Usage = Piece.UsageTagFlags.Decor, FallbackCategory = Piece.PieceCategory.Furniture },
+            // 0.3.0. Vanilla piece_cookingstation (tools/probe/gmw-probe.txt: health 20, Wood:2) made to burn its own wood like vanilla's
+            // piece_oven (requireFire false, useFuel, Wood, 10, 2000 s: the same probe), with a small fire of its own (WireCampSpit), so it
+            // cooks under a tent's roof. (The armor rack planned for 0.3.0 is out of this version: the owner's answer of 2026-12-13, q03 "drop".)
+            new PieceDef { Prefab = "OP_CampSpit", Key = "campspit", DisplayName = "Camp Spit", Donor = "piece_cookingstation", KeepVanillaLook = true,
+                DefaultCost = "Stone:6,Wood:4,IronNails:2", Usage = Piece.UsageTagFlags.Crafting, FallbackCategory = Piece.PieceCategory.Crafting,
+                Wire = WireCampSpit },
         };
 
         public const string WorkbenchPrefab = "piece_workbench";
@@ -145,7 +154,7 @@ namespace GuildyMcWarface
                 if (!File.Exists(path))
                 {
                     _bundleFailed = true;
-                    Plugin.Log.LogError($"GuildyMcWarface: the art bundle '{BundleFile}' is not beside the DLL ({path}). None of the twelve pieces can be registered. Reinstall the mod: the bundle ships in the same folder.");
+                    Plugin.Log.LogError($"GuildyMcWarface: the art bundle '{BundleFile}' is not beside the DLL ({path}). None of the {Defs.Length} pieces can be registered. Reinstall the mod: the bundle ships in the same folder.");
                     return false;
                 }
                 var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -153,7 +162,7 @@ namespace GuildyMcWarface
                 if (!IsAlive(_bundle))
                 {
                     _bundleFailed = true;
-                    Plugin.Log.LogError($"GuildyMcWarface: the art bundle '{path}' did not load. None of the twelve pieces can be registered.");
+                    Plugin.Log.LogError($"GuildyMcWarface: the art bundle '{path}' did not load. None of the {Defs.Length} pieces can be registered.");
                     return false;
                 }
                 Plugin.Log.LogInfo($"GuildyMcWarface: art bundle opened in {watch.ElapsedMilliseconds} ms ({new FileInfo(path).Length / 1048576f:0.0} MB, {_bundle.GetAllAssetNames().Length} assets).");
@@ -162,7 +171,7 @@ namespace GuildyMcWarface
             catch (Exception ex)
             {
                 _bundleFailed = true;
-                Plugin.Log.LogError($"GuildyMcWarface: opening the art bundle failed. None of the twelve pieces can be registered. Reason: {ex}");
+                Plugin.Log.LogError($"GuildyMcWarface: opening the art bundle failed. None of the {Defs.Length} pieces can be registered. Reason: {ex}");
                 return false;
             }
         }
@@ -222,8 +231,8 @@ namespace GuildyMcWarface
                 Plugin.Log.LogError($"GuildyMcWarface: vanilla piece '{def.Donor}' not found - cannot build {def.Prefab}.");
                 return false;
             }
-            GameObject art = _bundle.LoadAsset<GameObject>(def.Prefab);
-            if (!IsAlive(art))
+            GameObject art = def.KeepVanillaLook ? null : _bundle.LoadAsset<GameObject>(def.Prefab);
+            if (!def.KeepVanillaLook && !IsAlive(art))
             {
                 Plugin.Log.LogError($"GuildyMcWarface: '{def.Prefab}' is not in the art bundle - cannot build it. The bundle and the DLL are from different builds.");
                 return false;
@@ -248,6 +257,43 @@ namespace GuildyMcWarface
             def.DonorHealth = wear.m_health;
             def.DonorCost = DescribeCost(piece.m_resources);
 
+            GameObject artGo = def.KeepVanillaLook ? null : HangArt(def, clone, art, wear);
+            if (!def.KeepVanillaLook && artGo == null) return false;
+            wear.m_noRoofWear = false;                   // true means "wears in the rain without a roof": a war camp stands outdoors
+
+            piece.m_name = $"$gmw_{def.Key}_name";
+            piece.m_description = $"$gmw_{def.Key}_desc";
+            piece.m_enabled = true;
+            piece.m_dlc = "";
+            piece.m_category = def.FallbackCategory;
+            piece.m_usage = def.Usage;
+            piece.m_isUpgrade = false;
+            piece.m_canRotate = true;
+            piece.m_resources = new Piece.Requirement[0];       // filled by ApplySettings, never left empty
+            if (!def.KeepComfort) { piece.m_comfort = 0; piece.m_comfortGroup = Piece.ComfortGroup.None; piece.m_comfortObject = null; }
+            GameObject bench = ZNetScene.instance.GetPrefab(WorkbenchPrefab);
+            piece.m_craftingStation = IsAlive(bench) ? bench.GetComponent<CraftingStation>() : piece.m_craftingStation;   // B5: built at a workbench
+            Sprite icon = _bundle.LoadAsset<Sprite>("icon_" + def.Prefab);
+            if (IsAlive(icon)) piece.m_icon = icon;
+            else if (def.KeepVanillaLook) Plugin.Log.LogInfo($"GuildyMcWarface: {def.Prefab} keeps vanilla {def.Donor}'s look and icon.");
+            else Plugin.Log.LogWarning($"GuildyMcWarface: no icon for {def.Prefab} in the bundle - it wears {def.Donor}'s.");
+            def.Place?.Invoke(piece);
+
+            def.Clone = clone;
+            def.Wire?.Invoke(def, clone, artGo != null ? artGo.transform : null);
+            if (def.Tinted)
+            {
+                clone.AddComponent<ClothTint>();
+                OutpostColours.OnPrefab(def, clone);
+                ClothPainter.OnPrefab(def, clone);
+            }
+            return true;
+        }
+
+        /// <summary>Empties the donor of its own look and colliders and hangs the bundle's art under it ("OP": model, colliders,
+        /// markers). Null when the art is not usable (the clone is then destroyed).</summary>
+        private static GameObject HangArt(PieceDef def, GameObject clone, GameObject art, WearNTear wear)
+        {
             // Empty the donor: every child but the ones this piece's component needs, and any collider on the root.
             var doomed = new List<GameObject>();
             foreach (Transform child in clone.transform)
@@ -264,7 +310,7 @@ namespace GuildyMcWarface
             {
                 Plugin.Log.LogError($"GuildyMcWarface: '{def.Prefab}' in the bundle lacks model, colliders or markers - cannot build it.");
                 UnityEngine.Object.DestroyImmediate(clone);
-                return false;
+                return null;
             }
 
             int pieceLayer = LayerMask.NameToLayer("piece");
@@ -296,34 +342,7 @@ namespace GuildyMcWarface
             wear.m_nonSolidRenderers = new List<Renderer>();
             wear.m_comOffset = Vector3.zero;
             wear.m_roofCheckOffset = 0f;
-            wear.m_noRoofWear = false;                   // true means "wears in the rain without a roof": a war camp stands outdoors
-
-            piece.m_name = $"$gmw_{def.Key}_name";
-            piece.m_description = $"$gmw_{def.Key}_desc";
-            piece.m_enabled = true;
-            piece.m_dlc = "";
-            piece.m_category = def.FallbackCategory;
-            piece.m_usage = def.Usage;
-            piece.m_isUpgrade = false;
-            piece.m_canRotate = true;
-            piece.m_resources = new Piece.Requirement[0];       // filled by ApplySettings, never left empty
-            if (!def.KeepComfort) { piece.m_comfort = 0; piece.m_comfortGroup = Piece.ComfortGroup.None; piece.m_comfortObject = null; }
-            GameObject bench = ZNetScene.instance.GetPrefab(WorkbenchPrefab);
-            piece.m_craftingStation = IsAlive(bench) ? bench.GetComponent<CraftingStation>() : piece.m_craftingStation;   // B5: built at a workbench
-            Sprite icon = _bundle.LoadAsset<Sprite>("icon_" + def.Prefab);
-            if (IsAlive(icon)) piece.m_icon = icon;
-            else Plugin.Log.LogWarning($"GuildyMcWarface: no icon for {def.Prefab} in the bundle - it wears {def.Donor}'s.");
-            def.Place?.Invoke(piece);
-
-            def.Clone = clone;
-            def.Wire?.Invoke(def, clone, artGo.transform);
-            if (def.Tinted)
-            {
-                clone.AddComponent<ClothTint>();
-                OutpostColours.OnPrefab(def, clone);
-                ClothPainter.OnPrefab(def, clone);
-            }
-            return true;
+            return artGo;
         }
 
         // ---- per-piece wiring ----
@@ -421,6 +440,127 @@ namespace GuildyMcWarface
             fire.m_coverCheckOffset = at.localPosition.y + 0.3f;     // rain and roof are judged at the basket, not at the feet
         }
 
+        // 0.3.0 (A): the rack holds weapons and shields. Its slots are the bundle's "slot:<kind>:<n>" markers; a bundle from
+        // before 0.3.0 has none, and the rack then uses WeaponRack.FallbackSlots (said in the log).
+        private static void WireRack(PieceDef def, GameObject clone, Transform art)
+        {
+            WeaponRack rack = clone.AddComponent<WeaponRack>();
+            rack.BuildSlots(art != null ? art.Find("markers") : null);
+        }
+
+
+        public const string SpitFuelSwitch = "GMW_FuelSwitch";      // a child's name, not a text token
+
+        // 0.3.0 (C): vanilla's cooking station, made to burn its own wood the way vanilla's oven does, so it needs no fire
+        // under it and cooks under a tent's roof (a Fireplace there fails its smoke and roof checks, Fireplace.cs:211-249).
+        // The donor has no fuel switch (m_addFuelSwitch null, tools/probe/gmw-probe.txt), so one is added below the grill:
+        // a Switch with a box on piece_nonsolid, the layer of the donor's own interact box.
+        private static void WireCampSpit(PieceDef def, GameObject clone, Transform art)
+        {
+            CookingStation spit = clone.GetComponent<CookingStation>();
+            ObjectDB db = ObjectDB.instance;
+            ItemDrop wood = db != null && IsAlive(db.GetItemPrefab("Wood")) ? db.GetItemPrefab("Wood").GetComponent<ItemDrop>() : null;
+            if (!IsAlive(spit) || !IsAlive(wood)) { Plugin.Log.LogError("GuildyMcWarface: vanilla piece_cookingstation has no CookingStation, or the game has no Wood - the camp spit cannot cook."); return; }
+            spit.m_name = $"$gmw_{def.Key}_name";
+            spit.m_requireFire = false;
+            spit.m_useFuel = true;
+            spit.m_useFueldWhileEmpty = true;           // a fire that warms and counts for resting burns while it has wood, like a campfire (q02)
+            spit.m_fuelItem = wood;
+            ApplySpitFuel(spit);
+
+            Transform old = clone.transform.Find(SpitFuelSwitch);
+            if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+            var go = new GameObject(SpitFuelSwitch);
+            go.transform.SetParent(clone.transform, false);
+            go.transform.localPosition = new Vector3(0f, 0.22f, 0f);       // under the grill, between the two fire slots (slot1 x 0.29, slot2 x -0.32, y 0.63)
+            go.layer = LayerMask.NameToLayer("piece_nonsolid");
+            BoxCollider box = go.AddComponent<BoxCollider>();
+            box.size = new Vector3(0.9f, 0.36f, 0.5f);
+            Switch sw = go.AddComponent<Switch>();
+            sw.m_name = $"$gmw_{def.Key}_name";
+            sw.m_holdRepeatInterval = 0.2f;              // as the oven's add_fuel (probe)
+            spit.m_addFuelSwitch = sw;
+            AddSpitFire(spit, clone);
+        }
+
+        public const string SpitFire = "GMW_Fire";                  // a child's name, not a text token
+
+        // The camp spit's own small fire (the owner, 2026-12-13: "fire need flame to cook, maybe some thing very low burning no smoke",
+        // then answer q02 "small-fire": it warms and counts as a fire for resting, like a campfire, with no smoke and no harm to the tent).
+        // Vanilla fire_pit's "_enabled_high" child cloned under the spit at half size (tools/probe/gmw-probe.txt, PREFAB fire_pit): its
+        // flames, glow, light, sound, FireWarmth (an EffectArea of type Heat|Fire: EffectArea.CustomFixedUpdate calls OnNearFire
+        // for a Heat area, EffectArea.cs:152-155, and Player's rest and warmth read that, Player.cs:2220-2264, 4411-4414) and FireBurn
+        // (a Burning area and an Aoe of fire 10 a second, m_hitCharacters true, m_hitProps FALSE: it burns a player who steps into the
+        // flames, as a campfire does, and never a piece, so never the tent; the lead's rule, "like a campfire" unless a hazard in a tent).
+        // Taken out: SmokeSpawner and every smoke particle (no smoke) and the path blocker. There is no Fireplace, so no roof or smoke rule
+        // puts it out. The CookingStation lights it while it burns wood (m_haveFireObject, CookingStation.cs:360-366); the fuel is the
+        // server's, as for any cooking station.
+        private static void AddSpitFire(CookingStation spit, GameObject clone)
+        {
+            Transform old = clone.transform.Find(SpitFire);
+            if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+            GameObject pit = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab("fire_pit") : null;
+            Transform src = pit != null ? pit.transform.Find("_enabled_high") : null;
+            if (src == null) { Plugin.Log.LogError("GuildyMcWarface: vanilla fire_pit has no _enabled_high any more - the camp spit has no fire to show (it still cooks on its wood)."); return; }
+            GameObject fire = UnityEngine.Object.Instantiate(src.gameObject, clone.transform, false);
+            fire.name = SpitFire;
+            fire.transform.localPosition = new Vector3(0f, 0.04f, 0f);
+            fire.transform.localRotation = Quaternion.identity;
+            fire.transform.localScale = Vector3.one * 0.35f;                   // a low fire (the owner: "very low burning"): flames and the warmth's 8 m sphere at about a third (2.8 m)
+            var gone = new List<GameObject>();
+            foreach (Transform t in fire.GetComponentsInChildren<Transform>(true))
+            {
+                if (t == fire.transform) continue;
+                string n = t.name.ToLowerInvariant();
+                if (n.Contains("smoke") || n.Contains("pathfinding")) gone.Add(t.gameObject);
+            }
+            foreach (GameObject g in gone) if (g != null) UnityEngine.Object.DestroyImmediate(g);
+            foreach (SmokeSpawner sm in fire.GetComponentsInChildren<SmokeSpawner>(true)) UnityEngine.Object.DestroyImmediate(sm);
+            foreach (Aoe aoe in fire.GetComponentsInChildren<Aoe>(true)) aoe.m_hitProps = false;   // as vanilla's already: never a piece
+            foreach (Light l in fire.GetComponentsInChildren<Light>(true)) { l.range = 3f; l.intensity = Mathf.Min(l.intensity, 0.8f); }
+            LowerFlames(fire);
+            fire.SetActive(false);
+            spit.m_haveFireObject = fire;
+        }
+
+        // A LOW flame (the owner: "very low burning"; the lead: the flame's top below the meat). Scaling the fire's parent did not shrink
+        // it (run 20261213-181420, at 0.35): the particle systems draw at their own size. fire_pit's live ones (tools/probe/gmw-probe.txt;
+        // libs-Tools RENDERING-AND-VEGETATION-SHADER-FACTS.md section 3) are flare (the glow), sparcs (1) (cinders) and flames (1) with
+        // its child (the flame itself); low_flames, flames and smoke are off. Each one is made to ignore its parents' scale
+        // (main.scalingMode Local) and is scaled itself: startSize, startSpeed and gravity by FlameScale, its lifetime by FlameLife (a
+        // shorter rise), its emitter shape by FlameScale, and the velocity and force modules by FlameScale. Its position under the
+        // spit still comes from the scaled parent, so it starts low.
+        private const float FlameScale = 0.3f, FlameLife = 0.7f;
+        internal static string LowerFlames(GameObject fire)
+        {
+            var done = new List<string>();
+            foreach (ParticleSystem ps in fire.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main;
+                main.scalingMode = ParticleSystemScalingMode.Local;
+                main.startSizeMultiplier *= FlameScale;
+                main.startSpeedMultiplier *= FlameScale;
+                main.gravityModifierMultiplier *= FlameScale;
+                main.startLifetimeMultiplier *= FlameLife;
+                var shape = ps.shape;
+                if (shape.enabled) { shape.radius *= FlameScale; shape.scale *= FlameScale; }
+                var vel = ps.velocityOverLifetime;
+                if (vel.enabled) { vel.xMultiplier *= FlameScale; vel.yMultiplier *= FlameScale; vel.zMultiplier *= FlameScale; }
+                var force = ps.forceOverLifetime;
+                if (force.enabled) { force.xMultiplier *= FlameScale; force.yMultiplier *= FlameScale; force.zMultiplier *= FlameScale; }
+                done.Add(ps.name);
+            }
+            return string.Join(", ", done.ToArray());
+        }
+
+        /// <summary>The server's fuel numbers (synced) onto the camp spit's prefab and every one standing.</summary>
+        public static void ApplySpitFuel(CookingStation spit)
+        {
+            if (!IsAlive(spit)) return;
+            spit.m_maxFuel = Configuration.spitMaxWood != null ? Configuration.spitMaxWood.Value : 10;
+            spit.m_secPerFuel = Configuration.spitSecondsPerWood != null ? Configuration.spitSecondsPerWood.Value : 2000;
+        }
+
         // ---- ZNetScene and the hammer ----
         private static bool RegisterInZNetScene(PieceDef def)
         {
@@ -472,6 +612,10 @@ namespace GuildyMcWarface
                         : def.DonorHealth * (Configuration.HealthMultiplier.TryGetValue(def.Prefab, out var m) ? m.Value : def.HealthMultiplier);
                     health = Mathf.Max(1f, health);
                     wear.m_health = health;
+
+                    if (def.Prefab == "OP_CampSpit")
+                        foreach (CookingStation spit in Resources.FindObjectsOfTypeAll<CookingStation>())
+                            if (spit.gameObject == def.Clone || Utils.GetPrefabName(spit.gameObject) == def.Prefab) ApplySpitFuel(spit);
 
                     string text = Configuration.Cost.TryGetValue(def.Prefab, out var c) ? c.Value : def.DefaultCost;
                     var problems = new List<string>();

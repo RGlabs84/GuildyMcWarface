@@ -1,9 +1,11 @@
 <!-- README schema v3 -->
 <!-- README schema v3.1 -->
+<!-- README schema v4 -->
+<!-- README schema v4.1 -->
 # ⚔️ GuildyMcWarface
 
 ![ᛏ GUILDYMCWARFACE · A WAR CAMP IN YOUR COLOURS](https://img.shields.io/badge/GUILDYMCWARFACE-A_WAR_CAMP_IN_YOUR_COLOURS-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTEgNUw1IDFMOSA1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
-![VERSION · 0.2.0](https://img.shields.io/badge/VERSION-0.2.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.3.0](https://img.shields.io/badge/VERSION-0.3.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · REQUIRED ON BOTH](https://img.shields.io/badge/CLIENT_%2B_SERVER-REQUIRED_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🏕️ **12 pieces** | 🚩 **Your colours** | 🎨 **A painter** | 🔒 **Locked** |
@@ -14,24 +16,35 @@
 
 ### Raise a camp that says whose it is.
 
-A palisade and a double gate, a watch platform, two tents you can sleep in, a supply cache, a signal brazier and a standard to plant in the middle. Twelve build pieces, made for this mod, all under one entry in the hammer.
+A palisade and a double gate, a watch platform, two tents you can sleep in, a supply cache, a weapon rack, a camp spit, a signal brazier and a standard to plant in the middle. Thirteen build pieces, made for this mod, all under one entry in the hammer.
 
 The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's banner take your guild's colour, and a camp's cloth follows the standard it stands under.
 
+![A filled weapon rack on a dirt clearing between a supply cache and a red war tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/01-war-camp.jpg)
+
+*A corner of a war camp: the weapon rack, the supply cache and a war tent.*
+
 ---
 
-![ᛞ NEW IN 0.2.0 · A STANDARD WORTH TAKING](https://img.shields.io/badge/NEW_IN_0.2.0-A_STANDARD_WORTH_TAKING-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.3.0 · A CAMP THAT KEEPS ITS KIT](https://img.shields.io/badge/NEW_IN_0.3.0-A_CAMP_THAT_KEEPS_ITS_KIT-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**The standard learns to change hands.**
+**The rack holds what you hang on it, and the camp can cook.**
 
 | You get | |
 |---|---|
-| 🚩 **A standard the server can plant** | with TerroritySmellatory's capture rule, the standard it posts has the same health, colours and painter as one you built |
-| 🏷️ **It says whose it is** | look at it: who holds the outpost, and while nothing can harm it, why |
-| 🎨 **The holder may repaint** | the holder paints the standard and the cloth round it; a holder with no guild and a design saved has it put up on a standard they have just taken |
-| 🌐 **Ten languages** | five new lines, in English and nine machine translations you can correct yourself |
+| 🛡️ **A weapon rack that stores** | hang the weapon or shield you hold with Use, or one from your hotbar; Use again takes it down. It keeps them while you are away and drops them if it is broken |
+| 🍖 **A camp spit** | cooks over a small fire of its own that burns its wood with no smoke, so it works inside a tent, where an open fire would choke. It warms you and counts as a fire for resting, like a campfire |
+| 🔒 **The server decides** | every hang and take is checked by the server: how close you stand, the slot, the item, and the wards round the rack (and TerroritySmellatory's territories, when it is installed) |
+| 🌍 **Ten languages** | eighteen new or changed lines, in English and nine machine translations you can correct yourself |
 
-🔹 The capture rule is a second, optional mod. Without it nothing changes: every standard works as it did.
+
+![A weapon rack with swords and axes hung from its top rail, spears standing and two shields](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/02-weapon-rack-full.jpg)
+
+*Short weapons hang head down from the pegs, long ones stand in the bays, shields at the ends.*
+
+![Raw meat on a camp spit over a small low fire inside a command tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/03-camp-spit.jpg)
+
+*The camp spit cooking inside the command tent, on its own small fire with no smoke.*
 
 ---
 
@@ -49,7 +62,7 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 ---
 
-![ᛇ I · TWELVE PIECES, ONE CAMP](https://img.shields.io/badge/I-TWELVE_PIECES%2C_ONE_CAMP-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTUgMUw4IDRNNSAxM0wyIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
+![ᛇ I · THIRTEEN PIECES, ONE CAMP](https://img.shields.io/badge/I-THIRTEEN_PIECES%2C_ONE_CAMP-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTUgMUw4IDRNNSAxM0wyIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
 
 **Everything a war band needs between the wall and the fire.**
 
@@ -64,18 +77,33 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 | **Command Tent** | 🏕️ the leader's pavilion, with a map table | 16 wood, 8 core wood, 20 deer hide, 10 iron nails |
 | **Bedroll** | 🛏️ a bed for one | 4 deer hide, 4 leather scraps, 2 wood |
 | **Supply Cache** | 📦 a chest, 6 x 4 slots | 12 wood, 4 core wood, 8 iron nails, 2 deer hide |
-| **Weapon Rack** | 🛡️ for show | 8 wood, 2 core wood, 2 leather scraps, 4 iron nails |
+| **Weapon Rack** | 🛡️ holds weapons and shields; take them down again with Use | 8 wood, 2 core wood, 2 leather scraps, 4 iron nails |
 | **Signal Brazier** | 🔥 a fire in an iron basket; burns coal | 3 core wood, 10 iron nails, 4 resin, 2 wood |
 | **Pennant Line** | 🎏 seven pennants on a rope; hang it between two things | 4 leather scraps, 1 resin |
+| **Camp Spit** | 🍖 cooks on its own wood, no fire under it: works inside a tent | 6 stone, 4 wood, 2 iron nails |
 
 <details>
 <summary>📖 <b>Read the saga</b> — what is vanilla underneath, and what fits in a tent</summary>
 
-**The working pieces are the game's own.** The gate is a door, the bedroll a bed, the supply cache a chest and the brazier a fire, so they behave, sound and save as those do, and other mods see them as those.
+**The working pieces are the game's own.** The gate is a door, the bedroll a bed, the supply cache a chest, the brazier a fire and the camp spit a cooking station, so they behave, sound and save as those do, and other mods see them as those.
 
 **Walls and gate sit on the building grid.** A palisade wall has a stake wall's snap points; the gate is as wide as two walls and snaps the same way at its ends. The watch platform snaps like a wood floor at its feet and at its deck.
 
-**Both tents shelter a sleeper.** A bedroll inside either one counts as under a roof and out of the wind. The war tent takes two bedrolls and a chest; the command tent two bedrolls and a supply cache beside its map table.
+**The weapon rack hangs what you give it.** One-handed weapons and tools, a sword, an axe, a mace, a knife or a pickaxe, hang head down from the pegs of the top rail. Spears, atgeirs, bows, crossbows and staves stand in the bays, leaning on the rail. Shields hang face out at the ends.
+
+![A weapon rack holding an iron sword, a bronze axe and a round wooden shield](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/04-rack-part-filled.jpg)
+
+*Part filled: a sword and an axe from the top rail, a round shield at the end.*
+
+![A full weapon rack at night lit by a standing torch beside it](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/05-rack-at-night.jpg)
+
+*The full rack at night, lit by the game's own standing torch.*
+
+**Both tents shelter a sleeper.** A bedroll inside either one counts as under a roof and out of the wind. The war tent takes two bedrolls and a chest; the command tent two bedrolls and a supply cache beside its map table. Either has room for a camp spit as well.
+
+![A camp spit with raw meat over a small low fire inside a war tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/06-spit-war-tent.jpg)
+
+*The camp spit in the war tent: a low flame under the meat, no smoke under the roof.*
 
 **They cost more than vanilla and take more breaking.** Every number is in the Ledger below, and the server can change each one.
 
@@ -162,6 +190,10 @@ The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a se
 | ✅ **press Apply** | saved on the piece, and remembered for the next cloth piece you build |
 | ↩️ **press Reset** | the piece goes back to its plain colour |
 
+![The cloth painter window open over a standard, with patterns, swatches and emblems](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/07-cloth-painter.png)
+
+*The cloth painter, opened with Use on a standard.*
+
 <details>
 <summary>📖 <b>Read the saga</b> — who may paint, and what shows where</summary>
 
@@ -208,6 +240,7 @@ The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a se
 | **Weapon Rack** | **250** | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 ➕ **×2.5** a sign (100) |
 | **Signal Brazier** | **250** | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 ➕ **×2.5** a standing brazier (100) |
 | **Pennant Line** | **62.5** | 🟩🟩🟩🟩🟩 **×1.25** a banner (50) |
+| **Camp Spit** | **25** | 🟩🟩🟩🟩🟩 **×1.25** a cooking station (20) |
 
 Vanilla's numbers are read from your game when the mod starts, so a game update that changes them changes these with it. Damage resistances are each vanilla piece's own.
 
@@ -295,12 +328,14 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | 2 - Outpost Standard | `PlayersMayBuildIt` | on | If true, the standard is in the hammer and a player can found an outpost by building it. If false, only the server posts standards. |
 | 2 - Outpost Standard | `Health` | 20000 | The standard's health. The default, 20000, is about 7 minutes for one attacker with an iron sword or mace: 55 damage a swing and double on the third of a combo (read from the game's data), taken as about 50 damage a second kept up over time. Not yet timed in the game. |
 | 2 - Outpost Standard | `OutpostRadius` | 30 | A tent, bedroll, supply cache or pennant line standing within this many metres of a standing Outpost Standard (measured flat, height ignored) shows the standard's colour instead of its own, and follows it when the standard is recoloured or replaced (an outpost changing hands). The nearest standard wins; a standard always shows its own colour. Nothing is saved on the pieces: once the standard is gone each shows its own colour again. 0 turns this off. |
+| 3 - Camp Spit | `MaxWood` | 10 | How much wood the camp spit holds. Vanilla's oven holds 10. |
+| 3 - Camp Spit | `SecondsPerWood` | 2000 | How many seconds one piece of wood lasts. The spit's small fire burns its wood whenever it has some, like a campfire. Vanilla's oven: 2000. |
 | 5 - Painter | `Enabled` | on | If true, a builder with no guild (or an admin) can paint the cloth of a standard, tent, bedroll, supply cache or pennant line: Use on the standard, tents and pennants, Shift + Use on the bedroll and supply cache. With the capture rule of TerroritySmellatory on the server, the guildless holder of an outpost can paint its standard and the cloth that follows it too, and their own saved design goes up on a standard they have just taken. The design is saved on the piece and remembered as the player's own for the next cloth piece they build. If false, nobody can open the painter or apply a design, and new pieces are not stamped; designs already painted stay as they are. |
 | 2 - Outpost Standard | `Cost` | see chapter III | What the standard costs to build, as ItemPrefab:amount pairs separated by commas (at most 4). |
-| 3 - *each of the other 11 pieces* | `HealthMultiplier` | see the Ledger | The piece's health as a multiple of the vanilla piece it is measured against (0.1 to 50). |
-| 3 - *each of the other 11 pieces* | `Cost` | see chapter I | What it costs to build, as ItemPrefab:amount pairs (at most 4). A value with nothing usable in it falls back to the default, never to a free piece. |
+| 3 - *each of the other 12 pieces* | `HealthMultiplier` | see the Ledger | The piece's health as a multiple of the vanilla piece it is measured against (0.1 to 50). |
+| 3 - *each of the other 12 pieces* | `Cost` | see chapter I | What it costs to build, as ItemPrefab:amount pairs (at most 4). A value with nothing usable in it falls back to the default, never to a free piece. |
 
-**32 settings in all, every one of them the server's.**
+**36 settings in all, every one of them the server's.**
 
 </details>
 
@@ -320,7 +355,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | ![ᛏ Tiwaz](https://img.shields.io/badge/-TIWAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTEgNUw1IDFMOSA1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | Tyr, law and justice | the name: Tyr's rune, for a war between guilds |
 | ![ᛞ Dagaz](https://img.shields.io/badge/-DAGAZ-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | dawn, a new day | what is new |
 | ![ᚾ Nauthiz](https://img.shields.io/badge/-NAUTHIZ-b8860b?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTIgNUw4IDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q3YmM3OCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | need, what must be | what you need to know first |
-| ![ᛇ Eihwaz](https://img.shields.io/badge/-EIHWAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTUgMUw4IDRNNSAxM0wyIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the yew, endurance | the twelve pieces |
+| ![ᛇ Eihwaz](https://img.shields.io/badge/-EIHWAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxVjEzTTUgMUw4IDRNNSAxM0wyIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the yew, endurance | the thirteen pieces |
 | ![ᚹ Wunjo](https://img.shields.io/badge/-WUNJO-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RkOTY3OSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | joy, fellowship | your guild's colour |
 | ![ᛊ Sowilo](https://img.shields.io/badge/-SOWILO-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNyAxTDIgNkw4IDhMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the sun, victory | the outpost standard |
 | ![ᚦ Thurisaz](https://img.shields.io/badge/-THURISAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgNEw4IDdMMyAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | Thor's thorn, thunder | capturable outposts |

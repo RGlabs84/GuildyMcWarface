@@ -9,6 +9,7 @@
 //   D7 the next cloth piece built is stamped with the player's own design; the placement ghost would show it
 //   D8 Apply on the war tent: its canvas takes the main colour; D9 Reset takes the design off and the canvas goes back
 //   D10 the server's switch turns the painter off
+//   D12, D13 (0.3.0) a tip shows while the pointer rests on its control; a closed window's tip is not drawn by the next one (Menus rule 7)
 // The run has no Guilds: a guild member being refused (the guild's colour rules) is not assessed by it.
 using System;
 using System.Collections;
@@ -25,8 +26,30 @@ namespace GMWAutoTest
 
         static string Hex(Color c) { Color32 k = c; return $"{k.r:X2}{k.g:X2}{k.b:X2}"; }
 
+
+        // The real pointer put on a GUI point (IMGUI: origin top left = the game window's client area). AwayFromHome's PhaseS.SPointerAt.
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern System.IntPtr GetActiveWindow();
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ClientToScreen(System.IntPtr hWnd, ref DPoint p);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+        struct DPoint { public int X, Y; }
+        static void DPointerAt(float guiX, float guiY)
+        {
+            try
+            {
+                var pt = new DPoint { X = Mathf.RoundToInt(guiX), Y = Mathf.RoundToInt(guiY) };
+                System.IntPtr w = GetActiveWindow();
+                if (w != System.IntPtr.Zero && ClientToScreen(w, ref pt)) SetCursorPos(pt.X, pt.Y);
+            }
+            catch (Exception ex) { Log("moving the pointer failed: " + ex.Message); }
+        }
+
         IEnumerator PhaseD()
         {
+            // The tip seams go in BEFORE the painter is first drawn (run 20261213-192139: D13b's control failed, the sentinel was not
+            // drawn with BeginWindowTip skipped). BeginWindowTip is a one-line method that Mono's JIT inlines into DrawWindow when it is
+            // first compiled; Harmony stops the inlining only for callers compiled after the patch. AwayFromHome's U14 installs its
+            // seams before its admin window ever draws, which is why its control worked.
+            InstallTipSeams();
             Player me = Player.m_localPlayer;
             string[] useKey = { "OP_Standard", "OP_WarTent", "OP_CommandTent", "OP_PennantLine" };
             string[] altKey = { "OP_Bedroll", "OP_SupplyCache" };
@@ -175,6 +198,54 @@ namespace GMWAutoTest
                 Check(tnv.GetZDO().GetString(Kit.DesignKey, "") == "" && after != null && Hex(after.color) == ClothDesign.Hex(want.Main) && ClothPainter.OwnText() == "",
                     "D9 Reset takes the design off the war tent: it shows its own colour again, and the player's own design is forgotten (B19)",
                     $"design '{tnv.GetZDO().GetString(Kit.DesignKey, "")}'; canvas {(after != null ? Hex(after.color) : "-")} (want {ClothDesign.Hex(want.Main)}); own '{ClothPainter.OwnText()}'");
+
+                // ---------------------------------------------------------------- D12, D13 (Menus schema rule 7 as amended 2026-12-13)
+                // As AwayFromHome's U13/U14 (commit f164d54): GUI.tooltip is IMGUI's ONE global string, so a window clears it first.
+                // D12: rest the REAL pointer on the painter's controls until one draws its tip (a colour swatch's hex).
+                tent.GetComponent<ClothPaintable>().Interact(me, false, false);
+                yield return Sec(0.5f);
+                string tip = null; int pass = 0; bool focused = Application.isFocused;
+                // run 20261213-185316: no tip found with the window open, where the full run 181420 found one. A second, slower pass (8
+                // frames a point) before a FAIL, and the game window's focus on the line: the real pointer only drives IMGUI's hover in a
+                // focused window.
+                for (pass = 1; pass <= 2 && tip == null && PainterPanel.IsOpen; pass++)
+                {
+                    Rect w = PainterPanel.Window._rect;
+                    for (float fy = 0.25f; fy <= 0.85f && tip == null; fy += 0.025f)
+                        for (float fx = 0.10f; fx <= 0.90f && tip == null; fx += 0.08f)
+                        {
+                            DPointerAt(w.x + w.width * fx, w.y + w.height * fy);
+                            int f0 = Time.frameCount;
+                            for (int k = 0; k < (pass == 1 ? 4 : 8); k++) yield return null;
+                            if (PainterWindow.LastTipFrame > f0 && !string.IsNullOrEmpty(PainterWindow.LastTipDrawn)) tip = PainterWindow.LastTipDrawn;
+                        }
+                }
+                Check(tip != null, "D12 a control's tip is drawn while the pointer rests on it (Menus schema rule 7)",
+                    tip != null ? $"'{tip}' (pass {pass - 1})" : $"no tip found over the painter window in 2 passes (open {PainterPanel.IsOpen}; the game window focused {focused} at the start, {Application.isFocused} at the end)");
+                // D13 by SENTINEL (the lead's ruling, 2026-12-13; AwayFromHome's U14 and ALICE's U07 the same day): no pointer and no focus.
+                // The painter is closed, the sentinel is put into GUI.tooltip just before the painter window draws (TipChecks.cs), the
+                // painter opens again on the tent, and the sentinel must never be drawn. D13b, the control: with BeginWindowTip skipped
+                // (the pre-fix path) the same sentinel IS drawn, so D13 can fail.
+                PainterPanel.Close();
+                yield return null;
+                InstallTipSeams();
+                sTipSentinel = TipSentinel;
+                int open0 = Time.frameCount;
+                tent.GetComponent<ClothPaintable>().Interact(me, false, false);
+                yield return Sec(1.5f);
+                bool drawn = PainterWindow.LastTipFrame > open0 && PainterWindow.LastTipDrawn == TipSentinel;
+                Check(PainterPanel.IsOpen && !drawn, "D13 a closed window's tip is not drawn by the next window (a leftover tip, the sentinel, is never drawn) (Menus schema rule 7)",
+                    $"sentinel '{TipSentinel}' left in GUI.tooltip before the painter window drew; drawn: {(drawn ? "YES" : "never")}; painter open {PainterPanel.IsOpen}");
+                sSkipBeginWindowTip = true;
+                int open1 = Time.frameCount;
+                yield return Sec(1.0f);
+                bool drawnPreFix = PainterWindow.LastTipFrame > open1 && PainterWindow.LastTipDrawn == TipSentinel;
+                sSkipBeginWindowTip = false;
+                sTipSentinel = null;
+                Check(drawnPreFix, "D13b control: with BeginWindowTip skipped (the pre-fix path) the same sentinel IS drawn, so D13 can fail",
+                    $"sentinel drawn on the pre-fix path: {(drawnPreFix ? "yes" : "NO")}");
+                PainterPanel.Close();
+                yield return null;
 
                 // ---------------------------------------------------------------- D10
                 bool was = Configuration.painterEnabled.Value;

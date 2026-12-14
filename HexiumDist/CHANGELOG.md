@@ -1,6 +1,32 @@
 # Changelog
 
-## 0.2.0
+## [0.3.0] - A Camp That Keeps Its Kit
+
+Storage and cooking in camp. Built against Valheim 1.0.32 (network version 42). Install on the server and every player, as
+before: a 0.2.0 game is refused by a 0.3.0 server.
+
+### Added
+- **The weapon rack holds real weapons and shields.** Hang the weapon or shield you hold with Use, or an item from the hotbar;
+  Use on a hung item takes it down. It keeps them while you are away, and drops them if it is broken. One-handed weapons and
+  tools (sword, axe, mace, club, knife, pickaxe, torch) hang head down from the pegs of the top rail; spears, atgeirs, bows,
+  crossbows and staffs stand in the bays, leaning on the rail; shields hang face out at the ends.
+- **The server decides.** A hang or a take is asked of the server over your own connection. It checks that you stand within
+  6 m, the slot, the item, and the wards round the rack, read from the world's own data (and TerroritySmellatory's
+  territories, when that mod is installed), then writes the rack and answers. An item leaves your bag first and comes back if
+  the server refuses or does not answer.
+- **Camp Spit.** The game's cooking station with a small fire of its own, burning its own wood: no smoke, so it cooks inside a
+  tent, and it warms you and counts as a fire for resting, like a campfire. Step into it and it burns you, as a campfire does; it never burns the tent. Two server settings: `3 - Camp Spit / MaxWood` (10) and `SecondsPerWood` (2000).
+- Eighteen new or changed lines in all ten languages (machine translations, as before).
+
+### Changed
+- The weapon rack is no longer "for show": its old words are replaced in every language.
+
+### Fixed
+- **A tooltip no longer outlives its window.** The cloth painter clears IMGUI's one shared tooltip before it draws, so a tip
+  left by another window (or by the painter before it closed) is not drawn again while the mouse rests (the studio's menus
+  rule 7, amended 2026-12-13).
+
+## [0.2.0] - The Standard of an Outpost
 
 Support for the capture rule of TerroritySmellatory 0.7.0. Built against Valheim 1.0.32 (network version 42). Install on the
 server and every player, as before. TerroritySmellatory is a separate, optional mod: the two share only the keys written on the
@@ -33,7 +59,7 @@ standard, with no reference to each other. In a world without it, a standard beh
 - No new setting: the 32 settings of 0.1.0 are the same, and every one is still the server's.
 - The holder is the server's word. This mod reads it from the standard and never writes it.
 
-## 0.1.0
+## [0.1.0] - A War Camp in Your Colours
 
 The first version. Built against Valheim 1.0.32 (network version 42). Install on the server and every player.
 

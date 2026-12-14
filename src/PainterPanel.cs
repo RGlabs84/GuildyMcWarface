@@ -404,8 +404,16 @@ namespace GuildyMcWarface
             }
         }
 
+        // The clear itself, as its own method like AwayFromHome's KeeperUIManager.BeginWindowTip, so the client autotest's D13 control can
+        // skip it (the pre-fix path) and show that D13 can fail.
+        internal static void BeginWindowTip() => GUI.tooltip = string.Empty;
+
         private void DrawWindow(int id)
         {
+            // Menus schema rule 7 as amended 2026-12-13 (the owner: "Amend; Fatty now too"): GUI.tooltip is IMGUI's ONE global string,
+            // not this window's. Cleared first, so a tip is drawn only when a control set it in this window's own pass, and a tip left by
+            // another window (or by this one before it closed) is never drawn here with the mouse still. As AwayFromHome f164d54.
+            BeginWindowTip();
             Rect win = new Rect(0f, 0f, _rect.width, _rect.height);
             GiltFrameTheme.DrawWindow(win, _title);
 
@@ -450,9 +458,14 @@ namespace GuildyMcWarface
         }
 
         // GUI.tooltip is only filled in the repaint pass AFTER the hovered control drew, so this runs last in the window.
+        // LastTipDrawn / LastTipFrame: what the last repaint drew, for the client autotest (D12, D13).
+        internal static string LastTipDrawn;
+        internal static int LastTipFrame = -1;
+
         private static void DrawFloatingTooltip(Rect win)
         {
             if (string.IsNullOrEmpty(GUI.tooltip)) return;
+            if (Event.current.type == EventType.Repaint) { LastTipDrawn = GUI.tooltip; LastTipFrame = Time.frameCount; }
             if (_tooltipStyle == null || _tooltipBg == null)
             {
                 _tooltipBg = new Texture2D(1, 1);

@@ -37,6 +37,8 @@ SLOTS = {
     "OP_Bone": (0.78, 0.74, 0.62),
     "OP_Banner": (0.80, 0.60, 0.20),
     "ZZ_Figure": (0.30, 0.42, 0.55),
+    "ZZ_Slot": (0.02, 0.62, 0.58),          # previews only: where a stored item will hang (never exported)
+    "ZZ_SlotShield": (0.70, 0.20, 0.55),    # previews only: a shield slot
 }
 
 

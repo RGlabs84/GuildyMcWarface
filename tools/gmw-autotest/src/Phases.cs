@@ -109,7 +109,7 @@ namespace GMWAutoTest
             east = me.transform.right; east.y = 0f; east.Normalize();
             north = me.transform.forward; north.y = 0f; north.Normalize();
             PieceTable table = Kit.HammerTable();
-            Check(table != null && Kit.Defs.All(d => d.Clone != null && table.m_pieces.Contains(d.Clone)), "P1 all twelve are in the hammer's table (B5, B6)",
+            Check(table != null && Kit.Defs.All(d => d.Clone != null && table.m_pieces.Contains(d.Clone)), "P1 every kit piece is in the hammer's table (B5, B6)",
                 table == null ? "no hammer table" : $"{Kit.Defs.Count(d => d.Clone != null && table.m_pieces.Contains(d.Clone))} of {Kit.Defs.Length}");
 
             int i = 0;
@@ -424,7 +424,7 @@ namespace GMWAutoTest
             Player me = Player.m_localPlayer;
             int id = KitTagId(out ByUsagePieceList list);
             Check(HammerTab.Ready && id >= 0 && list.m_usageTagDisplayNames[id] == HammerTab.Label && Kit.Defs.All(d => d.Clone.GetComponent<Piece>().m_usage.HasFlag(HammerTab.Tag)),
-                "H1 the hammer's Categories list has the War Camp entry and all twelve pieces carry its tag (B17)",
+                "H1 the hammer's Categories list has the War Camp entry and every kit piece carries its tag (B17)",
                 $"ready {HammerTab.Ready}, entry number {id + 1} of {(list != null ? list.m_usageTags.Length : 0)}, label '{(id >= 0 ? list.m_usageTagDisplayNames[id] : "")}', pieces tagged {Kit.Defs.Count(d => d.Clone.GetComponent<Piece>().m_usage.HasFlag(HammerTab.Tag))} of {Kit.Defs.Length}");
             if (id < 0) yield break;
             if (!me.GetInventory().GetAllItems().Any(i => i.m_dropPrefab != null && i.m_dropPrefab.name == "Hammer")) me.GetInventory().AddItem(ObjectDB.instance.GetItemPrefab("Hammer"), 1);
@@ -443,7 +443,7 @@ namespace GMWAutoTest
             bool drawn = ui.TryGetTagButtonById(id, out BuildUiTagButton button) && button != null && button.gameObject.activeInHierarchy;
             string label = drawn ? button.CurrentText : "";
             Check(shown.Count == Kit.Defs.Length && shown.All(p => Utils.GetPrefabName(p.gameObject).StartsWith("OP_")) && drawn && ui.m_currentTagId == id && label.Contains(Localization.instance.Localize(HammerTab.Label)) && !MissingToken(label),
-                "H2 with the hammer out, the War Camp entry is drawn in the list and selecting it shows exactly the twelve (B17)",
+                "H2 with the hammer out, the War Camp entry is drawn in the list and selecting it shows exactly the kit's pieces (B17)",
                 $"{shown.Count} pieces under the entry ({shown.Count(p => Utils.GetPrefabName(p.gameObject).StartsWith("OP_"))} of them the kit's); entry drawn {drawn}, selected {ui.m_currentTagId == id}, label '{label}'");
             yield return Shot("H_hammer_tab");
             Hud.HidePieceSelection();
@@ -508,7 +508,7 @@ namespace GMWAutoTest
                         n++; string pd = loc.Localize(piece.m_description);
                         if (pd != W($"gmw_{def.Key}_desc") || MissingToken(pd)) bad.Add($"{def.Prefab} description '{pd}'");
                     }
-                    Check(bad.Count == 0, $"L4.{lang} every word as its file says, on the twelve registered pieces", bad.Count == 0 ? $"{n} of {n}" : $"{bad.Count} wrong of {n}: " + string.Join(" || ", bad.Take(4)));
+                    Check(bad.Count == 0, $"L4.{lang} every word as its file says, on every registered kit piece", bad.Count == 0 ? $"{n} of {n}" : $"{bad.Count} wrong of {n}: " + string.Join(" || ", bad.Take(4)));
                     if (ShotLangs.Contains(lang) && HammerTab.Ready && me.InPlaceMode())
                     {
                         int id = KitTagId(out _);

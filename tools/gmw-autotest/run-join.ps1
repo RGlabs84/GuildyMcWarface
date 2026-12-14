@@ -64,6 +64,8 @@ if (-not $Port) { Write-Output 'join: ports 2604-2611 are all in use'; exit 3 }
 
 $log = "$Prof\BepInEx\LogOutput.log"
 $server = $null; $clientExit = 2; $clientOut = @(); $ready = $false
+. "$PSScriptRoot\..\stop-game.ps1"      # Stop-RigGame
+$leftRig = -1
 try {
     $env:SteamAppId = '892970'
     $server = Start-Process -FilePath "$Game\valheim_server.exe" -WorkingDirectory $Game -PassThru -WindowStyle Hidden -ArgumentList @(
@@ -92,7 +94,7 @@ try {
 finally {
     $ErrorActionPreference = 'Continue'
     $serverLived = $server -and -not $server.HasExited
-    if ($serverLived) { Stop-Process -Id $server.Id -Force; Start-Sleep -Seconds 3 }
+    $leftRig = Stop-RigGame $server $Game      # the server, then anything else from this rig's server folder (60 s each)
     Remove-Item Env:\SteamAppId -ErrorAction SilentlyContinue
     cmd /c "reg export `"$RegKey`" `"$Out\registry-after.reg`" /y >nul 2>&1"
     $regDiff = @(Compare-Object (Get-Content "$Out\registry-before.reg") (Get-Content "$Out\registry-after.reg"))
@@ -130,6 +132,7 @@ $checks = @(
     @("the server let the client in ($($letIn.Count) line(s): $(($letIn | Select-Object -First 1) -replace '^.*?: ', ''))", ($letIn.Count -ge 1)),
     @("the server refused nobody for a version or password ($($refused.Count) line(s))", ($refused.Count -eq 0)),
     @("0 error / exception lines naming GuildyMcWarface in the server's log ($($errs.Count); $($allErrs.Count - $errs.Count) other)", ($errs.Count -eq 0)),
+    @("no Valheim process from this rig's server folder is left running when the run ends ($leftRig left)", ($leftRig -eq 0)),
     @("registry $RegKey exactly as before", $regRestored)
 )
 # FAIL > NOT ASSESSED > PASS. A client run that could not start or was not assessed is not a failure of the mod: its own

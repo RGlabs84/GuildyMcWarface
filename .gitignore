@@ -21,7 +21,7 @@ __pycache__/
 STATUS.md
 DESIGN-CHECK.tsv
 evidence/
-tools/probe/gmw-probe.txt
+tools/probe/gmw-probe*.txt
 
 # the art's binaries (models, textures, previews) and everything Unity generates stay local;
 # the built bundle ships in the release zip
@@ -37,3 +37,7 @@ Unity/Reports/
 Unity/Assets/Outposts/
 Unity/Assets/Generated/
 Unity/Assets/*.meta
+art/export-030/
+
+# review pages (Dynamic Review Standard: review folders are never committed)
+/review/

@@ -8,6 +8,7 @@
 # %USERPROFILE%\valheim-testbed\autotest-guildymcwarface\server-game, saves go under the run's own folder, and
 # HKCU\Software\IronGate is exported before and put back after. Exit 0 the probe finished, 1 it did not, 2/3 could not run.
 param([int]$Wait = 300)
+. "$PSScriptRoot\..\stop-game.ps1"      # Stop-RigGame
 $ErrorActionPreference = 'Stop'
 $Here = $PSScriptRoot
 $LT = (Resolve-Path "$Here\..\..\..\libs-Tools").Path
@@ -46,18 +47,23 @@ $p = Start-Process -FilePath "$Game\valheim_server.exe" -WorkingDirectory $Game 
   '-public', '0', '-savedir', "`"$Out\saves`"", '-logFile', "`"$Out\console.log`"")
 Write-Output "probe: server pid $($p.Id), port $Port, waiting up to ${Wait}s"
 $done = $false; $t0 = Get-Date
+$leftRig = -1
+try {
 while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt $Wait) {
   Start-Sleep -Seconds 4
   # Test-Path first: with ErrorActionPreference Stop, Select-String on a file that is not there yet ends the script
   # (and with it the gate's job, which kills the server before the registry is put back).
   if ((Test-Path "$Prof\BepInEx\gmw-probe.txt") -and (Select-String -Path "$Prof\BepInEx\gmw-probe.txt" -Pattern '^PROBE DONE' -Quiet)) { $done = $true; break }
 }
-if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 3 }
+}
+finally { $leftRig = Stop-RigGame $p $Game }
 Remove-Item Env:\SteamAppId -ErrorAction SilentlyContinue
 cmd /c "reg export `"$RegKey`" `"$Out\registry-after.reg`" /y >nul 2>&1"
 $regDiff = @(Compare-Object (Get-Content "$Out\registry-before.reg") (Get-Content "$Out\registry-after.reg"))
 if ($regDiff.Count -gt 0) { cmd /c "reg delete `"$RegKey`" /f >nul 2>&1"; cmd /c "reg import `"$Out\registry-before.reg`" >nul 2>&1" }
 
 if (Test-Path "$Prof\BepInEx\gmw-probe.txt") { Copy-Item "$Prof\BepInEx\gmw-probe.txt" "$Here\gmw-probe.txt" -Force }
+Write-Output ("{0}  no Valheim process from this rig's own game folder is left running when the run ends ($leftRig left)" -f $(if ($leftRig -eq 0) { "PASS" } else { "FAIL" }))
+if ($leftRig -ne 0) { $done = $false }
 Write-Output "probe: done=$done after ~$([int]((Get-Date) - $t0).TotalSeconds) s; copy at $Here\gmw-probe.txt; all output: $Out"
 exit $(if ($done) { 0 } else { 1 })

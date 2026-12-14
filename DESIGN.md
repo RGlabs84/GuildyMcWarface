@@ -360,6 +360,39 @@ weapon rack, signal brazier, pennant line. One card each in [art/ASSETS.md](art/
   or 15 of 17 at the worst of 24 headings). NOT ASSESSED until the colliders exist and it is tried in the game.
 - **B11.** Every piece places cleanly: convex colliders only, pivot at the footprint centre and lowest point.
 
+### B-2c. 0.3.0: storage and cooking in camp (the owner's approval of the lead's plan, 2026-12-13)
+
+The lead's plan, section 2 (the studio's coordinated plan of 2026-12-13, kept outside the repo).
+Thirteen pieces from 0.3.0: the twelve above, then the camp spit (the armor rack left 0.3.0: B21).
+
+- **B20.** The weapon rack holds real weapons and shields (the owner chose a display rack with new art over a weapons-only
+  chest, 2026-12-13). Each slot holds one item, drawn the way vanilla's item stand draws one. Weapon slots take one- and
+  two-handed weapons, bows, tools and torches; shield slots take shields; nothing without an attach point hangs. A player
+  hangs what they hold with Use, or an item from the hotbar, and Use on a hung item takes it down. The rack keeps its items
+  while nobody is near, and drops them when it breaks.
+  - **How each item hangs (the owner's verdicts and answer q01, 2026-12-13: "short weapons need to hang from top down").**
+    One-handed weapons and tools (sword, axe, mace, club, knife, pickaxe, torch, and the like: one-handed, tool, torch and
+    left-hand types, spears excepted) hang head down from the pegs of the top rail, on the rail's face, grip end up. Spears,
+    atgeirs, bows, crossbows and staffs stand in the bays on the ground, leaning on the rail. Shields hang face out at the ends,
+    clear of the posts. An item too long to hang clear of the ground stands instead.
+  - **The server decides (hard rule 3).** A player's game asks over its own connection; the server checks that the player
+    stands within 6 m, the slot, the item, and access (vanilla's ward rule read from the wards' ZDOs, and TerroritySmellatory's
+    territories when that mod is installed), then writes the rack and answers. No item is made or lost on the way: a put
+    leaves the bag first and comes back on a refusal or when no answer comes. What the server cannot check: what was in the
+    player's bag (Valheim keeps the inventory on the player's own game).
+  - **Art:** the weapons modelled into v1 come off and slot markers go on: the four-step art pipeline again (ASSET-010 v2).
+    The owner approved the shape on 2026-12-13 after three rounds (art/PICKS.md: round 3, heavy wear: squared hewn beams,
+    double-sided, 8 weapon and 2 shield slots). Until the final look is approved and baked, the rack keeps v1's art and uses that
+    shape's slot layout, built in.
+- **B21.** ~~The armor rack is vanilla's armour stand under the kit's name.~~ OUT OF 0.3.0 (the owner, 2026-12-13: "uhhh thats
+  vanilla" on the feature page, then answer q03 "drop the armor rack from 0.3.0 and ship it later"). A later version, with art
+  of its own through the art pipeline.
+- **B22.** The camp spit is vanilla's cooking station made to burn its own wood, as vanilla's oven does (wood as fuel: 10
+  held, 2000 s each, both server settings), with a small fire of its own (the owner's verdict "fire need flame to cook" and
+  answer q02, 2026-12-13): flames and a glow while it has wood, NO smoke, it warms the players near it and counts as a fire for
+  resting, like a campfire; it burns a player who steps into the flames, as a campfire does, but never a piece, so never the tent. It is no Fireplace, so it cooks under a tent's roof where
+  an open fire fails its smoke and roof checks. It fits in both tents beside B14's furniture (the fit test, `Unity\Assets\Editor\GmwFit.cs`). Vanilla look.
+
 ### B-2b. Cloth colour (the owner, 2026-12-06: "make the tent color take on build colors or a guild standard?")
 
 Valheim 1.0.32 has no colour system for build pieces (checked in the decompile: only skin and hair colours exist), so

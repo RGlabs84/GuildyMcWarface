@@ -112,6 +112,14 @@ namespace Gmw
             Child(c.Markers, name).transform.position = at;
         }
 
+        // 0.3.0: a marker with a direction, in the Unity frame (the weapon rack's slots: WeaponRack.BuildSlots reads "slot:<kind>:<n>")
+        private static void SlotMarker(Ctx c, string name, Vector3 at, Vector3 up, Vector3 forward)
+        {
+            var t = Child(c.Markers, name).transform;
+            t.localPosition = at;
+            t.localRotation = Quaternion.LookRotation(forward, up);
+        }
+
         // ---- the twelve pieces ------------------------------------------------------------------------------------------
         private static void Spec(Ctx c)
         {
@@ -176,7 +184,20 @@ namespace Gmw
                     break;
 
                 case "OP_WeaponRack":
-                    Box(c, "rack", -0.98f, -0.28f, 0f, 0.98f, 0.28f, 1.90f);
+                    // 0.3.0 (ASSET-010 v2, the owner's picks 2026-12-13): double-sided, three A-frames under a ridge rail. One box for the
+                    // whole rack (placement and support; the plugin picks a slot by the player's line of sight, not by a collider), and
+                    // the ten slots from art/export-030/slots.json, Unity frame: forward = the way an item faces, up = along it.
+                    Box(c, "rack", -1.07f, -0.58f, 0f, 1.07f, 0.58f, 1.68f);
+                    SlotMarker(c, "slot:weapon:0", new Vector3(-0.6f, 0.95f, -0.287f), new Vector3(0.0f, 0.965f, 0.263f), new Vector3(0.0f, 0.263f, -0.965f));
+                    SlotMarker(c, "slot:weapon:1", new Vector3(-0.27f, 0.95f, -0.287f), new Vector3(0.0f, 0.965f, 0.263f), new Vector3(0.0f, 0.263f, -0.965f));
+                    SlotMarker(c, "slot:weapon:2", new Vector3(0.27f, 0.95f, -0.287f), new Vector3(0.0f, 0.965f, 0.263f), new Vector3(0.0f, 0.263f, -0.965f));
+                    SlotMarker(c, "slot:weapon:3", new Vector3(0.6f, 0.95f, -0.287f), new Vector3(0.0f, 0.965f, 0.263f), new Vector3(0.0f, 0.263f, -0.965f));
+                    SlotMarker(c, "slot:weapon:4", new Vector3(-0.6f, 0.95f, 0.287f), new Vector3(0.0f, 0.965f, -0.263f), new Vector3(0.0f, 0.263f, 0.965f));
+                    SlotMarker(c, "slot:weapon:5", new Vector3(-0.27f, 0.95f, 0.287f), new Vector3(0.0f, 0.965f, -0.263f), new Vector3(0.0f, 0.263f, 0.965f));
+                    SlotMarker(c, "slot:weapon:6", new Vector3(0.27f, 0.95f, 0.287f), new Vector3(0.0f, 0.965f, -0.263f), new Vector3(0.0f, 0.263f, 0.965f));
+                    SlotMarker(c, "slot:weapon:7", new Vector3(0.6f, 0.95f, 0.287f), new Vector3(0.0f, 0.965f, -0.263f), new Vector3(0.0f, 0.263f, 0.965f));
+                    SlotMarker(c, "slot:shield:8", new Vector3(-0.988f, 0.98f, 0.0f), new Vector3(0.0f, 1.0f, 0.0f), new Vector3(-1.0f, 0.0f, 0.0f));
+                    SlotMarker(c, "slot:shield:9", new Vector3(0.988f, 0.98f, 0.0f), new Vector3(0.0f, 1.0f, 0.0f), new Vector3(1.0f, 0.0f, 0.0f));
                     break;
 
                 case "OP_SignalBrazier":

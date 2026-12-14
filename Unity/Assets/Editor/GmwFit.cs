@@ -40,18 +40,23 @@ namespace Gmw
         {
             var bed = new Vector3(1.02f, 2.20f, 0.30f); var bedT = new Vector3(2.20f, 1.02f, 0.30f);
             var chest = new Vector3(0.80f, 1.50f, 0.80f); var cache = new Vector3(1.44f, 1.96f, 1.37f);
+            // 0.3.0: the camp spit is vanilla's piece_cookingstation: its mesh measures 1.73 x 0.78 m and reaches 1.12 m from the floor
+            // (tools/probe/gmw-probe.txt, lod0 bounds 1.734 x 1.282 x 0.775 centred 0.624 m up, mesh 0.163 m down); rounded up.
+            var spit = new Vector3(1.74f, 0.78f, 1.12f); var spitT = new Vector3(0.78f, 1.74f, 1.12f);
             const float half = 1.75f, lh = 2.38f, wallIn = half - 0.14f, bx = wallIn - 1.02f / 2f;
             return new[]
             {
                 new Layout { Prefab = "OP_WarTent", Name = "war tent", MeshA = 15, MeshB = 15,
                     Items = new[] { new Item { What = "bedroll A", X = -bx, Y = 0.90f, Size = bed, Bed = true }, new Item { What = "bedroll B", X = bx, Y = 0.90f, Size = bed, Bed = true },
-                                    new Item { What = "large chest (stand-in)", X = -(wallIn - 0.40f), Y = -1.15f, Size = chest } },
+                                    new Item { What = "large chest (stand-in)", X = -(wallIn - 0.40f), Y = -1.15f, Size = chest },
+                                    new Item { What = "camp spit (0.3.0)", X = wallIn - 0.51f, Y = -1.15f, Size = spitT } },     // 12 cm in from the wall: the roof slab comes down to 1.14 m there
                     Players = new[] { new Vector2(0, -1.2f), new Vector2(0, -0.35f), new Vector2(0, 0.5f) },
                     Path = new[] { new Vector2(0, -lh - 1.3f), new Vector2(0, -lh), new Vector2(0, -1.2f) },
                     X0 = -half, X1 = half, Y0 = -lh + 0.08f, Y1 = lh - 0.08f },
                 new Layout { Prefab = "OP_CommandTent", Name = "command tent", MeshA = 14, MeshB = 14,
                     Items = new[] { new Item { What = "bedroll A", X = 2.36f, Y = 1.27f, Size = bed, Bed = true }, new Item { What = "bedroll B", X = -1.75f, Y = -0.85f, Size = bedT, Bed = true },
-                                    new Item { What = "supply cache", X = -2.10f, Y = 1.40f, Size = cache }, new Item { What = "large chest (stand-in)", X = 2.40f, Y = -0.65f, Size = chest } },
+                                    new Item { What = "supply cache", X = -2.10f, Y = 1.40f, Size = cache }, new Item { What = "large chest (stand-in)", X = 2.40f, Y = -0.65f, Size = chest },
+                                    new Item { What = "camp spit (0.3.0)", X = 1.34f, Y = 1.50f, Size = spitT } },     // lengthwise between the map table (x <= 0.85) and bedroll A (x >= 1.85), behind the right roof pole (y 0.41..0.59)
                     Players = new[] { new Vector2(0, -0.75f), new Vector2(1.0f, -0.45f), new Vector2(-0.65f, 0.05f), new Vector2(0.25f, 0.35f) },
                     Path = new[] { new Vector2(0, -4.2f), new Vector2(0, -1.5f), new Vector2(0, -0.75f) },
                     X0 = -2.9f, X1 = 2.9f, Y0 = -1.4f, Y1 = 2.4f },

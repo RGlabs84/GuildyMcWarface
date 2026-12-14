@@ -18,7 +18,7 @@ namespace GuildyMcWarface
     {
         public const string PluginGUID = "wubarrk.guildymcwarface";
         public const string PluginName = "GuildyMcWarface";
-        public const string PluginVersion = "0.2.0";
+        public const string PluginVersion = "0.3.0";
 
         private readonly Harmony _harmony = new Harmony(PluginGUID);
 
@@ -30,6 +30,7 @@ namespace GuildyMcWarface
             typeof(HammerTabPatches),
             typeof(OutpostColoursPatches),
             typeof(PainterPatches),
+            typeof(RackNetPatches),
         };
 
         public static Plugin Instance;
@@ -46,8 +47,10 @@ namespace GuildyMcWarface
             ApplyPatches();
             ClothPainter.Init();
 
-            Log.LogInfo($"{PluginName} v{PluginVersion} loaded successfully. Twelve war-camp pieces; every setting is the server's.");
+            Log.LogInfo($"{PluginName} v{PluginVersion} loaded successfully. {Kit.Defs.Length} war-camp pieces; every setting is the server's.");
         }
+
+        private void Update() => RackNet.Tick();       // a weapon-rack put that got no answer is settled here
 
         private void ApplyPatches()
         {

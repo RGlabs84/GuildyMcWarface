@@ -29,6 +29,8 @@ namespace GuildyMcWarface
         public static ConfigEntry<bool> playersMayBuildStandard;
         public static ConfigEntry<float> standardHealth;
         public static ConfigEntry<float> ladderBoost;
+        public static ConfigEntry<int> spitMaxWood;
+        public static ConfigEntry<int> spitSecondsPerWood;
 
         public static readonly Dictionary<string, ConfigEntry<string>> Cost = new Dictionary<string, ConfigEntry<string>>();
         public static readonly Dictionary<string, ConfigEntry<float>> HealthMultiplier = new Dictionary<string, ConfigEntry<float>>();
@@ -68,6 +70,12 @@ namespace GuildyMcWarface
                 Cost[def.Prefab] = Sync(config.Bind(section, "Cost", def.DefaultCost,
                     $"What it costs to build, as ItemPrefab:amount pairs separated by commas (at most 4). Default {def.DefaultCost}. A value with nothing usable in it falls back to the default, never to a free piece."));
             }
+
+            // 0.3.0: the camp spit burns its own wood (vanilla's oven: 10 wood, 2000 s each, read from the game by tools/probe).
+            spitMaxWood = Sync(config.Bind("3 - Camp Spit", "MaxWood", 10,
+                new ConfigDescription("How much wood the camp spit holds. Vanilla's oven holds 10.", new AcceptableValueRange<int>(1, 50))));
+            spitSecondsPerWood = Sync(config.Bind("3 - Camp Spit", "SecondsPerWood", 2000,
+                new ConfigDescription("How many seconds one piece of wood lasts. The spit's small fire burns its wood whenever it has some, like a campfire. Vanilla's oven: 2000.", new AcceptableValueRange<int>(10, 20000))));
 
             // Settings of the outpost colour (Configuration.Outpost.cs) and of the painter (Configuration.Painter.cs), if those
             // files exist. Each binds through Sync(), like everything above: synced and locked to the server.

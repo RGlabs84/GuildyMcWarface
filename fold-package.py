@@ -10,7 +10,7 @@ LAYOUT
     plugins/GuildyMcWarface.dll + GuildyMcWarface.pdb (studio rule, 2026-11-20) + guildymcwarface_kit   -> the zip
     (the art bundle is a FILE BESIDE THE DLL, which is where the plugin looks for it)
 
-    README.md is FORGED from README.src.md (README schema v3.1, ../libs-Tools/readme-forge/forge_readme.py) at every
+    README.md is FORGED from README.src.md (README schema v4.1 since 0.3.0, with --schema 4; v3.1 before, ../libs-Tools/readme-forge/forge_readme.py) at every
     fold; never edit HexiumDist/README.md by hand.
 
 USAGE
@@ -30,6 +30,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import zipfile
 
 
@@ -145,11 +146,14 @@ def validate():
 
     readme = read_text(os.path.join(HEX, "README.md"))
     need(readme.startswith("<!-- README schema v3 -->\n<!-- README schema v3.1 -->"), "README lines 1 and 2 must be the schema v3 and v3.1 markers (forge it)")
+    lines = readme.split("\n")
+    need(len(lines) > 2 and lines[2] == "<!-- README schema v4 -->", "README line 3 must be the schema v4 marker (a v4.1 source forged with --schema 4)")
     need("](#" not in readme and '<a href="#' not in readme, "README has jump links (stores break them)")
     need(re.search(r"!\[[^\]]*\]\((?!https://)", readme) is None, "README has an image without an https:// address")
     need(f"VERSION-{v.replace('-', '--')}-" in readme, f"README VERSION badge does not say {v}")
     need(f"NEW_IN_{v.replace('-', '--')}" in readme, f"README has no NEW IN {v} banner")
-    need(f"## {v}" in read_text(os.path.join(HEX, "CHANGELOG.md")), f"CHANGELOG has no '## {v}' section")
+    cl = read_text(os.path.join(HEX, "CHANGELOG.md"))
+    need(re.search(r"^## \[" + re.escape(v) + r"\]( - .+)?$", cl, re.M) is not None, f"CHANGELOG has no '## [{v}] - Title' section (README schema v4.1.2, rule 4)")
 
     release = re.fullmatch(r"\d+\.\d+\.\d+", v) is not None
     notes.append("RELEASE: one zip for Hexium AND Thunderstore" if release
@@ -158,10 +162,16 @@ def validate():
 
 
 def fold(out_path):
+    # Every entry carries the time of THIS fold (the owner, 2026-12-13: "The build time"), taken once. Not 1980-01-01: BepInEx's plugin
+    # cache keys a DLL on its path and write time (TypeLoader.FindPluginTypes), so an update whose DLL unpacked with the old write
+    # time loaded the new code under the old cached version and dependencies (found by Fatty's upgrade test). The same source no longer
+    # makes an identical zip: the zip that is tested is the zip that ships, never a refold.
+    stamp = time.localtime()
+    stamp_t = (max(1980, stamp.tm_year), stamp.tm_mon, stamp.tm_mday, stamp.tm_hour, stamp.tm_min, stamp.tm_sec - stamp.tm_sec % 2)
     tmp = out_path + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zf:
         for entry in ENTRIES:
-            info = zipfile.ZipInfo(entry, date_time=(1980, 1, 1, 0, 0, 0))
+            info = zipfile.ZipInfo(entry, date_time=stamp_t)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             zf.writestr(info, read(os.path.join(HEX, entry)))
@@ -171,6 +181,7 @@ def fold(out_path):
         for entry in ENTRIES:
             assert zf.read(entry) == read(os.path.join(HEX, entry)), f"{entry} in the zip differs from the file on disk"
     os.replace(tmp, out_path)
+    print(f"    every entry stamped {time.strftime('%Y-%m-%d %H:%M:%S', stamp)} (the fold's time); zip sha256 {hashlib.sha256(read(out_path)).hexdigest()}")
 
 
 def describe(path):
@@ -195,7 +206,7 @@ def main(argv):
     # -X utf8: on Windows a piped console is cp1252, and the forge prints runes
     # --code-root src: the folder also holds the Unity project, whose Library has thousands of .cs files
     forge = [sys.executable, "-I", "-B", "-X", "utf8", FORGE, os.path.join(ROOT, "README.src.md"), os.path.join(HEX, "README.md"),
-             "--code-root", os.path.join(ROOT, "src")] + (["--check-badges"] if "--check-badges" in argv else [])
+             "--code-root", os.path.join(ROOT, "src"), "--schema", "4"] + (["--check-badges"] if "--check-badges" in argv else [])
     if subprocess.run(forge).returncode != 0:
         print("NOT FOLDING - the README did not forge")
         return 1
@@ -217,6 +228,10 @@ def main(argv):
     else:
         fold(out_path)
         describe(out_path)
+        # README schema v4.1.1/v4.1.2 rules 3 and 4 on the zip that ships: both texts fit Thunderstore, the changelog in Fatty's form
+        if subprocess.run([sys.executable, "-I", "-B", "-X", "utf8", os.path.join(LIBS, "readme-forge", "check_store_texts.py"), out_path]).returncode != 0:
+            print("NOT RELEASABLE - the store texts check failed on the zip (see above)")
+            return 1
     print("Upload this same zip to Hexium AND Thunderstore." if release else "Pre-release: upload to Hexium only.")
     return 0
 

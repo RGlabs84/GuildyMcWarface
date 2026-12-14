@@ -24,6 +24,7 @@ namespace GmwProbe
             "bed", "piece_bed02", "piece_chest", "piece_chest_wood", "piece_brazierfloor01", "piece_brazierceiling01",
             "piece_groundtorch_wood", "piece_groundtorch", "fire_pit", "hearth", "piece_banner01", "sign_notext", "piece_workbench",
             "piece_table", "itemstandh", "ArmorStand", "stone_wall_2x1", "guard_stone", "portal_wood",
+            "piece_cookingstation", "piece_cookingstation_iron", "piece_oven", "itemstand",                // 0.3.0: the camp spit's donor, the fuel-switch pattern, the rack's display
         };
 
         private static readonly string[] Items =

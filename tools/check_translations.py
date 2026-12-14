@@ -48,7 +48,7 @@ for cls, prefix in (("ClothPatterns", "gmw_pattern_"), ("ClothEmblems", "gmw_emb
     used |= {prefix + i for i in ids}
 # built tokens: each piece's name and description, from its Key in Kit.Defs ($gmw_{def.Key}_name / _desc)
 keys = set(re.findall(r'\bKey\s*=\s*"(\w+)"', (ROOT / "src" / "Kit.cs").read_text(encoding="utf-8")))
-need(len(keys) == 12, f"expected 12 piece keys in src/Kit.cs, found {len(keys)}")
+need(len(keys) == 13, f"expected 13 piece keys in src/Kit.cs (12 to 0.2.0, then the camp spit in 0.3.0; the armor rack left 0.3.0 on the owner's word, 2026-12-13), found {len(keys)}")
 used |= {f"gmw_{k}_{part}" for k in keys for part in ("name", "desc")}
 for key in sorted(used):
     need(key in english, f"code uses ${key} but it has no English text")

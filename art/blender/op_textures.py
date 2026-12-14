@@ -269,4 +269,5 @@ def main():
     print("OP_DONE")
 
 
-main()
+if __name__ == "__main__":       # imported by op_rack_textures.py (0.3.0) for its helpers
+    main()

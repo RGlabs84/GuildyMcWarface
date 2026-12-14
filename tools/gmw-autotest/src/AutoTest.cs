@@ -166,9 +166,31 @@ namespace GMWAutoTest
         // ------------------------------------------------------------------------------------------ main
         static bool inWorld;
 
+        // THE phase table: the one list "all phases" means (a lesson from ALICE's rig, 2026-12-13: phases left out of an older default list
+        // never ran and nothing said so). Printed at the start as the "phase table" line; run-autotest.ps1 FAILS, naming the phase, any phase
+        // of this table (and A and W) that wrote no result line at all. Add a phase HERE, nowhere else.
+        (string id, string title, Func<IEnumerator> body)[] PhaseTable() => new (string id, string title, Func<IEnumerator> body)[]
+        {
+            ("P", "every piece: in the hammer, built, standing, drawn (B1, B5, B11, B12)", PhaseP),
+            ("G", "the palisade gate is a working door (B9)", PhaseG),
+            ("B", "a bedroll in each tent can be slept in, by the game's own rule (B9, B10, B14)", PhaseB),
+            ("C", "the supply cache is a chest (B9)", PhaseC),
+            ("F", "the signal brazier is a fire (B9)", PhaseF),
+            ("T", "cloth colour: the default, and a colour written on the piece (B15, B16)", PhaseT),
+            ("O", "a piece in an outpost shows the outpost's colour (B16.1)", PhaseO),
+            ("D", "the painter: a guildless player's own design (B19)", PhaseD),
+            ("J", "the watch platform's ladder lifts a player onto the deck", PhaseJ),
+            ("R", "0.3.0: the weapon rack stores (server decides) and hangs each item its way, the camp spit cooks on its own small fire in both tents (B20, B22)", PhaseR),
+            ("H", "the kit's own hammer tab (B17)", PhaseH),
+            ("L", "9L: every word in ten languages, overrides, a broken file, screenshots", PhaseL),
+            ("N", "on a dedicated server: the server's settings reach the player and rule the pieces (B2, B13)", PhaseN),
+        };
+
         IEnumerator Main()
         {
             Log($"GMWAutoTest: results in {Out}; overall timeout {timeoutSeconds:0} s");
+            phase = "table";
+            Result("INFO", "phase table", "A W " + string.Join(" ", PhaseTable().Select(p => p.id).ToArray()));
             yield return WaitFor(() => FejdStartup.instance != null, 300f);
             if (!waitOk) { Result("FAIL", "main menu", "FejdStartup never appeared within 300 s"); yield return Quit(); yield break; }
             StartCoroutine(Mute());
@@ -185,21 +207,7 @@ namespace GMWAutoTest
             if (inWorld && Player.m_localPlayer != null)
             {
                 string only = Environment.GetEnvironmentVariable("GMW_AUTOTEST_ONLY") ?? "";
-                var phases = new (string id, string title, Func<IEnumerator> body)[]
-                {
-                    ("P", "every piece: in the hammer, built, standing, drawn (B1, B5, B11, B12)", PhaseP),
-                    ("G", "the palisade gate is a working door (B9)", PhaseG),
-                    ("B", "a bedroll in each tent can be slept in, by the game's own rule (B9, B10, B14)", PhaseB),
-                    ("C", "the supply cache is a chest (B9)", PhaseC),
-                    ("F", "the signal brazier is a fire (B9)", PhaseF),
-                    ("T", "cloth colour: the default, and a colour written on the piece (B15, B16)", PhaseT),
-                    ("O", "a piece in an outpost shows the outpost's colour (B16.1)", PhaseO),
-                    ("D", "the painter: a guildless player's own design (B19)", PhaseD),
-                    ("J", "the watch platform's ladder lifts a player onto the deck", PhaseJ),
-                    ("H", "the kit's own hammer tab (B17)", PhaseH),
-                    ("L", "9L: every word in ten languages, overrides, a broken file, screenshots", PhaseL),
-                    ("N", "on a dedicated server: the server's settings reach the player and rule the pieces (B2, B13)", PhaseN),
-                };
+                var phases = PhaseTable();
                 foreach (var ph in phases)
                 {
                     if (only.Length > 0 && only.IndexOf(ph.id, StringComparison.OrdinalIgnoreCase) < 0) { phase = ph.id; Result("SKIP", ph.title, "not selected"); continue; }

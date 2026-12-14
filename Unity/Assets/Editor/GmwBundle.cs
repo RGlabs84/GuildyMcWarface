@@ -138,8 +138,8 @@ namespace Gmw
                 }
                 rep.Check(tris == Kit.Assets.Sum(a => a.tris), $"kit total in the built bundle: {tris} triangles (30,553 in the art audit)");
                 var mats = Kit.Assets.Select(a => ab.LoadAsset<GameObject>(a.name)).Where(g => g != null).SelectMany(g => g.GetComponentsInChildren<Renderer>(true)).SelectMany(r => r.sharedMaterials).Where(m => m != null).Distinct().ToList();
-                rep.Check(mats.Count == 9 && Kit.Mats.All(k => mats.Any(m => m.name == k.name && Mathf.Approximately(m.GetTextureScale("_MainTex").x, k.tiling) && m.IsKeywordEnabled("_NORMALMAP") && m.IsKeywordEnabled("_METALLICGLOSSMAP"))),
-                    $"nine shared materials in the built bundle, each with its tiling and both keywords ({string.Join(", ", mats.Select(m => m.name + " x" + m.GetTextureScale("_MainTex").x).OrderBy(s => s))})");
+                rep.Check(mats.Count == Kit.Mats.Length && Kit.Mats.All(k => mats.Any(m => m.name == k.name && Mathf.Approximately(m.GetTextureScale("_MainTex").x, k.tiling) && m.IsKeywordEnabled("_NORMALMAP") && m.IsKeywordEnabled("_METALLICGLOSSMAP"))),
+                    $"{Kit.Mats.Length} materials in the built bundle (the kit's nine and the rack's four), each with its tiling and both keywords ({string.Join(", ", mats.Select(m => m.name + " x" + m.GetTextureScale("_MainTex").x).OrderBy(s => s))})");
 
                 // a render FROM the built bundle: what the file holds, not what the project holds
                 var tiles = new List<Texture2D>();

@@ -52,9 +52,14 @@ namespace GuildyMcWarface
             Piece piece = go.GetComponent<Piece>();
             WearNTear wear = go.GetComponent<WearNTear>();
             Collider[] cols = go.GetComponentsInChildren<Collider>(true);
-            // the kit's own colliders (under "OP"); a donor part that was kept (the brazier's fire) brings vanilla's own
-            Collider[] solid = cols.Where(c => !c.isTrigger && c.transform.IsChildOf(go.transform.Find(Kit.ArtChild))).ToArray();
+            // the kit's own colliders (under "OP"); a donor part that was kept (the brazier's fire) brings vanilla's own.
+            // A piece that keeps vanilla's look (0.3.0) has only vanilla's colliders, and vanilla's own shapes and tags.
+            Transform artRoot = go.transform.Find(Kit.ArtChild);
+            Collider[] solid = def.KeepVanillaLook
+                ? cols.Where(c => !c.isTrigger && c.gameObject.name != Kit.SpitFuelSwitch).ToArray()
+                : cols.Where(c => !c.isTrigger && artRoot != null && c.transform.IsChildOf(artRoot)).ToArray();
             int boxes = solid.Count(c => c is BoxCollider), convex = solid.Count(c => c is MeshCollider m && m.convex && m.sharedMesh != null);
+            int vanillaShapes = def.KeepVanillaLook ? solid.Length - boxes - convex : 0;
             MeshFilter[] filters = go.GetComponentsInChildren<MeshFilter>(true);
             int nullMesh = filters.Count(f => f.sharedMesh == null);
             int snaps = go.GetComponentsInChildren<Transform>(true).Count(t => t.gameObject.CompareTag("snappoint"));
@@ -64,12 +69,14 @@ namespace GuildyMcWarface
             if (wear == null) bad.Add("no WearNTear");
             if (go.GetComponent<ZNetView>() == null) bad.Add("no ZNetView");
             if (solid.Length == 0) bad.Add("no collider");
-            if (boxes + convex != solid.Length) bad.Add($"{solid.Length - boxes - convex} collider(s) neither box nor convex");
+            if (!def.KeepVanillaLook && boxes + convex != solid.Length) bad.Add($"{solid.Length - boxes - convex} collider(s) neither box nor convex");
             if (filters.Length == 0 || nullMesh > 0) bad.Add($"{nullMesh} of {filters.Length} meshes missing");
             if (piece != null && (piece.m_resources == null || piece.m_resources.Length == 0)) bad.Add("no cost");
             if (piece != null && piece.m_craftingStation == null) bad.Add("no crafting station");
             if (wear != null && (wear.m_new == null || wear.m_health <= 0f)) bad.Add("WearNTear has no model or no health");
-            if (def.Roof ? leaky != 0 : leaky != solid.Length) bad.Add(def.Roof ? "a roof collider is tagged leaky" : "a collider is not tagged leaky");
+            if (!def.KeepVanillaLook && (def.Roof ? leaky != 0 : leaky != solid.Length)) bad.Add(def.Roof ? "a roof collider is tagged leaky" : "a collider is not tagged leaky");
+            if (def.KeepVanillaLook && artRoot != null) bad.Add("bundle art was hung under a piece that keeps vanilla's look");
+            if (piece != null && piece.m_name != $"$gmw_{def.Key}_name") bad.Add($"its name is {piece.m_name}");
 
             string extra = "";
             switch (def.Prefab)
@@ -103,6 +110,33 @@ namespace GuildyMcWarface
                     break;
                 case "OP_Standard":
                     extra = $"; in the hammer {piece != null && piece.m_enabled}";
+                    break;
+                case "OP_WeaponRack":
+                    List<string> kinds = WeaponRack.SlotKinds(go);
+                    if (go.GetComponent<WeaponRack>() == null || kinds.Count == 0) bad.Add("no WeaponRack or no slots");
+                    else extra = $"; WeaponRack with {kinds.Count} slots ({kinds.Count(k => k == "weapon")} weapon, {kinds.Count(k => k == "shield")} shield)";
+                    break;
+                case "OP_CampSpit":
+                    CookingStation spit = go.GetComponent<CookingStation>();
+                    Transform fuel = go.transform.Find(Kit.SpitFuelSwitch);
+                    if (spit == null) bad.Add("no CookingStation");
+                    else if (spit.m_requireFire || !spit.m_useFuel || spit.m_fuelItem == null || spit.m_fuelItem.name != "Wood") bad.Add($"not self-fuelled on Wood (requireFire {spit.m_requireFire}, useFuel {spit.m_useFuel}, fuel {(spit.m_fuelItem != null ? spit.m_fuelItem.name : "none")})");
+                    else if (spit.m_addFuelSwitch == null || fuel == null || fuel.GetComponent<Collider>() == null) bad.Add("no fuel switch to put wood in");
+                    else
+                    {
+                        // its own small fire (B22, the owner's q02): warms (a Heat area), no smoke, no burn, lit by the CookingStation
+                        Transform fireT = go.transform.Find(Kit.SpitFire);
+                        EffectArea[] areas = fireT != null ? fireT.GetComponentsInChildren<EffectArea>(true) : new EffectArea[0];
+                        bool warms = areas.Any(a => (a.m_type & EffectArea.Type.Heat) != 0);
+                        Aoe[] burn = fireT != null ? fireT.GetComponentsInChildren<Aoe>(true) : new Aoe[0];
+                        bool burnsPlayers = burn.Any(b => b.m_hitCharacters) && burn.All(b => !b.m_hitProps);    // like a campfire: a player who steps in, never a piece
+                        bool burnsPieces = burn.Any(b => b.m_hitProps);
+                        bool smokes = fireT != null && (fireT.GetComponentsInChildren<SmokeSpawner>(true).Length > 0
+                                      || fireT.GetComponentsInChildren<Transform>(true).Any(t => t.name.ToLowerInvariant().Contains("smoke")));
+                        if (fireT == null || spit.m_haveFireObject != fireT.gameObject) bad.Add("no fire of its own, or the CookingStation does not light it");
+                        else if (!warms || !burnsPlayers || burnsPieces || smokes) bad.Add($"its fire: warms {warms}, burns a player who steps in {burnsPlayers}, burns pieces {burnsPieces}, smokes {smokes} (want true, true, false, false)");
+                        else extra = $"; CookingStation on its own Wood x {spit.m_maxFuel}, {spit.m_secPerFuel} s each, burns while it has wood {spit.m_useFueldWhileEmpty}, {spit.m_slots.Length} spit slots, fuel switch on {LayerMask.LayerToName(fuel.gameObject.layer)}; its own fire: warms, burns a player who steps in (not a piece), no smoke, {fireT.GetComponentsInChildren<Renderer>(true).Length} renderer(s)";
+                    }
                     break;
             }
             if (def.Tinted && go.GetComponent<ClothTint>() == null) bad.Add("no ClothTint");
@@ -188,6 +222,16 @@ namespace GuildyMcWarface
                                     if (fire == null || fire.m_nview == null || !fire.m_nview.IsValid()) fail = "the Fireplace did not wake";
                                     else extra = $"; Fireplace awake, burning {fire.IsBurning()}";
                                     break;
+                                case "OP_WeaponRack":
+                                    WeaponRack rack = go.GetComponent<WeaponRack>();
+                                    if (rack == null || rack.View == null || rack.SlotCount == 0) fail = "the WeaponRack did not wake with its slots";
+                                    else extra = $"; WeaponRack awake with {rack.SlotCount} slots";
+                                    break;
+                                case "OP_CampSpit":
+                                    CookingStation spit = go.GetComponent<CookingStation>();
+                                    if (spit == null || spit.m_addFuelSwitch == null || spit.m_addFuelSwitch.m_onUse == null) fail = "the CookingStation did not wire its fuel switch";
+                                    else extra = $"; CookingStation awake, its fuel switch answers Use";
+                                    break;
                             }
                         }
                     }
@@ -199,8 +243,135 @@ namespace GuildyMcWarface
                 catch (Exception ex) { Plugin.Log.LogError($"GuildyMcWarface: selftest spawn {def.Prefab}: removing it threw {ex.Message}"); }
             }
             Plugin.Log.LogInfo($"GuildyMcWarface: selftest spawn end: {ok} of {Kit.Defs.Length} pieces spawned and woke");
+            Rack();
             Outpost();
             Capture();      // last: tools\server-smoke.ps1 stops the server once this group's end line is in the log
+        }
+
+        // 0.3.0 (A), the weapon rack's server half: RackServer.Put / Take on a rack ZDO the server authors, asked by made-up players
+        // (what RackNet.OnAsk does once the connection has said who asks and where they stand). The wire itself, a player's bag
+        // and the drawn items need a game: the client autotest. One line per check, then "selftest rack end: N of M checks OK".
+        public static readonly string[] RackChecks =
+            { "slots", "put", "revision", "occupied", "kind", "not-hangable", "bogus", "reach", "nobody", "take", "take-empty", "ward", "ward-builder", "ward-permitted", "ward-off" };
+
+        private static void Rack()
+        {
+            Plugin.Log.LogInfo("GuildyMcWarface: selftest rack begin");
+            var authored = new List<ZDO>();
+            int ok = 0, n = 0;
+            string end = null;
+            void Report(string check, bool pass, string detail)
+            {
+                n++;
+                if (pass) ok++;
+                string line = $"GuildyMcWarface: selftest rack {check} {(pass ? "OK" : "FAIL")}: {detail}";
+                if (pass) Plugin.Log.LogInfo(line); else Plugin.Log.LogError(line);
+            }
+            try
+            {
+                PieceDef rackDef = Kit.Defs.FirstOrDefault(d => d.Prefab == "OP_WeaponRack");
+                GameObject sword = ObjectDB.instance.GetItemPrefab("SwordIron"), shieldItem = ObjectDB.instance.GetItemPrefab("ShieldWood"), wood = ObjectDB.instance.GetItemPrefab("Wood");
+                GameObject ward = ZNetScene.instance.GetPrefab("guard_stone");
+                if (rackDef == null || !Kit.IsAlive(rackDef.Clone)) { end = "GuildyMcWarface: selftest rack NOT ASSESSED: the weapon rack was never built"; return; }
+                if (sword == null || shieldItem == null || wood == null || ward == null) { end = "GuildyMcWarface: selftest rack NOT ASSESSED: SwordIron, ShieldWood, Wood or guard_stone is missing from this game"; return; }
+
+                Vector3 c = new Vector3(-1200f, 500f, 1200f);           // away from every other group
+                const long A = 8001L, B = 8002L;
+                ZDO Author(Vector3 at, int hash)
+                {
+                    ZDO z = ZDOMan.instance.CreateNewZDO(at, hash);
+                    authored.Add(z);
+                    z.SetPrefab(hash);
+                    z.SetPosition(at);
+                    z.Persistent = true;
+                    return z;
+                }
+                byte[] Bytes(GameObject prefab, int quality)
+                {
+                    ItemDrop.ItemData d = prefab.GetComponent<ItemDrop>().m_itemData.Clone();
+                    d.m_dropPrefab = prefab;
+                    d.m_quality = quality;
+                    d.m_stack = 1;
+                    return RackItems.Write(d);
+                }
+                ZDO rack = Author(c, rackDef.Hash);
+                Vector3 near = c + new Vector3(0f, 0f, -2f), far = c + new Vector3(0f, 0f, -20f);
+                List<string> kinds = WeaponRack.SlotKinds(rackDef.Clone);
+                int weapon = kinds.IndexOf("weapon"), shield = kinds.IndexOf("shield"), weapon2 = kinds.IndexOf("weapon", weapon + 1), weapon3 = weapon2 >= 0 ? kinds.IndexOf("weapon", weapon2 + 1) : -1;
+                Report("slots", weapon >= 0 && shield >= 0 && weapon3 >= 0, $"the registered rack has {kinds.Count} slots: {string.Join(",", kinds.ToArray())} (want at least 3 weapon and 1 shield)");
+                if (weapon3 < 0 || shield < 0) { end = null; return; }
+
+                uint rev0 = rack.DataRevision;
+                string put = RackServer.Put(rack, weapon, A, near, Bytes(sword, 2), 4242L);
+                bool stored = rack.GetInt(RackKeys.Item[weapon]) == "SwordIron".GetStableHashCode() && rack.GetInt(RackKeys.Quality[weapon]) == 2 && rack.GetLong(RackKeys.Request[weapon]) == 4242L;
+                Report("put", put == RackServer.Ok && stored, $"player {A} 2 m away hangs an iron sword (quality 2) in slot {weapon}: answer '{put}' (want ''), the ZDO holds it with its quality and request: {stored}");
+                Report("revision", rack.DataRevision >= rev0 + 16, $"the write jumped the rack's DataRevision {rev0} -> {rack.DataRevision} (want at least +16, so a player's game that owns the rack cannot write over it)");
+
+                string again = RackServer.Put(rack, weapon, B, near, Bytes(sword, 1), 1L);
+                Report("occupied", again == "$gmw_rack_msg_taken" && rack.GetLong(RackKeys.Request[weapon]) == 4242L, $"a second sword into the same slot: '{again}' (want $gmw_rack_msg_taken), the first one still there");
+
+                string shieldInWeapon = RackServer.Put(rack, weapon2, A, near, Bytes(shieldItem, 1), 2L);
+                string swordInShield = RackServer.Put(rack, shield, A, near, Bytes(sword, 1), 3L);
+                string shieldInShield = RackServer.Put(rack, shield, A, near, Bytes(shieldItem, 1), 4L);
+                Report("kind", shieldInWeapon == "$gmw_rack_msg_cant_hang" && swordInShield == "$gmw_rack_msg_cant_hang" && shieldInShield == RackServer.Ok,
+                    $"a shield in a weapon slot '{shieldInWeapon}', a sword in a shield slot '{swordInShield}' (want $gmw_rack_msg_cant_hang for both); a shield in a shield slot '{shieldInShield}' (want '')");
+
+                string woodPut = RackServer.Put(rack, weapon2, A, near, Bytes(wood, 1), 5L);
+                Report("not-hangable", woodPut == "$gmw_rack_msg_cant_hang" && rack.GetInt(RackKeys.Item[weapon2]) == 0, $"wood (no attach point, not a weapon) into a weapon slot: '{woodPut}' (want $gmw_rack_msg_cant_hang), the slot still empty");
+
+                string junk = RackServer.Put(rack, weapon2, A, near, new byte[] { 110, 1, 2, 3, 4, 5, 6, 7 }, 6L);
+                Report("bogus", junk == "$gmw_rack_msg_cant_hang" && rack.GetInt(RackKeys.Item[weapon2]) == 0, $"bytes that are no item: '{junk}' (want $gmw_rack_msg_cant_hang), nothing written");
+
+                string tooFar = RackServer.Put(rack, weapon2, A, far, Bytes(sword, 1), 7L);
+                string takeFar = RackServer.Take(rack, weapon, A, far, out _);
+                Report("reach", tooFar == "$gmw_rack_msg_too_far" && takeFar == "$gmw_rack_msg_too_far" && rack.GetInt(RackKeys.Item[weapon]) != 0,
+                    $"20 m away (reach {WeaponRack.Reach:0} m): put '{tooFar}', take '{takeFar}' (want $gmw_rack_msg_too_far for both), the sword still there");
+
+                string nobody = RackServer.Take(rack, weapon, 0L, near, out _);
+                Report("nobody", nobody == "$gmw_rack_msg_refused" && rack.GetInt(RackKeys.Item[weapon]) != 0, $"a request from a connection with no character (player id 0): '{nobody}' (want $gmw_rack_msg_refused)");
+
+                string take = RackServer.Take(rack, weapon, B, near, out byte[] back);
+                ItemDrop.ItemData got = RackItems.Read(back, out int gotHash);
+                bool cleared = rack.GetInt(RackKeys.Item[weapon]) == 0 && rack.GetByteArray(RackKeys.Data[weapon]) is byte[] bb && bb.Length == 0;
+                Report("take", take == RackServer.Ok && got != null && gotHash == "SwordIron".GetStableHashCode() && got.m_quality == 2 && got.m_stack == 1 && cleared,
+                    $"player {B} takes slot {weapon}: '{take}' (want ''); it comes back as {(got != null ? got.m_dropPrefab.name + " quality " + got.m_quality + " x" + got.m_stack : "nothing")} (want SwordIron quality 2 x1); the slot is emptied {cleared}");
+                string empty = RackServer.Take(rack, weapon, B, near, out _);
+                Report("take-empty", empty == "$gmw_rack_msg_empty", $"the same slot taken again: '{empty}' (want $gmw_rack_msg_empty: nothing comes out twice)");
+
+                // A ward the server authors beside the rack: player B built it, player A is a stranger to it.
+                ZDO stone = Author(c + new Vector3(3f, 0f, 0f), ward.name.GetStableHashCode());
+                stone.Set(ZDOVars.s_enabled, true);
+                stone.Set(ZDOVars.s_creator, B);
+                ZDOMan.instance.SetDirtySector(stone);
+                float r = RackAccess.Wards().TryGetValue(stone.GetPrefab(), out float rr) ? rr : 0f;
+                string stranger = RackServer.Put(rack, weapon, A, near, Bytes(sword, 1), 8L);
+                Report("ward", stranger == "$piece_noaccess" && rack.GetInt(RackKeys.Item[weapon]) == 0, $"an enabled guard_stone (radius {r:0} m, read from its prefab) 3 m away built by {B}: stranger {A}'s put '{stranger}' (want $piece_noaccess)");
+                string builder = RackServer.Put(rack, weapon, B, near, Bytes(sword, 1), 9L);
+                Report("ward-builder", builder == RackServer.Ok, $"the ward's builder {B}: '{builder}' (want '')");
+                stone.Set(ZDOVars.s_permitted, 1);
+                stone.Set("pu_id0", A);
+                string permitted = RackServer.Put(rack, weapon2, A, near, Bytes(sword, 1), 10L);
+                Report("ward-permitted", permitted == RackServer.Ok, $"{A} put on the ward's permitted list: '{permitted}' (want '')");
+                stone.Set(ZDOVars.s_permitted, 0);
+                stone.Set(ZDOVars.s_enabled, false);
+                string off = RackServer.Put(rack, weapon3, A, near, Bytes(sword, 1), 11L);
+                Report("ward-off", off == RackServer.Ok, $"the ward switched off: {A}'s put '{off}' (want '')");
+            }
+            catch (Exception ex)
+            {
+                n++;
+                Plugin.Log.LogError($"GuildyMcWarface: selftest rack FAIL: threw {ex}");
+            }
+            finally
+            {
+                foreach (ZDO z in authored)
+                {
+                    try { if (ZDOMan.instance.GetZDO(z.m_uid) != null) ZDOMan.instance.DestroyZDO(z); }
+                    catch (Exception ex) { Plugin.Log.LogError($"GuildyMcWarface: selftest rack: removing an authored ZDO threw {ex.Message}"); }
+                }
+                if (end != null) Plugin.Log.LogInfo(end);
+                else Plugin.Log.LogInfo($"GuildyMcWarface: selftest rack end: {ok} of {n} checks OK ({RackChecks.Length} expected)");
+            }
         }
 
         // B16.1, the outpost colour, as the server works it out (ClothTint.Resolve; nothing is drawn here). Every check runs
