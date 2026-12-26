@@ -131,6 +131,9 @@ namespace GuildyMcWarface
         public static AssetBundle Bundle => _bundle;
 
         // Inactive BEFORE anything is parented to it (trap 2).
+        /// <summary>The inactive shelf every clone is made on (the two gates of two-sides mode too).</summary>
+        internal static Transform Shelf => Holder.transform;
+
         private static GameObject Holder
         {
             get

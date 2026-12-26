@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "Wąż",
   "gmw_emblem_sunwheel": "Koło słoneczne",
   "gmw_emblem_valknut": "Valknut",
-  "gmw_emblem_hammer": "Młot"
+  "gmw_emblem_hammer": "Młot",
+  "gmw_side_name": "Portal: $1",
+  "gmw_side_join": "Przejdź, aby dołączyć do $1.",
+  "gmw_side_home": "Przejdź, aby wrócić do domu.",
+  "gmw_side_other": "Należysz do $1. Ten portal nie jest twój.",
+  "gmw_side_closed": "$1 ma teraz zbyt wielu graczy. Wybierz drugi portal albo wróć później.",
+  "gmw_side_noguild": "Ta kraina ma dwie strony. Przejdź przez jeden z dwóch portali, aby dołączyć do jednej z nich.",
+  "gmw_side_msg_not_ready": "Portal jeszcze nie odpowiada. Powiadom administratora.",
+  "gmw_side_msg_joined": "Należysz teraz do $1.",
+  "gmw_side_msg_season": "Zaczął się nowy sezon. Wybierz swoją stronę.",
+  "gmw_outpost_shield_closed": "Osłonięty: zbyt mało graczy jednej ze stron jest w grze",
+  "gmw_side_sign_join": "Dołącz: $1",
+  "gmw_side_sign_closed": "Zamknięte, aż $1 nadrobi",
+  "gmw_side_sign_home": "Droga do domu",
+  "gmw_side_sign_other": "Nie twoja strona",
+  "gmw_side_sign_shut": "Jeszcze zamknięte"
 }

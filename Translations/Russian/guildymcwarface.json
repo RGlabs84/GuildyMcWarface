@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "Змей",
   "gmw_emblem_sunwheel": "Солнечное колесо",
   "gmw_emblem_valknut": "Валькнут",
-  "gmw_emblem_hammer": "Молот"
+  "gmw_emblem_hammer": "Молот",
+  "gmw_side_name": "Портал: $1",
+  "gmw_side_join": "Пройдите, чтобы вступить в $1.",
+  "gmw_side_home": "Пройдите, чтобы попасть домой.",
+  "gmw_side_other": "Ваша сторона: $1. Этот портал не ваш.",
+  "gmw_side_closed": "Сейчас слишком много игроков: $1. Идите в другой портал или вернитесь позже.",
+  "gmw_side_noguild": "В этом мире две стороны. Пройдите через один из двух порталов, чтобы вступить в одну из них.",
+  "gmw_side_msg_not_ready": "Портал пока не отвечает. Сообщите администратору.",
+  "gmw_side_msg_joined": "Теперь ваша сторона: $1.",
+  "gmw_side_msg_season": "Начался новый сезон. Выберите сторону.",
+  "gmw_outpost_shield_closed": "Под щитом: в сети слишком мало игроков одной из сторон",
+  "gmw_side_sign_join": "Вступить: $1",
+  "gmw_side_sign_closed": "Закрыто, пока не догонит: $1",
+  "gmw_side_sign_home": "Путь домой",
+  "gmw_side_sign_other": "Не ваша сторона",
+  "gmw_side_sign_shut": "Пока закрыто"
 }

@@ -14,11 +14,14 @@ namespace GuildyMcWarface
     // soft one here: it is reached by reflection, and without it every cloth is the server's default colour.
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
     [BepInDependency(GuildColours.GuildsGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    // 0.4.0, the war quests (src/War): both optional, read by name on the server only
+    [BepInDependency(War.TerritoryHooks.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(War.QuestyApi.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string PluginGUID = "wubarrk.guildymcwarface";
         public const string PluginName = "GuildyMcWarface";
-        public const string PluginVersion = "0.3.0";
+        public const string PluginVersion = "0.4.0";
 
         private readonly Harmony _harmony = new Harmony(PluginGUID);
 
@@ -31,6 +34,12 @@ namespace GuildyMcWarface
             typeof(OutpostColoursPatches),
             typeof(PainterPatches),
             typeof(RackNetPatches),
+            typeof(Sides.SideGatesPatches),
+            typeof(Sides.SidesServerPatches),
+            typeof(Sides.SidesCommands),
+            typeof(Sides.SidePlateScope),
+            typeof(Sides.SidePlate),
+            typeof(Sides.SideHome),
         };
 
         public static Plugin Instance;
@@ -46,11 +55,20 @@ namespace GuildyMcWarface
             GmwLocalization.Setup();         // the words first: the SetupLanguage postfix needs them the first time it runs
             ApplyPatches();
             ClothPainter.Init();
+            int windows = Sides.SidesClient.PatchWindows(_harmony);
+            if (windows > 0) Log.LogInfo($"GuildyMcWarface: {windows} of 5 places in Guilds' windows follow two-sides mode.");
 
             Log.LogInfo($"{PluginName} v{PluginVersion} loaded successfully. {Kit.Defs.Length} war-camp pieces; every setting is the server's.");
         }
 
-        private void Update() => RackNet.Tick();       // a weapon-rack put that got no answer is settled here
+        private void Update()
+        {
+            RackNet.Tick();       // a weapon-rack put that got no answer is settled here
+            // 0.4.0, both off unless the server switches them on (DESIGN.md part C)
+            Sides.SidesServer.Tick();
+            if (!Kit.Headless) { Sides.SidesClient.Tick(); Sides.SidesClient.HidePortals(); }
+            War.WarServer.Tick();
+        }
 
         private void ApplyPatches()
         {

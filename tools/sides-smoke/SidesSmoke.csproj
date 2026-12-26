@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SidesSmoke: the driver the smoke's launcher puts in a throwaway dedicated server beside the whole pack. Never ships. Build after the plugin; Packs is the
+       folder with the pack's plugins (Guilds, TerroritySmellatory, QuestyMcTreasureface). -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>SidesSmoke</AssemblyName>
+    <RootNamespace>SidesSmoke</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Guilds is built for 4.8.1; the server runs it on the same Mono -->
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <NoWarn>$(NoWarn);CS0618;CS0436;CS8632;CS1701;CS1702</NoWarn>
+    <LibsTools>$(MSBuildProjectDirectory)/../../../libs-Tools</LibsTools>
+    <Packs Condition="'$(Packs)' == ''">$(HOME)/valheim-testbed/bwlab/mods-redux/plugins</Packs>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="GuildyMcWarface"><HintPath>$(MSBuildProjectDirectory)/../../bin/Release/net48/GuildyMcWarface.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="Guilds"><HintPath>$(Packs)/Smoothbrain-Guilds/Guilds.dll</HintPath><Publicize>true</Publicize><Private>false</Private><Aliases>smoothbrain</Aliases></Reference>
+    <Reference Include="QuestMod"><HintPath>$(Packs)/Wubarrk-QuestyMcTreasureface/QuestMod.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="TerroritySmellatory"><HintPath>$(MSBuildProjectDirectory)/../../../TerroritySmellatory/bin/TerroritySmellatory.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_valheim"><HintPath>$(LibsTools)/assembly_valheim.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(LibsTools)/assembly_utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Splatform"><HintPath>$(LibsTools)/Splatform.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(LibsTools)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(LibsTools)/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LibsTools)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(LibsTools)/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LibsTools)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LibsTools)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_guiutils"><HintPath>$(LibsTools)/assembly_guiutils.dll</HintPath><Publicize>true</Publicize><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(LibsTools)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(LibsTools)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(LibsTools)/UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(LibsTools)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

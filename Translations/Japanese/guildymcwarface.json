@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "大蛇",
   "gmw_emblem_sunwheel": "太陽の輪",
   "gmw_emblem_valknut": "ヴァルクヌート",
-  "gmw_emblem_hammer": "鎚"
+  "gmw_emblem_hammer": "鎚",
+  "gmw_side_name": "$1のポータル",
+  "gmw_side_join": "通り抜けると$1に加わります。",
+  "gmw_side_home": "通り抜けると拠点に戻ります。",
+  "gmw_side_other": "あなたは$1の一員です。このポータルは使えません。",
+  "gmw_side_closed": "$1は今、人数が多すぎます。もう一方のポータルを使うか、後でまた来てください。",
+  "gmw_side_noguild": "この世界には二つの陣営があります。二つのポータルのどちらかを通り抜けて加わってください。",
+  "gmw_side_msg_not_ready": "ポータルはまだ応答しません。管理者に知らせてください。",
+  "gmw_side_msg_joined": "あなたは$1の一員になりました。",
+  "gmw_side_msg_season": "新しいシーズンが始まりました。陣営を選んでください。",
+  "gmw_outpost_shield_closed": "保護中: 片方の陣営の参加者が少なすぎます",
+  "gmw_side_sign_join": "$1に加わる",
+  "gmw_side_sign_closed": "$1が追いつくまで閉鎖中",
+  "gmw_side_sign_home": "拠点への帰り道",
+  "gmw_side_sign_other": "あなたの陣営ではない",
+  "gmw_side_sign_shut": "まだ開いていない"
 }

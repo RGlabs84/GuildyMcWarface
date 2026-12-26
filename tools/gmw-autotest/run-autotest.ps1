@@ -68,8 +68,10 @@ Log "run $Ts"
 
 # ---- private game copy, BepInEx, the mods ---------------------------------------------------------------------------------------------------------
 Log "mirroring the client into $ClientGame (first time: a few GB; afterwards only what changed)"
-robocopy $SteamClient $ClientGame /MIR /XD BepInEx /XF winhttp.dll doorstop_config.ini /R:2 /W:5 /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { Log "copying the client failed (robocopy $LASTEXITCODE)"; exit 2 }
+# 2026-12-14: hard links to one shared read-only game copy (Autotester Standard 2.3, rule 2.2), not a full private copy
+. (Join-Path $env:USERPROFILE "WubarrkCODING\ValheimMods\libs-Tools\rig\Sync-LinkedGame.ps1")
+$sync = Sync-LinkedGame -Steam $SteamClient -Game $ClientGame
+if (-not $sync.Ok) { Log "copying the client failed ($($sync.Error))"; exit 2 }
 if (-not (Test-Path "$Pack\BepInExPack_Valheim")) { Expand-Archive $BepZip $Pack -Force }
 $bp = "$Pack\BepInExPack_Valheim"
 Copy-Item "$bp\winhttp.dll", "$bp\doorstop_config.ini" $ClientGame -Force

@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "Schlange",
   "gmw_emblem_sunwheel": "Sonnenrad",
   "gmw_emblem_valknut": "Valknut",
-  "gmw_emblem_hammer": "Hammer"
+  "gmw_emblem_hammer": "Hammer",
+  "gmw_side_name": "Portal von $1",
+  "gmw_side_join": "Geh hindurch, um dich $1 anzuschließen.",
+  "gmw_side_home": "Geh hindurch, um nach Hause zu kommen.",
+  "gmw_side_other": "Du gehörst zu $1. Dieses Portal ist nicht deines.",
+  "gmw_side_closed": "$1 hat gerade zu viele Spieler. Nimm das andere Portal oder komm später wieder.",
+  "gmw_side_noguild": "Dieses Reich hat zwei Seiten. Geh durch eines der beiden Portale, um dich einer anzuschließen.",
+  "gmw_side_msg_not_ready": "Das Portal antwortet noch nicht. Sag einem Admin Bescheid.",
+  "gmw_side_msg_joined": "Du gehörst jetzt zu $1.",
+  "gmw_side_msg_season": "Eine neue Saison hat begonnen. Wähle deine Seite.",
+  "gmw_outpost_shield_closed": "Geschützt: Von einer Seite sind zu wenige Spieler da",
+  "gmw_side_sign_join": "Schließ dich $1 an",
+  "gmw_side_sign_closed": "Geschlossen, bis $1 aufholt",
+  "gmw_side_sign_home": "Heimweg",
+  "gmw_side_sign_other": "Nicht deine Seite",
+  "gmw_side_sign_shut": "Noch nicht offen"
 }

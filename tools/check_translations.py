@@ -32,12 +32,14 @@ need(len(english) > 0, "no English dictionary found in src/GmwLocalization.cs")
 for key in english:
     need(not (set(key) & FORBIDDEN), f"token {key} holds a character that ends a Valheim $word")
 
-code = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "src").glob("*.cs") if p.name != "GmwLocalization.cs")
+code = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "src").rglob("*.cs") if p.name != "GmwLocalization.cs")
 # every $gmw_ token the code writes whole
 used = set(re.findall(r'\$(gmw_[a-z_]+[a-z])', code))
 # every key the code looks up through the mod's own GmwText.L (the painter's IMGUI window): a whole "gmw_..." literal.
 # A literal ending in '_' is a built prefix, not a token (9L trap 10).
 used |= set(re.findall(r'"(gmw_[a-z_]+[a-z])"', code))
+# 0.4.0: the admin's console commands (src/Sides/SidesCommands.cs, Add("gmw_...")) are typed, never translated
+used -= set(re.findall(r'\bAdd\("(gmw_[a-z_]+)"', code))
 # built tokens: the painter's pattern and emblem names, "gmw_pattern_" + id and "gmw_emblem_" + id over the id lists in
 # src/ClothRaster.cs (ClothPatterns.Ids, ClothEmblems.Ids)
 raster = (ROOT / "src" / "ClothRaster.cs").read_text(encoding="utf-8")

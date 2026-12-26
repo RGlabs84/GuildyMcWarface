@@ -5,26 +5,26 @@
   "plan": {
     "new_in": [
       {
-        "id": "weapon-rack",
-        "claim": "A weapon rack that stores",
+        "id": "portals",
+        "claim": "Two portals to choose between",
         "visible": true
       },
       {
-        "id": "camp-spit",
-        "claim": "A camp spit",
+        "id": "even-sides",
+        "claim": "Sides that stay even",
+        "visible": false,
+        "why": "a rule the server keeps: a portal that shuts says so in words on the same sign"
+      },
+      {
+        "id": "season-points",
+        "claim": "Passes and outposts for a season",
         "visible": true
       },
       {
-        "id": "server-decides",
-        "claim": "The server decides",
+        "id": "war-quests",
+        "claim": "War quests",
         "visible": false,
-        "why": "checks made on the server; nothing on the screen changes"
-      },
-      {
-        "id": "languages",
-        "claim": "Ten languages",
-        "visible": false,
-        "why": "translated lines in the game's own text; no new window or look"
+        "why": "they are read and paid in the quest mod's own journal: this mod draws nothing for them"
       }
     ],
     "windows": [
@@ -54,12 +54,58 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     },
     {
-      "file": "screenshots/02-weapon-rack-full.jpg",
-      "sha256": "8e7a223869f8db0de0da26c8e01a420d5c0bdb45155870f8b842fe05724aff16",
+      "file": "screenshots/02-side-portal.jpg",
+      "sha256": "41c55e14c4556922ff461851ce756ab3c9f0c0b12c86dac4f6258856ce4aecf5",
       "kind": "new-in",
+      "covers": "portals",
+      "claim": "Two portals to choose between",
+      "shows": "Blue's portal by day at the end of a stone road, its sign beside it reading Blue, Join the Blue side",
+      "mod_version": "0.4.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-26",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "BloodFury-Rebuild/map/mapcam/run-mapcam.sh",
+      "dll_sha256": "857a4f6e22bb7ef2cff148f225c1127ed3e02773b2847bb72f0af3c3d886afb7",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on 857a4f6e; the shipped build a5847451 differs in one line (SideGates.cs): the portal sign's lamp gets its colour when the sign is painted, so a server knows it too. The lamp, its colour and everything drawn for a player are the same"
+    },
+    {
+      "file": "screenshots/03-pass-camp.jpg",
+      "sha256": "28e211bc0da86909b6c68eebb513ae25af19aa4e987bf222b4a6d2507c7b4ad2",
+      "kind": "new-in",
+      "covers": "season-points",
+      "claim": "Passes and outposts for a season",
+      "shows": "an unclaimed pass with its ready-made camp: palisade, four gates, two tents and braziers",
+      "mod_version": "0.4.0",
+      "game_version": "1.0.32",
+      "date": "2026-12-26",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "BloodFury-Rebuild/map/mapcam/run-mapcam.sh",
+      "dll_sha256": "857a4f6e22bb7ef2cff148f225c1127ed3e02773b2847bb72f0af3c3d886afb7",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on 857a4f6e; the shipped build a5847451 differs in one line (SideGates.cs): the portal sign's lamp gets its colour when the sign is painted, so a server knows it too. The lamp, its colour and everything drawn for a player are the same"
+    },
+    {
+      "file": "screenshots/04-weapon-rack-full.jpg",
+      "sha256": "8e7a223869f8db0de0da26c8e01a420d5c0bdb45155870f8b842fe05724aff16",
+      "kind": "feature",
       "covers": "weapon-rack",
       "shows": "a full weapon rack: swords, axe and mace hung from the top rail, spears, atgeir and bow standing, a shield at each end",
       "mod_version": "0.3.0",
@@ -74,12 +120,17 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "claim": "The rack stores and the spit cooks",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     },
     {
-      "file": "screenshots/03-camp-spit.jpg",
+      "file": "screenshots/05-camp-spit.jpg",
       "sha256": "e7103c3a13f086704877ac56f3b374eaa47e28b979e1777245ddf0358e2fee85",
-      "kind": "new-in",
+      "kind": "feature",
       "covers": "camp-spit",
       "shows": "the camp spit inside the command tent, raw meat over its own small low fire, no smoke",
       "mod_version": "0.3.0",
@@ -94,10 +145,15 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "claim": "The camp spit cooks over a small fire of its own",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     },
     {
-      "file": "screenshots/04-rack-part-filled.jpg",
+      "file": "screenshots/06-rack-part-filled.jpg",
       "sha256": "613fdf2566e647b8692f5e4ab11c6d2aea012b0aec7ab8d423a244bf399a21dc",
       "kind": "feature",
       "covers": "rack-part-filled",
@@ -115,10 +171,14 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     },
     {
-      "file": "screenshots/05-rack-at-night.jpg",
+      "file": "screenshots/07-rack-at-night.jpg",
       "sha256": "2ed27eb6bbc7f85eb1b6310a2e2b1dd1d624c6530cec753341579a0a4415927d",
       "kind": "feature",
       "covers": "rack-at-night",
@@ -136,10 +196,14 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     },
     {
-      "file": "screenshots/06-spit-war-tent.jpg",
+      "file": "screenshots/08-spit-war-tent.jpg",
       "sha256": "c6eedf37a5712c7381154a12c7f9344964b46c1a0ebee872d48cfc8adc5b48e6",
       "kind": "feature",
       "covers": "spit-war-tent",
@@ -157,10 +221,14 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     },
     {
-      "file": "screenshots/07-cloth-painter.png",
+      "file": "screenshots/09-cloth-painter.png",
       "sha256": "a7e484cd2b57ca0d5e470060aedbb0326c89f0ff3dde51482232a1b1ba8e59cd",
       "kind": "window",
       "covers": "cloth-painter",
@@ -177,7 +245,11 @@
         "names": "none",
         "paths": "none"
       },
-      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes"
+      "rebuilt_ok": "Taken on ca146984; 3caaa3c3 differs only in one setting's description text (Configuration.cs) and the painter's tooltip clear moved into its own method (PainterPanel.cs): nothing drawn changes",
+      "still_true_in": [
+        "0.4.0"
+      ],
+      "still_true_note": "for 0.4.0: the owner kept the older pictures on the release page of 2026-12-26 (verdict keep); nothing they show changed"
     }
   ]
 }

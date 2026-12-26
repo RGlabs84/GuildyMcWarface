@@ -81,10 +81,16 @@ namespace GuildyMcWarface
             // files exist. Each binds through Sync(), like everything above: synced and locked to the server.
             BindOutpost(config);
             BindPainter(config);
+            BindSides(config);       // 0.4.0, two-sides mode (Configuration.Sides.cs)
+            BindWar(config);         // 0.4.0, war quests (Configuration.War.cs)
+            BindPoints(config);      // 0.4.0, the season's points (Configuration.Points.cs)
         }
 
         static partial void BindOutpost(ConfigFile config);
         static partial void BindPainter(ConfigFile config);
+        static partial void BindSides(ConfigFile config);
+        static partial void BindWar(ConfigFile config);
+        static partial void BindPoints(ConfigFile config);
 
         private static ConfigEntry<T> Sync<T>(ConfigEntry<T> entry)
         {

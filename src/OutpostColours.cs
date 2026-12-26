@@ -219,9 +219,9 @@ namespace GuildyMcWarface
             return text.ToString();
         }
 
-        /// <summary>OP_shieldWhy as a token: 1 = taken recently, 2 = its holders are away; anything else the server may add later says it generally.</summary>
+        /// <summary>OP_shieldWhy as a token: 1 = taken recently, 2 = its holders are away, 3 = closed for now (0.4.0, a season's pass); anything else the server may add later says it generally.</summary>
         public static string ShieldToken(int why) =>
-            why == 1 ? "$gmw_outpost_shield_taken" : why == 2 ? "$gmw_outpost_shield_away" : "$gmw_outpost_shield_generic";
+            why == 1 ? "$gmw_outpost_shield_taken" : why == 2 ? "$gmw_outpost_shield_away" : why == 3 ? "$gmw_outpost_shield_closed" : "$gmw_outpost_shield_generic";
 
         /// <summary>A holder's name as shown: the hover is rich text, so a name carrying angle brackets must not open a tag (or blow the line up).</summary>
         public static string CleanName(string name)

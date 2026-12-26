@@ -4,7 +4,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>GuildyMcWarface</AssemblyName>
     <Description>A war-camp build kit for guild wars: an outpost standard, palisade wall and gate, watch platform, tents, bedroll, supply cache and more.</Description>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
     <LangVersion>latest</LangVersion>
     <RootNamespace>GuildyMcWarface</RootNamespace>
     <NoWarn>CS8632;CS0618</NoWarn>
@@ -38,6 +38,8 @@
     <Reference Include="assembly_utils"><HintPath>..\libs-Tools\assembly_utils.dll</HintPath><Private>false</Private></Reference>
     <!-- Splatform: the painter's owner-side check reads a requester's platform id for the admin list (as Sailwright's SailNet). -->
     <Reference Include="Splatform"><HintPath>..\libs-Tools\Splatform.dll</HintPath><Private>false</Private></Reference>
+    <!-- 0.4.0, the server's files of two-sides mode and the war quests. Players get it as the package ValheimModding-JsonDotNET, never as our own copy. -->
+    <Reference Include="Newtonsoft.Json"><HintPath>..\libs-Tools\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BepInEx"><HintPath>..\libs-Tools\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>..\libs-Tools\0Harmony.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>..\libs-Tools\UnityEngine.dll</HintPath><Private>false</Private></Reference>

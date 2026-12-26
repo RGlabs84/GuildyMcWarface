@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.4.0] - Two Sides
+
+Two new parts, both off until the server switches them on. A server that changes no setting plays exactly as before. Install on the server and every player:
+a 0.3.0 game is refused by a 0.4.0 server.
+
+### Added
+- **Two-sides mode** (`4 - Two Sides / Enabled`). Two fixed guilds, and two portals to choose between: walk through one and you belong to that side.
+  - The side belongs to your account, so every character of yours is on it.
+  - Each portal burns in its side's colour and has a sign beside it that tells you what it does for you.
+  - The sides stay even: a portal shuts while its side leads by too many players, counted over the last days. Your own portal always lets you through.
+  - No bed yet? You wake at your side's home. The name over a player's head has the colour of their side.
+  - The server alone manages the two guilds: no making, leaving or kicking, everybody an ordinary member.
+  - The two portals are the only ones in the realm (a setting).
+  - An admin sets the portals and homes on the spot, or a file does it for a whole season. A new season keeps everything of the last one in an archive.
+  - Needs the Guilds mod.
+- **War quests** (`5 - War Quests / Enabled`). Take outposts, found them, find hidden camps, clear a territory, paid in coins. Needs TerroritySmellatory and
+  QuestyMcTreasureface on the server, and the server's own words in a file: the mod ships none.
+- **The season's points** (`6 - Season Points`), in two-sides mode, from a file: passes and outposts, placed once per season with a ready-made camp.
+  - A pass can only be taken while enough players of both sides are on, and it goes back to nobody every few hours, each on its own clock.
+  - The side that holds fewer points takes them faster.
+  - Needs TerroritySmellatory 0.7.4 or newer.
+- Five commands for admins: `gmw_sides`, `gmw_portal`, `gmw_home`, `gmw_side`, `gmw_season`.
+- Fifteen new lines in all ten languages (machine translations, as before).
+
+### Changed
+- JsonDotNET is a dependency now (for the server's files).
+
 ## [0.3.0] - A Camp That Keeps Its Kit
 
 Storage and cooking in camp. Built against Valheim 1.0.32 (network version 42). Install on the server and every player, as

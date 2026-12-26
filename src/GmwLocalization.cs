@@ -107,6 +107,23 @@ namespace GuildyMcWarface
             { "gmw_outpost_shield_away", "Shielded: its holders are away" },
             { "gmw_outpost_shield_generic", "Shielded: it cannot be harmed now" },
 
+            // 0.4.0: two-sides mode, the two portals (src/Sides/SidesClient.cs)
+            { "gmw_side_name", "Portal of $1" },
+            { "gmw_side_join", "Walk through to join $1." },
+            { "gmw_side_home", "Walk through to go home." },
+            { "gmw_side_other", "You belong to $1. This portal is not yours." },
+            { "gmw_side_closed", "$1 has too many players just now. Take the other portal, or come back later." },
+            { "gmw_side_noguild", "This realm has two sides. Walk through one of the two portals to join one." },
+            { "gmw_side_msg_not_ready", "The portal does not answer yet. Tell an admin." },
+            { "gmw_side_msg_joined", "You belong to $1 now." },
+            { "gmw_side_msg_season", "A new season has begun. Choose your side." },
+            { "gmw_outpost_shield_closed", "Shielded: too few players of one side are on" },
+            { "gmw_side_sign_join", "Join the $1 side" },
+            { "gmw_side_sign_closed", "Closed until $1 catches up" },
+            { "gmw_side_sign_home", "Way home" },
+            { "gmw_side_sign_other", "Not your side" },
+            { "gmw_side_sign_shut", "Not open yet" },
+
             // patterns (ClothPatterns.Ids: "gmw_pattern_" + id)
             { "gmw_pattern_solid", "Solid" },
             { "gmw_pattern_stripes", "Stripes" },

@@ -33,21 +33,24 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 ---
 
-{{rune ᛞ | NEW IN {{version}} | A CAMP THAT KEEPS ITS KIT | 8b1e1e}}
+{{rune ᛞ | NEW IN {{version}} | TWO SIDES, ONE WAR | 8b1e1e}}
 
-**The rack holds what you hang on it, and the camp can cook.**
+**A PvP server can split its players into two sides and give them ground to fight over.** All of it is off until the server switches it on. A server that changes no setting plays exactly as before.
 
 | You get | |
 |---|---|
-| 🛡️ **A weapon rack that stores** | hang the weapon or shield you hold with Use, or one from your hotbar; Use again takes it down. It keeps them while you are away and drops them if it is broken |
-| 🍖 **A camp spit** | cooks over a small fire of its own that burns its wood with no smoke, so it works inside a tent, where an open fire would choke. It warms you and counts as a fire for resting, like a campfire |
-| 🔒 **The server decides** | every hang and take is checked by the server: how close you stand, the slot, the item, and the wards round the rack (and TerroritySmellatory's territories, when it is installed) |
-| 🌍 **Ten languages** | eighteen new or changed lines, in English and nine machine translations you can correct yourself |
+| 🚪 **Two portals to choose between** | walk through one and you belong to that side. Each burns in its side's colour, with a sign beside it that says what it does for you. The side belongs to your account, so every character of yours is on it |
+| ⚖️ **Sides that stay even** | a side's portal shuts while it leads by too many players, counted over the last days. Your own portal always lets you through |
+| 🏰 **Passes and outposts for a season** | the server places them from a file, nobody's, each with a ready-made war camp. A pass can only be taken while enough players of both sides are on, and it goes back to nobody every few hours. The side that holds less takes ground faster |
+| 📜 **War quests** | take outposts, found them, find hidden camps, clear a territory, paid in coins and told in the server's own words |
 
+{{shot screenshots/02-side-portal.jpg | A portal with blue flames at the end of a stone road, a wooden sign beside it reads Blue, Join the Blue side | One side's portal: its flames, and a sign that tells you what it does for you.}}
 
-{{shot screenshots/02-weapon-rack-full.jpg | A weapon rack with swords and axes hung from its top rail, spears standing and two shields | Short weapons hang head down from the pegs, long ones stand in the bays, shields at the ends.}}
+{{shot screenshots/03-pass-camp.jpg | A square camp with a palisade, four gates and two tents on a forest clearing, braziers smoking at the corners | A pass, nobody's yet: its camp goes up when the first player comes near.}}
 
-{{shot screenshots/03-camp-spit.jpg | Raw meat on a camp spit over a small low fire inside a command tent | The camp spit cooking inside the command tent, on its own small fire with no smoke.}}
+🔹 **What it needs:** the Guilds mod for the two sides (tested with Guilds 1.1.14, which is on Hexium), TerroritySmellatory 0.7.4 or newer for the passes and outposts, and QuestyMcTreasureface as well for the war quests. Chapter VII says how to set it up. 🔹 **Update the server and every player together:** a 0.3.0 game is refused by a 0.4.0 server.
+
+🧪 **Tested (2026-12-26, Valheim 1.0.32).** On a dedicated server with more than fifty other mods: both portals, the two guilds, nineteen points and their camps placed from the files, a restart, a new season and a new world; and in the game, the portals, signs and camps you see here. ⚠️ **Not yet seen:** a whole evening with two real sides.
 
 ---
 
@@ -71,6 +74,12 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 {{gen pieces}}
 
+**The rack stores and the spit cooks.** Hang the weapon or shield you hold on the rack with Use, or one from your hotbar; Use again takes it down. It keeps them while you are away and drops them if it is broken. The camp spit cooks over a small fire of its own that burns its wood with no smoke, so it works inside a tent, where an open fire would choke. The server checks every hang and take.
+
+{{shot screenshots/04-weapon-rack-full.jpg | A weapon rack with swords and axes hung from its top rail, spears standing and two shields | Short weapons hang head down from the pegs, long ones stand in the bays, shields at the ends.}}
+
+{{shot screenshots/05-camp-spit.jpg | Raw meat on a camp spit over a small low fire inside a command tent | The camp spit cooking inside the command tent, on its own small fire with no smoke.}}
+
 <details>
 <summary>📖 <b>Read the saga</b> — what is vanilla underneath, and what fits in a tent</summary>
 
@@ -80,13 +89,13 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 **The weapon rack hangs what you give it.** One-handed weapons and tools, a sword, an axe, a mace, a knife or a pickaxe, hang head down from the pegs of the top rail. Spears, atgeirs, bows, crossbows and staves stand in the bays, leaning on the rail. Shields hang face out at the ends.
 
-{{shot screenshots/04-rack-part-filled.jpg | A weapon rack holding an iron sword, a bronze axe and a round wooden shield | Part filled: a sword and an axe from the top rail, a round shield at the end.}}
+{{shot screenshots/06-rack-part-filled.jpg | A weapon rack holding an iron sword, a bronze axe and a round wooden shield | Part filled: a sword and an axe from the top rail, a round shield at the end.}}
 
-{{shot screenshots/05-rack-at-night.jpg | A full weapon rack at night lit by a standing torch beside it | The full rack at night, lit by the game's own standing torch.}}
+{{shot screenshots/07-rack-at-night.jpg | A full weapon rack at night lit by a standing torch beside it | The full rack at night, lit by the game's own standing torch.}}
 
 **Both tents shelter a sleeper.** A bedroll inside either one counts as under a roof and out of the wind. The war tent takes two bedrolls and a chest; the command tent two bedrolls and a supply cache beside its map table. Either has room for a camp spit as well.
 
-{{shot screenshots/06-spit-war-tent.jpg | A camp spit with raw meat over a small low fire inside a war tent | The camp spit in the war tent: a low flame under the meat, no smoke under the roof.}}
+{{shot screenshots/08-spit-war-tent.jpg | A camp spit with raw meat over a small low fire inside a war tent | The camp spit in the war tent: a low flame under the meat, no smoke under the roof.}}
 
 **They cost more than vanilla and take more breaking.** Every number is in the Ledger below, and the server can change each one.
 
@@ -169,7 +178,7 @@ The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a se
 | ✅ **press Apply** | saved on the piece, and remembered for the next cloth piece you build |
 | ↩️ **press Reset** | the piece goes back to its plain colour |
 
-{{shot screenshots/07-cloth-painter.png | The cloth painter window open over a standard, with patterns, swatches and emblems | The cloth painter, opened with Use on a standard.}}
+{{shot screenshots/09-cloth-painter.png | The cloth painter window open over a standard, with patterns, swatches and emblems | The cloth painter, opened with Use on a standard.}}
 
 <details>
 <summary>📖 <b>Read the saga</b> — who may paint, and what shows where</summary>
@@ -196,6 +205,24 @@ The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a se
 | 📜 **The server's numbers win** | everyone who joins plays by them; your own file comes back when you leave |
 | ⚡ **Live** | an edit to the server's config reaches connected players and standing pieces, no restart |
 | 🎚️ **Every number is a setting** | each piece's health and cost, the standard's health, the outpost's radius |
+
+---
+
+{{rune ᛒ | VII | TWO SIDES | c2410c}}
+
+**Two portals, two homes, one front line.**
+
+| You run the server | |
+|---|---|
+| 1️⃣ **switch it on** | `4 - Two Sides`, {{key Enabled}}. The server makes the two guilds and manages them alone: nobody makes, leaves or kicks |
+| 2️⃣ **place the portals and homes** | stand there as an admin and type `gmw_portal red` and `gmw_home red`, then the same for blue; or write them once in `two-sides.json` |
+| 3️⃣ **give them ground to fight over** | list the passes and outposts in `points.json`: a name, a place, which of the two it is. The server levels the ground, and the camp goes up when the first player comes near |
+| 4️⃣ **set the pace** | {{key PassPlayersPerSide}}, {{key PassResetHoursMin}} and {{key PassResetHoursMax}} for the passes, {{key BehindFasterPercent}} for the side that holds less |
+| 5️⃣ **end a season** | `gmw_season reset confirm`: the last season is kept in an archive, nobody has a side, and every point is nobody's |
+
+`gmw_sides` shows an admin the sides, every point, who holds it and when it resets. With the mode on, the two portals are the only ones in the realm unless you change {{key OnlySidePortals}}. No bed yet? You wake at your side's home, and the name over a player's head has the colour of their side.
+
+📄 The files, field by field: [SEASON-FILES.md](https://github.com/RGlabs84/GuildyMcWarface/blob/main/docs/SEASON-FILES.md).
 
 ---
 
@@ -269,7 +296,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | Mod | How they get on |
 |---|---|
 | 🛡️ **Guilds** (Smoothbrain) | gives the cloth its colour. Listed as a dependency; the mod still loads without it, and then every cloth is the default colour |
-| 🏴 **TerroritySmellatory** (0.7.0 or later) | optional. Its capture rule plants the standard and decides who holds it; this mod shows it and lets the holder paint. Neither mod needs the other, and they share nothing but what is written on the standard |
+| 🏴 **TerroritySmellatory** (0.7.0 or later; 0.7.4 for the season's passes and outposts) | optional. Its capture rule plants the standard and decides who holds it; this mod shows it and lets the holder paint. Neither mod needs the other, and they share nothing but what is written on the standard |
 | **Mods that change the hammer menu** | the kit adds one entry to the Categories list. If that list is not the game's own, the pieces still appear under their usual entries |
 | **Mods that act on doors, beds, chests and fires** | the gate, bedroll, supply cache and brazier are those vanilla things, so such mods see them |
 | **Configuration Manager** | settings show there; all are locked for anyone who is not an admin |

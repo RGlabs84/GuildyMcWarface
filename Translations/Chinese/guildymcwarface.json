@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "巨蛇",
   "gmw_emblem_sunwheel": "太阳轮",
   "gmw_emblem_valknut": "瓦尔克努特",
-  "gmw_emblem_hammer": "锤子"
+  "gmw_emblem_hammer": "锤子",
+  "gmw_side_name": "$1的传送门",
+  "gmw_side_join": "穿过它即可加入$1。",
+  "gmw_side_home": "穿过它即可回家。",
+  "gmw_side_other": "你属于$1。这不是你的传送门。",
+  "gmw_side_closed": "$1现在的玩家太多了。请走另一扇传送门，或稍后再来。",
+  "gmw_side_noguild": "这个世界分为两方。穿过两扇传送门中的一扇即可加入其中一方。",
+  "gmw_side_msg_not_ready": "传送门还没有回应。请告诉管理员。",
+  "gmw_side_msg_joined": "你现在属于$1。",
+  "gmw_side_msg_season": "新赛季开始了。选择你的阵营。",
+  "gmw_outpost_shield_closed": "受保护：其中一方在线的玩家太少",
+  "gmw_side_sign_join": "加入$1",
+  "gmw_side_sign_closed": "暂时关闭，等待$1追上",
+  "gmw_side_sign_home": "回家之路",
+  "gmw_side_sign_other": "不是你的阵营",
+  "gmw_side_sign_shut": "尚未开放"
 }

@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "Serpiente",
   "gmw_emblem_sunwheel": "Rueda solar",
   "gmw_emblem_valknut": "Valknut",
-  "gmw_emblem_hammer": "Martillo"
+  "gmw_emblem_hammer": "Martillo",
+  "gmw_side_name": "Portal de $1",
+  "gmw_side_join": "Crúzalo para unirte a $1.",
+  "gmw_side_home": "Crúzalo para volver a casa.",
+  "gmw_side_other": "Perteneces a $1. Este portal no es el tuyo.",
+  "gmw_side_closed": "$1 tiene demasiados jugadores ahora mismo. Usa el otro portal o vuelve más tarde.",
+  "gmw_side_noguild": "Este reino tiene dos bandos. Cruza uno de los dos portales para unirte a uno.",
+  "gmw_side_msg_not_ready": "El portal aún no responde. Avisa a un administrador.",
+  "gmw_side_msg_joined": "Ahora perteneces a $1.",
+  "gmw_side_msg_season": "Ha empezado una nueva temporada. Elige tu bando.",
+  "gmw_outpost_shield_closed": "Protegido: hay muy pocos jugadores conectados de uno de los bandos",
+  "gmw_side_sign_join": "Únete a $1",
+  "gmw_side_sign_closed": "Cerrado hasta que $1 iguale",
+  "gmw_side_sign_home": "Camino a casa",
+  "gmw_side_sign_other": "No es tu bando",
+  "gmw_side_sign_shut": "Aún no está abierto"
 }

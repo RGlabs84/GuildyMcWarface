@@ -5,7 +5,7 @@
 # ⚔️ GuildyMcWarface
 
 ![ᛏ GUILDYMCWARFACE · A WAR CAMP IN YOUR COLOURS](https://img.shields.io/badge/GUILDYMCWARFACE-A_WAR_CAMP_IN_YOUR_COLOURS-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTEgNUw1IDFMOSA1IiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
-![VERSION · 0.3.0](https://img.shields.io/badge/VERSION-0.3.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.4.0](https://img.shields.io/badge/VERSION-0.4.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · REQUIRED ON BOTH](https://img.shields.io/badge/CLIENT_%2B_SERVER-REQUIRED_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🏕️ **12 pieces** | 🚩 **Your colours** | 🎨 **A painter** | 🔒 **Locked** |
@@ -20,31 +20,34 @@ A palisade and a double gate, a watch platform, two tents you can sleep in, a su
 
 The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's banner take your guild's colour, and a camp's cloth follows the standard it stands under.
 
-![A filled weapon rack on a dirt clearing between a supply cache and a red war tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/01-war-camp.jpg)
+![A filled weapon rack on a dirt clearing between a supply cache and a red war tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/01-war-camp.jpg)
 
 *A corner of a war camp: the weapon rack, the supply cache and a war tent.*
 
 ---
 
-![ᛞ NEW IN 0.3.0 · A CAMP THAT KEEPS ITS KIT](https://img.shields.io/badge/NEW_IN_0.3.0-A_CAMP_THAT_KEEPS_ITS_KIT-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.4.0 · TWO SIDES, ONE WAR](https://img.shields.io/badge/NEW_IN_0.4.0-TWO_SIDES%2C_ONE_WAR-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
-**The rack holds what you hang on it, and the camp can cook.**
+**A PvP server can split its players into two sides and give them ground to fight over.** All of it is off until the server switches it on. A server that changes no setting plays exactly as before.
 
 | You get | |
 |---|---|
-| 🛡️ **A weapon rack that stores** | hang the weapon or shield you hold with Use, or one from your hotbar; Use again takes it down. It keeps them while you are away and drops them if it is broken |
-| 🍖 **A camp spit** | cooks over a small fire of its own that burns its wood with no smoke, so it works inside a tent, where an open fire would choke. It warms you and counts as a fire for resting, like a campfire |
-| 🔒 **The server decides** | every hang and take is checked by the server: how close you stand, the slot, the item, and the wards round the rack (and TerroritySmellatory's territories, when it is installed) |
-| 🌍 **Ten languages** | eighteen new or changed lines, in English and nine machine translations you can correct yourself |
+| 🚪 **Two portals to choose between** | walk through one and you belong to that side. Each burns in its side's colour, with a sign beside it that says what it does for you. The side belongs to your account, so every character of yours is on it |
+| ⚖️ **Sides that stay even** | a side's portal shuts while it leads by too many players, counted over the last days. Your own portal always lets you through |
+| 🏰 **Passes and outposts for a season** | the server places them from a file, nobody's, each with a ready-made war camp. A pass can only be taken while enough players of both sides are on, and it goes back to nobody every few hours. The side that holds less takes ground faster |
+| 📜 **War quests** | take outposts, found them, find hidden camps, clear a territory, paid in coins and told in the server's own words |
 
+![A portal with blue flames at the end of a stone road, a wooden sign beside it reads Blue, Join the Blue side](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/02-side-portal.jpg)
 
-![A weapon rack with swords and axes hung from its top rail, spears standing and two shields](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/02-weapon-rack-full.jpg)
+*One side's portal: its flames, and a sign that tells you what it does for you.*
 
-*Short weapons hang head down from the pegs, long ones stand in the bays, shields at the ends.*
+![A square camp with a palisade, four gates and two tents on a forest clearing, braziers smoking at the corners](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/03-pass-camp.jpg)
 
-![Raw meat on a camp spit over a small low fire inside a command tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/03-camp-spit.jpg)
+*A pass, nobody's yet: its camp goes up when the first player comes near.*
 
-*The camp spit cooking inside the command tent, on its own small fire with no smoke.*
+🔹 **What it needs:** the Guilds mod for the two sides (tested with Guilds 1.1.14, which is on Hexium), TerroritySmellatory 0.7.4 or newer for the passes and outposts, and QuestyMcTreasureface as well for the war quests. Chapter VII says how to set it up. 🔹 **Update the server and every player together:** a 0.3.0 game is refused by a 0.4.0 server.
+
+🧪 **Tested (2026-12-26, Valheim 1.0.32).** On a dedicated server with more than fifty other mods: both portals, the two guilds, nineteen points and their camps placed from the files, a restart, a new season and a new world; and in the game, the portals, signs and camps you see here. ⚠️ **Not yet seen:** a whole evening with two real sides.
 
 ---
 
@@ -82,6 +85,16 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 | **Pennant Line** | 🎏 seven pennants on a rope; hang it between two things | 4 leather scraps, 1 resin |
 | **Camp Spit** | 🍖 cooks on its own wood, no fire under it: works inside a tent | 6 stone, 4 wood, 2 iron nails |
 
+**The rack stores and the spit cooks.** Hang the weapon or shield you hold on the rack with Use, or one from your hotbar; Use again takes it down. It keeps them while you are away and drops them if it is broken. The camp spit cooks over a small fire of its own that burns its wood with no smoke, so it works inside a tent, where an open fire would choke. The server checks every hang and take.
+
+![A weapon rack with swords and axes hung from its top rail, spears standing and two shields](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/04-weapon-rack-full.jpg)
+
+*Short weapons hang head down from the pegs, long ones stand in the bays, shields at the ends.*
+
+![Raw meat on a camp spit over a small low fire inside a command tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/05-camp-spit.jpg)
+
+*The camp spit cooking inside the command tent, on its own small fire with no smoke.*
+
 <details>
 <summary>📖 <b>Read the saga</b> — what is vanilla underneath, and what fits in a tent</summary>
 
@@ -91,17 +104,17 @@ The cloth is the point. Canvas, tarp, groundsheet, pennants and the standard's b
 
 **The weapon rack hangs what you give it.** One-handed weapons and tools, a sword, an axe, a mace, a knife or a pickaxe, hang head down from the pegs of the top rail. Spears, atgeirs, bows, crossbows and staves stand in the bays, leaning on the rail. Shields hang face out at the ends.
 
-![A weapon rack holding an iron sword, a bronze axe and a round wooden shield](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/04-rack-part-filled.jpg)
+![A weapon rack holding an iron sword, a bronze axe and a round wooden shield](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/06-rack-part-filled.jpg)
 
 *Part filled: a sword and an axe from the top rail, a round shield at the end.*
 
-![A full weapon rack at night lit by a standing torch beside it](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/05-rack-at-night.jpg)
+![A full weapon rack at night lit by a standing torch beside it](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/07-rack-at-night.jpg)
 
 *The full rack at night, lit by the game's own standing torch.*
 
 **Both tents shelter a sleeper.** A bedroll inside either one counts as under a roof and out of the wind. The war tent takes two bedrolls and a chest; the command tent two bedrolls and a supply cache beside its map table. Either has room for a camp spit as well.
 
-![A camp spit with raw meat over a small low fire inside a war tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/06-spit-war-tent.jpg)
+![A camp spit with raw meat over a small low fire inside a war tent](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/08-spit-war-tent.jpg)
 
 *The camp spit in the war tent: a low flame under the meat, no smoke under the roof.*
 
@@ -190,7 +203,7 @@ The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a se
 | ✅ **press Apply** | saved on the piece, and remembered for the next cloth piece you build |
 | ↩️ **press Reset** | the piece goes back to its plain colour |
 
-![The cloth painter window open over a standard, with patterns, swatches and emblems](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.3.0/screenshots/07-cloth-painter.png)
+![The cloth painter window open over a standard, with patterns, swatches and emblems](https://raw.githubusercontent.com/RGlabs84/GuildyMcWarface/v0.4.0/screenshots/09-cloth-painter.png)
 
 *The cloth painter, opened with Use on a standard.*
 
@@ -219,6 +232,24 @@ The capture rule is not in this mod. It is **TerroritySmellatory** 0.7.0's, a se
 | 📜 **The server's numbers win** | everyone who joins plays by them; your own file comes back when you leave |
 | ⚡ **Live** | an edit to the server's config reaches connected players and standing pieces, no restart |
 | 🎚️ **Every number is a setting** | each piece's health and cost, the standard's health, the outpost's radius |
+
+---
+
+![ᛒ VII · TWO SIDES](https://img.shields.io/badge/VII-TWO_SIDES-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgMUw4IDRMMyA3TDggMTBMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)
+
+**Two portals, two homes, one front line.**
+
+| You run the server | |
+|---|---|
+| 1️⃣ **switch it on** | `4 - Two Sides`, `Enabled`. The server makes the two guilds and manages them alone: nobody makes, leaves or kicks |
+| 2️⃣ **place the portals and homes** | stand there as an admin and type `gmw_portal red` and `gmw_home red`, then the same for blue; or write them once in `two-sides.json` |
+| 3️⃣ **give them ground to fight over** | list the passes and outposts in `points.json`: a name, a place, which of the two it is. The server levels the ground, and the camp goes up when the first player comes near |
+| 4️⃣ **set the pace** | `PassPlayersPerSide`, `PassResetHoursMin` and `PassResetHoursMax` for the passes, `BehindFasterPercent` for the side that holds less |
+| 5️⃣ **end a season** | `gmw_season reset confirm`: the last season is kept in an archive, nobody has a side, and every point is nobody's |
+
+`gmw_sides` shows an admin the sides, every point, who holds it and when it resets. With the mode on, the two portals are the only ones in the realm unless you change `OnlySidePortals`. No bed yet? You wake at your side's home, and the name over a player's head has the colour of their side.
+
+📄 The files, field by field: [SEASON-FILES.md](https://github.com/RGlabs84/GuildyMcWarface/blob/main/docs/SEASON-FILES.md).
 
 ---
 
@@ -306,7 +337,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | Mod | How they get on |
 |---|---|
 | 🛡️ **Guilds** (Smoothbrain) | gives the cloth its colour. Listed as a dependency; the mod still loads without it, and then every cloth is the default colour |
-| 🏴 **TerroritySmellatory** (0.7.0 or later) | optional. Its capture rule plants the standard and decides who holds it; this mod shows it and lets the holder paint. Neither mod needs the other, and they share nothing but what is written on the standard |
+| 🏴 **TerroritySmellatory** (0.7.0 or later; 0.7.4 for the season's passes and outposts) | optional. Its capture rule plants the standard and decides who holds it; this mod shows it and lets the holder paint. Neither mod needs the other, and they share nothing but what is written on the standard |
 | **Mods that change the hammer menu** | the kit adds one entry to the Categories list. If that list is not the game's own, the pieces still appear under their usual entries |
 | **Mods that act on doors, beds, chests and fires** | the gate, bedroll, supply cache and brazier are those vanilla things, so such mods see them |
 | **Configuration Manager** | settings show there; all are locked for anyone who is not an admin |
@@ -361,6 +392,7 @@ A file the mod cannot read is skipped with a warning in the log, never an error.
 | ![ᚦ Thurisaz](https://img.shields.io/badge/-THURISAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgNEw4IDdMMyAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | Thor's thorn, thunder | capturable outposts |
 | ![ᚲ Kenaz](https://img.shields.io/badge/-KENAZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNOCAyTDMgN0w4IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZDk2NzkiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the torch, light in the dark | the cloth painter |
 | ![ᛉ Algiz](https://img.shields.io/badge/-ALGIZ-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNSAxM1YxTTUgNkwxIDJNNSA2TDkgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the elk, protection | the server's authority |
+| ![ᛒ Berkano](https://img.shields.io/badge/-BERKANO-c2410c?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxVjEzTTMgMUw4IDRMMyA3TDggMTBMMyAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGQ5Njc5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | the birch, growth |  |
 | ![ᛃ Jera](https://img.shields.io/badge/-JERA-3d3d3d?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNNCAyTDEgNUw0IDhNNiA2TDkgOUw2IDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDk0OTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D) | the harvest, the year's reckoning | the ledger of numbers |
 | ![ᚠ Fehu](https://img.shields.io/badge/-FEHU-1b1b1b?style=for-the-badge&labelColor=8b1e1e&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTTMgNUw4IDFNMyA5TDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzVhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B) | cattle, wealth earned | the toolbox |
 | ![ᚷ Gebo](https://img.shields.io/badge/-GEBO-1f4e79?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAxTDkgMTNNOSAxTDEgMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgzOWRiNSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D) | the gift, give and take | multiplayer |

@@ -91,5 +91,20 @@
   "gmw_emblem_serpent": "Serpent",
   "gmw_emblem_sunwheel": "Roue solaire",
   "gmw_emblem_valknut": "Valknut",
-  "gmw_emblem_hammer": "Marteau"
+  "gmw_emblem_hammer": "Marteau",
+  "gmw_side_name": "Portail de $1",
+  "gmw_side_join": "Traversez pour rejoindre $1.",
+  "gmw_side_home": "Traversez pour rentrer chez vous.",
+  "gmw_side_other": "Vous appartenez à $1. Ce portail n'est pas le vôtre.",
+  "gmw_side_closed": "$1 a trop de joueurs pour le moment. Prenez l'autre portail ou revenez plus tard.",
+  "gmw_side_noguild": "Ce royaume a deux camps. Traversez l'un des deux portails pour en rejoindre un.",
+  "gmw_side_msg_not_ready": "Le portail ne répond pas encore. Prévenez un admin.",
+  "gmw_side_msg_joined": "Vous appartenez maintenant à $1.",
+  "gmw_side_msg_season": "Une nouvelle saison a commencé. Choisissez votre camp.",
+  "gmw_outpost_shield_closed": "Protégé : trop peu de joueurs d'un camp sont connectés",
+  "gmw_side_sign_join": "Rejoindre $1",
+  "gmw_side_sign_closed": "Fermé en attendant $1",
+  "gmw_side_sign_home": "Vers chez vous",
+  "gmw_side_sign_other": "Pas votre camp",
+  "gmw_side_sign_shut": "Pas encore ouvert"
 }

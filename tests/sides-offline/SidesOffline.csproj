@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Order of Ops step 3: the pure parts of two-sides mode and of the war quests, with no game (src/Sides/Core, src/War/Core). Never ships.
+         ~/valheim-testbed/heavy.sh 4G guildy-offline dotnet run -c Release (in this folder)      exit 0 PASS, 1 FAIL -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>SidesOffline</AssemblyName>
+    <RootNamespace>GuildyMcWarface.Tests</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Sides/Core/*.cs" LinkBase="Sides" />
+    <Compile Include="../../src/War/Core/*.cs" LinkBase="War" />
+    <!-- the .NET 8 build of the library the plugin gets from ValheimModding-JsonDotNET -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+</Project>

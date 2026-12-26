@@ -7,6 +7,8 @@ decided while building), not the first draft in A-1 to A-9 where they differ. Gu
 published, server-smoked and run in the real client by the autotest (`DESIGN-CHECK.tsv`, still 0.1.0's). The folder was `Outposts` until the owner's "rename the
 folder" (2026-12-06); it is `GuildyMcWarface` now.
 
+**0.4.0 (2026-12-26): two-sides mode and war quests are part C, the season's points part D.**
+
 Capturable outposts for the Blood Fury PvP server. Two pieces of work that ship together:
 
 - **Part A, the capture rule:** a new rule in TerroritySmellatory (its 0.7.0). No art needed to build or test it.
@@ -440,6 +442,128 @@ the owner approves the final look. Nothing is baked into a bundle or wired into 
 the studio's file share, not local; it is copied once, paced, when modelling starts.
 
 ---
+
+## Part C: two-sides mode and war quests (0.4.0, 2026-12-26)
+
+A realm with two fixed guilds instead of players' own: a player chooses a side by walking through one of two portals on the starter island. The realm it is
+made for has no winner and no rounds, only constant PvP. **Both new parts are off by default:** a server that runs 0.3.0 finds nothing changed after the
+update.
+
+The owner's words (2026-12-26): "Red and Blue"; the portals keep the sides even, "no more that 3-4 on 1 side or the other", counted by who was on in the
+last 7 days ("yes, count the last 7 days"); who leads is the guilds' own business ("its up to the guilds to elect a leader or plan the attacks together");
+"fresh start each time" for a season.
+
+### C-1. The claims
+
+| # | Claim | Where |
+|:--|:--|:--|
+| C1 | Two portals, one per side: vanilla's portal in the side's colour. The server decides at each: no side yet = the account joins and is sent to that side's home; own side = home; the other = refused; nobody can build, break or rename them | `src/Sides/SideGates.cs`, `SidesServer.Judge`, `Core/SideRules.cs` |
+| C1b | Beside each portal stands vanilla's sign, a part of the portal itself (nobody can write on it, break it, take it or run into it): the side's name in its colour, and one line for whoever reads it: join, closed until the other side catches up, way home, not your side, not open yet | `src/Sides/SideSignBoard.cs`, `SideSign` in `Core/SideNews.cs` |
+| C2 | The side belongs to the ACCOUNT (the platform id the server reads off the connection): every character of it lands on the same side by itself | `Core/SideStore.cs`, `SidesServer.Look` |
+| C3 | A side takes nobody new while it leads by more than `MaxLead` (3) accounts, so its portal shuts at a lead of 4. Counted are accounts seen in the last `CountedDays` (7). Whoever has a side always gets through their own portal | `SideRules.GateOpen`, `SideStore.Count` |
+| C4 | In two-sides mode the server alone manages the two guilds: it makes them, fills them from its side store every 5 seconds, everybody an ordinary member. Whoever left or was put out is back. The buttons for making, leaving, editing and searching a guild are gone. Another side only by an admin's command or a new season | `SidesGuilds.cs`, `Core/GuildMessages.cs`, `SidesClient.PatchWindows` |
+| C5 | Without a bed a player of a side wakes at that side's home | `SideHome` in `SidesClient.cs` |
+| C6 | The name over a player's head has the side's colour, and only there (Lords & Ladies' way) | `SidePlate`, `SidePlateScope` |
+| C7 | The two portals are the only ones: players' own do not connect and are not in the hammer; nothing is destroyed (`OnlySidePortals`) | `SidesServerPatches`, `SidesClient.HidePortals` |
+| C8 | A new season by command or by a file: everything of the old one is copied to the archive and checked first, then nobody has a side. A new world with the old name is a new season by itself. Nothing is ever deleted | `SidesServer.NewSeason`, `Files.Archive` |
+| C9 | War quests, moved in from an earlier server plugin of ours (captures, foundings, hidden camps, zone kills; TerroritySmellatory's events drive QuestyMcTreasureface). The words are the server's own file; the mod ships none. Without either partner the mod loads and says what is off | `src/War/` |
+| C10 | Fail closed: without Guilds or its hooks, or with a side store that cannot be read, the portals stay shut and no file is written over | `SidesServer.Shut` |
+
+### C-2. The files (all under `BepInEx/config/GuildyMcWarface/`, on the server)
+
+**`two-sides.json`**, the season's setup, written by a script or by the commands; read again within 5 seconds of a change. A broken value is said in the log
+and its default used; a file that is no JSON changes nothing.
+
+```json
+{ "format": 1,
+  "red":  { "guild":  { "name": "Red",  "color": "#FF4A3D", "icon": 1, "id": 1, "description": "" },
+            "portal": { "x": -6, "y": null, "z": 10, "yaw": 90 },
+            "home":   { "x": -700, "y": 41.5, "z": 200, "yaw": 45 } },
+  "blue": { "guild":  { "name": "Blue", "color": "#6AA0FF", "icon": 2, "id": 2, "description": "" },
+            "portal": { "x": 6, "z": 10, "yaw": 270 },
+            "home":   { "x": 700, "z": -200 } } }
+```
+
+- `portal`, `home`: `x` and `z` are needed; without `y` (or with `null`) the world's ground is used; `yaw` in degrees, 0 is north. `null` for the whole place
+  takes it away. A side without a home keeps its portal shut.
+- `guild.name`: 1 to 32 letters, digits, spaces, `-`, `_`, `'`. The mod makes the guild when there is none of that name; `id` is its number then (0: the next
+  free one). TerroritySmellatory keeps an outpost's holder by that number, so a script can give outposts to a side before anybody has joined.
+  A new name in the middle of a season makes a new guild; the old one stays, empty.
+
+**`season-reset`** (any content, may be empty): ends the season within 5 seconds, or at the next start. The file moves into the archive when it is done; when
+it cannot be done nothing is cleared, the log says why, and the file stays.
+
+**`worlds/<world>.sides.json`**: the server's own, never to be written by hand while it runs: season, the world's id, and per account the side, since when, last
+seen and the characters. **`worlds/<world>.deeds.json`**: outposts taken and founded and camps found, per character.
+**`archive/<time>-<world>-season-<n>/`**: both of these, `two-sides.json`, `Guilds/<name>.yml`, `why.txt`.
+
+**`war-quests.json`**: `format` 1, `owner` (the name the quests are from), `prefix` (every quest id starts with it; small letters, ends in a dot; players'
+records keep it, so never change it), `set`, `giver_nothing`, `biomes` (`meadows`, `blackforest`, `swamp`, `mountains`, `plains`, `mistlands`) and `quests`: any of
+`cap_any`, `cap_held`, `cap_week`, `found`, `hunt_find`, `hunt_take`, `hunt_biome` ($1 the land), `conquest_camp`, `conquest_biome` ($1 the land), `zone` ($1 the
+territory, $2 how many, $3 metres), each with `title`, `offer`, `progress`, `complete`, `label`. A quest that is not in the file is not offered. The empty form is
+written beside it as `war-quests.TEMPLATE.json`. Read when the world starts, or when the setting is switched off and on.
+
+### C-3. The commands (admins, in the console; the server checks its admin list and answers there)
+
+`gmw_sides` · `gmw_portal <red|blue> [x z | x y z [yaw] | clear]` · `gmw_home <red|blue> [the same]` · `gmw_side <player or platform id> <red|blue|none>` ·
+`gmw_season reset confirm`. Without a place, `gmw_portal` and `gmw_home` take the spot the admin stands on.
+
+### C-4. What came over from the earlier server plugin, and what did not
+
+Over: the three Territory hooks, the zone-kill count, the quest document, the credit rules, the pay, the conquest missions that replace a find quest when no camp
+is hidden any more, the ledger (now the season's "deeds", with names). Not over: the warpath's five ranks and the founder's rank (no ranks from us), the quest
+words (they belong to the realm that uses them), the English word overrides (the whole text is a file now).
+
+### C-5. Known limits
+
+- 9L: the quests are in the words of the server's file, the same for everybody, until QuestyMcTreasureface can show each player their own language.
+- With `two-sides.json` holding no height, a player's game sets the portal on the ground it has loaded; the server goes by x and z only.
+- The portals' colours and the sign are worked out from the game's data (`SideGate.Paint` says where each part keeps its colour); how they look is the owner's to judge, from pictures.
+
+### C-6. Room left, not built (the owner's open list)
+
+- **A hall of names:** `deeds.json` has takes, foundings and finds per character with names, and stays in each season's archive.
+- **Opening hours of the passes, help for the weaker side, tribute for a holder:** the count per side is `SidesServer.Counted`; the holders are
+  TerroritySmellatory's (`TerritoryHooks.Territories`). Nothing in the files' formats stands in the way: unknown fields are ignored.
+
+## Part D: the season's points (0.4.0, 2026-12-26)
+
+Three passes and a handful of outposts to fight over, placed once per season from a file. TerroritySmellatory (0.7.4 or newer) owns the outpost, the capture and
+the camp; this mod says which there are, when they may be taken, how fast, and when a pass goes back to nobody. Only in two-sides mode, and only when the
+file is there. The owner's words (2026-12-26): a pass can only be captured while enough of both sides are on; "passes reset every 4-6 hours even with no one
+on"; the side that holds fewer points captures faster; a season is 8 weeks and every season gets a new map, so no place is in the code.
+
+| # | Claim | Where |
+|:--|:--|:--|
+| D1 | The points stand once, unclaimed, where the file says, under its names, and are found again after a restart. They are on the map from the start; the ready-made camp (TerroritySmellatory's, unchanged) goes up when a player first comes within 250 m | `src/Sides/PointsServer.cs` Match, TerroritySmellatory `Rules/PlacedCamps.cs` |
+| D2 | A pass can only be taken while `PassPlayersPerSide` (2) accounts of BOTH sides are on: no capture starts, and the standard of a held one takes no damage. Whoever left less than `StillCountsMinutes` (10) ago still counts, and a capture that runs is not stopped, so logging off saves nothing. Outposts: `OutpostsNeedBothSides` (off) | `PointRules.EnoughOn`, `PointRules.On` |
+| D3 | Each pass goes back to nobody after a time drawn anew between `PassResetHoursMin` (4) and `PassResetHoursMax` (6), in real time, on an empty server and while it is off (then once, at the start). Each has its own clock, kept as a moment in UTC. The players are told, the camp's gates stand open, and no quest pays for it | `PassClock`, `PointsServer.Clock` |
+| D4 | A side takes a point `BehindFasterPercent` (15) % faster for each point it holds fewer than the other, at most `BehindFastestTimes` (2) times as fast; level or ahead: as usual. Outposts: `OutpostsBehindFaster` (on) | `PointRules.Speed` |
+| D5 | A new season: every point is nobody's, every clock starts anew, what is missing of a camp goes up again. In a new world they are placed anew | `PointsServer.NewSeason`, `LoadStore` |
+| D6 | Without the file, without two-sides mode, without TerroritySmellatory or with an older one: nothing of this happens, and an older one is said in the log | `PointsServer.Connect`, `Keep` |
+
+The formats of all season files, for whoever writes them: `docs/SEASON-FILES.md`.
+
+**`points.json`** (in `BepInEx/config/GuildyMcWarface/`), written by a script, read again within 5 seconds of a change:
+
+```json
+{ "format": 1,
+  "points": [
+    { "name": "North Pass", "kind": "pass",    "x": 60,    "z": 1390, "yaw": 90 },
+    { "name": "West Mill",  "kind": "outpost", "x": -1200, "z": -500, "yaw": 45 } ] }
+```
+
+- `name`: 1 to 32 letters, digits, spaces, `-`, `_`, `'`, each only once; the players see it. A point is known by its name: another name is another point.
+- `kind`: `pass` or `outpost`. `yaw` turns the whole camp (degrees, 0 as it was drawn, clockwise); it may be left out. The height is the ground's.
+- A point changed in the file is taken away and placed anew (nobody's); one taken out of the file goes. While an entry has a slip in it, nothing is taken away
+  or moved, only new points are placed. A file that cannot be read at all changes nothing.
+- The camp needs a dry, fairly level place some 60 m round: the server levels it, at most 7.5 m up or down, and says in the log when a place is steeper or wetter.
+
+The server's own list is `worlds/<world>.points.json` (which outpost each point is, and when a pass goes back to nobody); both files go into a season's archive.
+`gmw_sides` shows an admin every point, who has it, whether it is closed now, and the moment.
+
+Known limits: a wall broken in a fight stays broken until a new season; the moment is not shown to players; TerroritySmellatory keeps its territories by the
+world's NAME, so outposts players founded in the last season stay on the map of a new world with the old name (give the new world a new name).
 
 ## Order of work
 

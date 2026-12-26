@@ -41,3 +41,6 @@ art/export-030/
 
 # review pages (Dynamic Review Standard: review folders are never committed)
 /review/
+
+# parts of the test rigs that stay on the studio's machine
+*.local.*
